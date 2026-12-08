@@ -25,7 +25,7 @@ export default function Toaster() {
           <div
             key={item.id}
             className={cn(
-              "pointer-events-auto flex items-start gap-2.5 rounded-control border bg-surface px-4 py-3 shadow-lg text-sm",
+              "pointer-events-auto flex items-start gap-2.5 rounded-control border bg-surface px-4 py-3 shadow-lg text-sm animate-fadeIn",
               isError ? "border-red-200 text-ink" : "border-emerald-200 text-ink"
             )}
           >

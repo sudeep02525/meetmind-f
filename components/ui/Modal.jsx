@@ -61,7 +61,7 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px] animate-fadeIn"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}
@@ -72,7 +72,7 @@ export default function Modal({
       <div
         ref={dialogRef}
         className={cn(
-          "w-full rounded-card border border-line bg-surface shadow-xl overflow-hidden flex flex-col max-h-[90vh]",
+          "w-full rounded-card border border-line bg-surface shadow-xl overflow-hidden flex flex-col max-h-[90vh] animate-riseIn",
           SIZE_CLASSES[size] || SIZE_CLASSES.md
         )}
       >

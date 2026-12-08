@@ -8,7 +8,7 @@ export default function Card({ children, className = "", hoverable = false, ...r
     <div
       className={cn(
         "rounded-card border border-line bg-surface shadow-card p-5",
-        hoverable ? "transition-shadow hover:shadow-md" : "",
+        hoverable ? "transition-all duration-200 hover:border-primary/40 hover:shadow-md" : "",
         className
       )}
       {...rest}

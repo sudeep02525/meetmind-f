@@ -13,11 +13,11 @@ import {
   NeedsReviewCard,
   OnboardingCard,
   RecentMeetingsCard,
+  StatCard,
 } from "@/components/dashboard/DashboardSections";
 import PageHeader from "@/components/layout/PageHeader";
 import ProjectForm from "@/components/projects/ProjectForm";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import Skeleton from "@/components/ui/Skeleton";
@@ -203,14 +203,13 @@ function DashboardContent() {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {statCards.map((card) => (
-          <Link key={card.label} href={card.href} className="block">
-            <Card hoverable>
-              <p className={`text-2xl font-semibold tabular-nums ${card.danger ? "text-danger" : "text-ink"}`}>
-                {card.value}
-              </p>
-              <p className="mt-1 text-xs font-medium text-muted">{card.label}</p>
-            </Card>
-          </Link>
+          <StatCard
+            key={card.label}
+            label={card.label}
+            value={card.value}
+            href={card.href}
+            danger={card.danger}
+          />
         ))}
       </div>
 

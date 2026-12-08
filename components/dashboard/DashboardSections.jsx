@@ -11,6 +11,9 @@ import Card from "@/components/ui/Card";
 import Skeleton from "@/components/ui/Skeleton";
 import StatusPill from "@/components/ui/StatusPill";
 
+// 3. hooks
+import useCountUp from "@/hooks/useCountUp";
+
 // 6. utils
 import {
   formatCount,
@@ -19,6 +22,24 @@ import {
   formatFeedTime,
   isTaskOverdue,
 } from "@/utils/format";
+
+export function StatCard({ label, value, href, danger = false }) {
+  const displayValue = useCountUp(value, { duration: 900, start: true });
+  return (
+    <Link href={href} className="block">
+      <Card hoverable>
+        <p
+          className={`text-2xl font-semibold tabular-nums ${
+            danger ? "text-danger" : "text-ink"
+          }`}
+        >
+          {displayValue}
+        </p>
+        <p className="mt-1 text-xs font-medium text-muted">{label}</p>
+      </Card>
+    </Link>
+  );
+}
 
 export function OnboardingCard({ steps = [], onDismiss }) {
   return (
