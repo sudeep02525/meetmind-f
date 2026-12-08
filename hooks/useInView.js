@@ -3,7 +3,7 @@
 // 1. external libraries
 import { useEffect, useRef, useState } from "react";
 
-export default function useInView({ threshold = 0.2, once = true } = {}) {
+export default function useInView({ threshold = 0.12, once = true } = {}) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -23,7 +23,7 @@ export default function useInView({ threshold = 0.2, once = true } = {}) {
           setInView(false);
         }
       },
-      { threshold, rootMargin: "0px 0px -10% 0px" }
+      { threshold, rootMargin: "0px 0px -6% 0px" }
     );
 
     io.observe(el);

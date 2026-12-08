@@ -12,6 +12,7 @@ import { formatClock } from "@/utils/format";
 
 export default function AudioPlayer({ src }) {
   const ref = useRef(null);
+  const pendingSeekRef = useRef(null);
   const {
     isPlaying,
     playbackRate,
@@ -30,6 +31,11 @@ export default function AudioPlayer({ src }) {
     const onMeta = () => {
       if (Number.isFinite(audio.duration)) {
         setDuration(Math.floor(audio.duration * 1000));
+      }
+      if (pendingSeekRef.current != null) {
+        audio.currentTime = pendingSeekRef.current / 1000;
+        pendingSeekRef.current = null;
+        audio.play().catch(() => {});
       }
     };
     const onEnded = () => setPlaying(false);
@@ -58,8 +64,14 @@ export default function AudioPlayer({ src }) {
 
   useEffect(() => {
     if (seekTargetMs == null || !ref.current) return;
-    ref.current.currentTime = seekTargetMs / 1000;
-    ref.current.play().catch(() => {});
+    const audio = ref.current;
+    if (audio.readyState >= 1) {
+      audio.currentTime = seekTargetMs / 1000;
+      audio.play().catch(() => {});
+    } else {
+      pendingSeekRef.current = seekTargetMs;
+      audio.load();
+    }
     setPlaying(true);
     clearSeek();
   }, [seekTargetMs, clearSeek, setPlaying]);
@@ -78,7 +90,7 @@ export default function AudioPlayer({ src }) {
   return <audio ref={ref} src={src} preload="metadata" className="hidden" />;
 }
 
-export function AudioPlayerBar({ fallbackDurationSec = 0 }) {
+export function AudioPlayerBar({ fallbackDurationSec = 0, sticky = true }) {
   const {
     currentMs,
     isPlaying,
@@ -90,9 +102,12 @@ export function AudioPlayerBar({ fallbackDurationSec = 0 }) {
   } = usePlayerStore();
 
   const totalMs = durationMs > 0 ? durationMs : fallbackDurationSec * 1000;
+  const stickyClass = sticky ? "sticky top-16 z-10" : "";
 
   return (
-    <div className="sticky top-16 z-10 flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface px-4 py-3 shadow-card">
+    <div
+      className={`${stickyClass} flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface px-4 py-3 shadow-card`}
+    >
       <button
         type="button"
         onClick={() => setPlaying(!isPlaying)}

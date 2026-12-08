@@ -1,17 +1,19 @@
 // 1. external libraries
 import Link from "next/link";
-import { Menu } from "lucide-react";
 
 // 2. components
+import EvidenceBand from "@/components/marketing/EvidenceBand";
 import FaqAccordion from "@/components/marketing/FaqAccordion";
 import HeroStatusChip from "@/components/marketing/HeroStatusChip";
+import MarketingNav from "@/components/marketing/MarketingNav";
+import PhraseTicker from "@/components/marketing/PhraseTicker";
+import PinnedPipeline from "@/components/marketing/PinnedPipeline";
+import ScrollLink from "@/components/marketing/ScrollLink";
 import {
   AlternatingFeatures,
   RoleStrip,
   WorkspacePreviewMock,
 } from "@/components/marketing/LandingSections";
-import PhraseTicker from "@/components/marketing/PhraseTicker";
-import PinnedPipeline from "@/components/marketing/PinnedPipeline";
 import Reveal from "@/components/ui/Reveal";
 
 const PROBLEM_LINES = [
@@ -22,120 +24,42 @@ const PROBLEM_LINES = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-marketing-ink text-marketing-paper">
-      <header className="sticky top-0 z-30 h-16 border-b border-white/10 bg-marketing-ink/90 backdrop-blur">
-        <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-6">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="flex h-8 w-8 items-center justify-center rounded-control bg-marketing-brand text-sm font-bold text-white">
-              M
-            </div>
-            <span className="text-base font-semibold tracking-tight text-marketing-paper">
-              MeetMind
-            </span>
-          </Link>
-
-          <nav
-            aria-label="Landing navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-marketing-muted"
-          >
-            <a href="#how" className="hover:text-marketing-paper transition-colors duration-200">
-              How it works
-            </a>
-            <a href="#features" className="hover:text-marketing-paper transition-colors duration-200">
-              Features
-            </a>
-            <a href="#who" className="hover:text-marketing-paper transition-colors duration-200">
-              Who it is for
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Link
-              href="/login"
-              className="inline-flex h-9 items-center justify-center rounded-control px-3 text-sm font-medium text-[#C7CCD8] hover:bg-white/10 hover:text-marketing-paper transition-colors duration-200"
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/register"
-              className="inline-flex h-9 items-center justify-center rounded-control bg-marketing-brand px-4 text-sm font-medium text-white hover:bg-marketing-brand-deep active:scale-[0.98] transition-all duration-120"
-            >
-              Get started
-            </Link>
-
-            <details className="relative md:hidden">
-              <summary
-                aria-label="Open menu"
-                className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-control border border-white/10 text-[#C7CCD8] hover:bg-white/10"
-              >
-                <Menu className="h-4 w-4" />
-              </summary>
-              <div className="absolute right-0 mt-2 w-48 rounded-card border border-white/10 bg-marketing-ink-soft p-2 shadow-xl">
-                <a
-                  href="#how"
-                  className="block rounded-control px-3 py-2 text-sm text-marketing-paper hover:bg-white/10"
-                >
-                  How it works
-                </a>
-                <a
-                  href="#features"
-                  className="block rounded-control px-3 py-2 text-sm text-marketing-paper hover:bg-white/10"
-                >
-                  Features
-                </a>
-                <a
-                  href="#who"
-                  className="block rounded-control px-3 py-2 text-sm text-marketing-paper hover:bg-white/10"
-                >
-                  Who it is for
-                </a>
-              </div>
-            </details>
-          </div>
-        </div>
-      </header>
+    <div className="flex min-h-screen flex-col">
+      <MarketingNav />
 
       <main className="flex-1">
-        {/* Hero with single radial glow + noise */}
-        <section className="relative overflow-hidden hero-glow">
-          <div className="hero-noise pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="relative mx-auto max-w-[1200px] px-6 pt-20 pb-16 lg:pt-28 lg:pb-24 text-center space-y-8">
+        {/* Hero */}
+        <section className="marketing-bokeh relative overflow-hidden px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-16 lg:pt-20">
+          <div className="relative mx-auto max-w-[1180px] text-center">
             <div className="flex justify-center">
               <HeroStatusChip />
             </div>
 
-            <div className="mx-auto max-w-4xl space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-marketing-muted">
-                Meeting-to-task workspace
-              </p>
-              <h1 className="text-[44px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.02] tracking-[-0.03em] text-marketing-paper">
-                Meetings should end with decisions, not notes.
-              </h1>
-              <p className="mx-auto max-w-[62ch] text-[17px] leading-[28px] text-[#C7CCD8]">
-                MeetMind records your meeting, writes the minutes in Hindi, Marathi or
-                English, links every decision to the moment it was said, and turns
-                approved action items into assigned tasks.
-              </p>
-            </div>
+            <h1 className="mx-auto mt-6 max-w-[18ch] font-display text-[38px] leading-[1.08] text-slateink sm:mt-8 sm:max-w-[19ch] sm:text-[58px] lg:text-[82px]">
+              Meetings should end with decisions, not notes.
+            </h1>
 
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <p className="mx-auto mt-5 max-w-[56ch] text-[15px] leading-7 text-slateink/70 sm:mt-6 sm:text-[17px]">
+              MeetMind listens to your meeting, writes the minutes in Hindi, Marathi or English, and shows you
+              the exact second every decision was made. Approved action items become assigned tasks.
+            </p>
+
+            <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href="/register"
-                className="inline-flex h-11 items-center justify-center rounded-control bg-marketing-brand px-6 text-sm font-medium text-white hover:bg-marketing-brand-deep active:scale-[0.98] transition-all duration-120"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-brand px-7 text-[14px] font-semibold text-white transition-all duration-200 hover:bg-brand-dark active:scale-[0.98]"
               >
                 Create your workspace
               </Link>
-              <a
-                href="#how"
-                className="inline-flex h-11 items-center justify-center rounded-control border border-white/15 bg-white/[0.03] px-6 text-sm font-medium text-marketing-paper hover:bg-white/10 transition-colors duration-200"
+              <ScrollLink
+                targetId="how"
+                className="glass inline-flex h-12 items-center justify-center rounded-full px-6 text-[14px] font-medium text-slateink transition-colors duration-200 hover:bg-white/70"
               >
                 See how it works
-              </a>
+              </ScrollLink>
             </div>
-          </div>
 
-          <div className="section-fade px-6 pb-16">
-            <div className="mx-auto max-w-[1000px]">
+            <div className="mx-auto mt-10 max-w-[1040px] text-left sm:mt-14">
               <WorkspacePreviewMock />
             </div>
           </div>
@@ -143,17 +67,17 @@ export default function LandingPage() {
 
         <PhraseTicker />
 
-        {/* Problem strip */}
-        <section className="mx-auto max-w-[1200px] px-6 py-24 lg:py-[140px]">
+        {/* Problem */}
+        <section className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 sm:py-20 lg:py-28">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-marketing-muted">
-              Why teams lose momentum
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slateink/50">
+              Why meetings lose value
             </p>
-            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="mt-6 grid gap-6 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3">
               {PROBLEM_LINES.map((line) => (
                 <p
                   key={line}
-                  className="text-xl font-medium leading-8 text-marketing-paper border-l border-white/15 pl-5"
+                  className="border-l-2 border-brand/40 pl-4 font-display text-[20px] leading-[1.32] text-slateink sm:text-[23px]"
                 >
                   {line}
                 </p>
@@ -166,52 +90,90 @@ export default function LandingPage() {
 
         <AlternatingFeatures />
 
+        <EvidenceBand />
+
         <RoleStrip />
 
         <FaqAccordion />
 
         {/* Closing CTA */}
-        <section className="relative overflow-hidden border-t border-white/10 hero-glow">
-          <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-6 px-6 py-24 text-center md:flex-row md:text-left">
-            <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-marketing-muted">
+        <section className="mx-auto max-w-[1180px] px-4 pb-16 sm:px-6 sm:pb-20">
+          <div className="glass relative overflow-hidden rounded-[28px] px-5 py-11 text-center sm:rounded-[32px] sm:px-12 sm:py-16">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand/10 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-skysoft/70 blur-3xl"
+            />
+
+            <div className="relative">
+              <span className="inline-block rounded-full bg-brand-soft px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-dark">
                 Ready when you are
-              </p>
-              <h2 className="mt-2 text-[36px] lg:text-[44px] font-semibold leading-[1.08] tracking-[-0.02em] text-marketing-paper">
-                Turn your next meeting into work.
+              </span>
+              <h2 className="mx-auto mt-4 max-w-[26ch] font-display text-[32px] leading-[1.12] text-slateink sm:text-[42px] lg:text-[48px]">
+                Turn your next meeting into tracked work.
               </h2>
-            </Reveal>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/register"
-                className="inline-flex h-11 items-center justify-center rounded-control bg-marketing-brand px-6 text-sm font-medium text-white hover:bg-marketing-brand-deep active:scale-[0.98] transition-all duration-120"
-              >
-                Create your workspace
-              </Link>
-              <Link
-                href="/login"
-                className="inline-flex h-11 items-center justify-center rounded-control px-5 text-sm font-medium text-[#C7CCD8] hover:bg-white/10 hover:text-marketing-paper transition-colors duration-200"
-              >
-                Sign in
-              </Link>
+              <p className="mx-auto mt-3 max-w-[54ch] text-[14px] leading-7 text-slateink/70 sm:text-[15px]">
+                Record in Hindi, Marathi or English, verify every decision against audio, and assign approved tasks in minutes.
+              </p>
+              <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+                <Link
+                  href="/register"
+                  className="inline-flex h-12 items-center justify-center rounded-full bg-brand px-7 text-[14px] font-semibold text-white shadow-pill transition-all duration-200 hover:bg-brand-dark active:scale-[0.98]"
+                >
+                  Create your workspace
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-slateink/15 bg-white/80 px-6 text-[14px] font-medium text-slateink transition-all duration-200 hover:bg-white"
+                >
+                  Sign in
+                </Link>
+              </div>
+              <p className="mt-6 text-[12px] text-slateink/50">
+                Consent recorded · Private project audio · Human approval before task creation
+              </p>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/10 bg-marketing-ink">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold text-marketing-paper">MeetMind</p>
-            <p className="mt-1 text-xs text-marketing-muted">
-              Meeting-to-task platform with evidence-linked minutes.
-            </p>
+      <footer className="border-t border-slateink/10 bg-white/60 backdrop-blur">
+        <div className="mx-auto flex max-w-[1180px] flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-[13px] font-bold text-white">
+              M
+            </span>
+            <div>
+              <p className="font-display text-lg text-slateink">MeetMind</p>
+              <p className="text-[12px] text-slateink/60">
+                Meetings become decisions, decisions become tracked work.
+              </p>
+            </div>
           </div>
-          <div className="flex items-center gap-6 text-xs font-medium text-marketing-muted">
-            <Link href="/login" className="hover:text-marketing-paper">
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[13px] font-medium text-slateink/65 sm:gap-x-6">
+            <ScrollLink targetId="how" className="transition-colors hover:text-slateink">
+              How it works
+            </ScrollLink>
+            <ScrollLink targetId="features" className="transition-colors hover:text-slateink">
+              Features
+            </ScrollLink>
+            <ScrollLink targetId="evidence" className="transition-colors hover:text-slateink">
+              Evidence
+            </ScrollLink>
+            <ScrollLink targetId="faq" className="transition-colors hover:text-slateink">
+              FAQ
+            </ScrollLink>
+            <Link href="/login" className="transition-colors hover:text-slateink">
               Sign in
             </Link>
-            <Link href="/register" className="hover:text-marketing-paper">
+            <Link
+              href="/register"
+              className="rounded-full bg-brand-soft px-3.5 py-1.5 font-semibold text-brand-dark transition-colors hover:bg-brand hover:text-white"
+            >
               Get started
             </Link>
           </div>

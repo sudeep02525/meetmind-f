@@ -1,7 +1,7 @@
 "use client";
 
 // 1. external libraries
-import { AlertTriangle, RefreshCw } from "lucide-react";
+import { AlertTriangle, Check, RefreshCw } from "lucide-react";
 
 // 2. components
 import Button from "@/components/ui/Button";
@@ -71,6 +71,7 @@ export default function ProcessingStepper({
 
   const foundIdx = STEPS.findIndex((s) => s.key === status);
   const activeIndex = foundIdx === -1 ? 0 : foundIdx;
+  const isReady = status === "draft_ready";
   const displayMessage = stageMessage || "Processing your meeting...";
 
   return (
@@ -85,19 +86,23 @@ export default function ProcessingStepper({
 
       <ol className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {STEPS.map((step, i) => {
-          const state =
-            i < activeIndex ? "done" : i === activeIndex ? "active" : "todo";
+          const isStepDone = i < activeIndex || (isReady && i === activeIndex);
+          const state = isStepDone ? "done" : i === activeIndex ? "active" : "todo";
           return (
             <li key={step.key} className="flex items-start gap-2">
-              <span
-                className={
-                  state === "active"
-                    ? "mt-1 h-2 w-2 animate-pulse rounded-full bg-primary shrink-0"
-                    : state === "done"
-                    ? "mt-1 h-2 w-2 rounded-full bg-success shrink-0"
-                    : "mt-1 h-2 w-2 rounded-full bg-line shrink-0"
-                }
-              />
+              {state === "done" && isReady && i === activeIndex ? (
+                <Check className="mt-0.5 h-3.5 w-3.5 text-success shrink-0" />
+              ) : (
+                <span
+                  className={
+                    state === "active"
+                      ? "mt-1 h-2 w-2 animate-pulse rounded-full bg-primary shrink-0"
+                      : state === "done"
+                      ? "mt-1 h-2 w-2 rounded-full bg-success shrink-0"
+                      : "mt-1 h-2 w-2 rounded-full bg-line shrink-0"
+                  }
+                />
+              )}
               <span
                 className={
                   state === "todo"

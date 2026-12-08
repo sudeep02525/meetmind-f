@@ -1,5 +1,5 @@
 // 1. external libraries
-import { Inter } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 
 // 2. components
 import Toaster from "@/components/ui/Toaster";
@@ -15,6 +15,15 @@ const inter = Inter({
   display: "swap",
 });
 
+// display serif for the marketing page headlines
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 export const metadata = {
   title: "MeetMind — Turn meetings into decisions and tasks",
   description:
@@ -23,8 +32,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="min-h-screen bg-canvas font-sans text-ink">
+    <html
+      lang="en"
+      className={`${inter.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen bg-canvas font-sans text-ink" suppressHydrationWarning>
         <Providers>
           {children}
           <Toaster />

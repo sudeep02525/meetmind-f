@@ -8,7 +8,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 // 2. components
 import AudioPlayer, { AudioPlayerBar } from "@/components/meetings/AudioPlayer";
-import EvidencePanel from "@/components/meetings/EvidencePanel";
+import EvidenceRailAndModal from "@/components/meetings/EvidenceRailAndModal";
 import MeetingHeader from "@/components/meetings/MeetingHeader";
 import MomPreview, { EvidenceMapList } from "@/components/meetings/MomPreview";
 import ProcessingStepper from "@/components/meetings/ProcessingStepper";
@@ -16,7 +16,6 @@ import TranscriptView from "@/components/meetings/TranscriptView";
 import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
-import Modal from "@/components/ui/Modal";
 import Skeleton from "@/components/ui/Skeleton";
 import Tabs from "@/components/ui/Tabs";
 
@@ -258,40 +257,18 @@ function MeetingWorkspaceContent() {
             )}
           </div>
 
-          <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-20">
-            <EvidencePanel
-              selectedItem={selectedItem}
-              segmentsById={segmentsById}
-              speakers={speakers}
-              isLoading={transcriptQuery.isLoading}
-              onClose={() => setSelectedItem(null)}
-              onJumpToSegment={(segId) => focusEvidence(segId, { setTab })}
-            />
-          </div>
+          <EvidenceRailAndModal
+            selectedItem={selectedItem}
+            segmentsById={segmentsById}
+            speakers={speakers}
+            isLoading={transcriptQuery.isLoading}
+            mobileOpen={mobileEvidenceOpen}
+            onCloseMobile={() => setMobileEvidenceOpen(false)}
+            onClearSelection={() => setSelectedItem(null)}
+            onJumpToSegment={(segId) => focusEvidence(segId, { setTab })}
+          />
         </div>
       )}
-
-      <Modal
-        open={mobileEvidenceOpen}
-        onClose={() => setMobileEvidenceOpen(false)}
-        title="Transcript evidence"
-        size="md"
-      >
-        <EvidencePanel
-          selectedItem={selectedItem}
-          segmentsById={segmentsById}
-          speakers={speakers}
-          isLoading={transcriptQuery.isLoading}
-          onClose={() => {
-            setSelectedItem(null);
-            setMobileEvidenceOpen(false);
-          }}
-          onJumpToSegment={(segId) => {
-            setMobileEvidenceOpen(false);
-            focusEvidence(segId, { setTab });
-          }}
-        />
-      </Modal>
     </div>
   );
 }

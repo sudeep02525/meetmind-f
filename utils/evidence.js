@@ -4,7 +4,8 @@ import usePlayerStore from "@/store/playerStore";
 export const focusEvidence = (segId, { setTab } = {}) => {
   if (!segId) return;
   setTab?.("transcript");
-  const highlight = () => {
+
+  const tryHighlight = () => {
     const el = document.getElementById(`seg-${segId}`);
     if (!el) return false;
     el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -17,9 +18,15 @@ export const focusEvidence = (segId, { setTab } = {}) => {
     return true;
   };
 
-  requestAnimationFrame(() => {
-    if (!highlight()) {
-      setTimeout(highlight, 120);
+  let attempts = 0;
+  const maxAttempts = 6;
+  const poll = () => {
+    if (tryHighlight()) return;
+    attempts += 1;
+    if (attempts < maxAttempts) {
+      setTimeout(poll, 100);
     }
-  });
+  };
+
+  requestAnimationFrame(poll);
 };

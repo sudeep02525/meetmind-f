@@ -15,13 +15,11 @@ export default {
         warning: "#D97706",
         danger: "#DC2626",
         info: "#0369A1",
-        marketing: {
-          ink: { DEFAULT: "#0B0D12", soft: "#12151C", line: "#1E232D" },
-          paper: { DEFAULT: "#FFFFFF", soft: "#F6F7F9" },
-          brand: { DEFAULT: "#5B5BF5", soft: "#EEEEFF", deep: "#3B3BD6" },
-          accent: "#22D3A6",
-          muted: "#8A93A6",
-        },
+        brand: { DEFAULT: "#EF6A3D", dark: "#D9562C", soft: "#FDEBE3" },
+        skysoft: "#DCEAF6",
+        cream: "#F8F2E9",
+        navy: { DEFAULT: "#0A1A28", soft: "#12293B" },
+        slateink: "#12212E",
       },
       borderRadius: {
         card: "16px",
@@ -30,10 +28,12 @@ export default {
       },
       boxShadow: {
         card: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06)",
+        glass: "0 18px 50px -18px rgba(18,33,46,0.28), 0 2px 8px rgba(18,33,46,0.06)",
+        pill: "0 6px 18px -6px rgba(18,33,46,0.25)",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
       },
       transitionDuration: {
         120: "120ms",
@@ -56,10 +56,20 @@ export default {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        floaty: {
+          "0%, 100%": { transform: "translateY(0) rotate(-1.5deg)" },
+          "50%": { transform: "translateY(-10px) rotate(1deg)" },
+        },
+        wave: {
+          "0%, 100%": { transform: "scaleY(0.35)" },
+          "50%": { transform: "scaleY(1)" },
+        },
       },
       animation: {
         fadeIn: "fadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
         riseIn: "riseIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
+        floaty: "floaty 7s ease-in-out infinite",
+        wave: "wave 1s ease-in-out infinite",
       },
     },
   },

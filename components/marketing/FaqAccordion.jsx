@@ -2,27 +2,24 @@
 
 // 1. external libraries
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 
-// 2. components
-import Reveal from "@/components/ui/Reveal";
-
-const FAQS = [
+const QUESTIONS = [
   {
-    q: "What happens if nobody is named as an owner in the meeting?",
-    a: "MeetMind highlights the action item in amber as unassigned and keeps it out of the task board until a manager picks a real project member during review.",
+    q: "What happens if the AI gets something wrong?",
+    a: "Nothing becomes official automatically. Every decision, question and action item is created as a draft, and a manager confirms or rejects each one before the minutes are approved. Owners and due dates are resolved against real project members and real dates — if they cannot be, the item stays pending instead of guessing.",
   },
   {
-    q: "How does it handle mixed Hindi, Marathi and English speech?",
-    a: "Audio is transcribed with codemix speech-to-text so sentences that switch languages mid-thought remain intact and searchable.",
+    q: "Does it work with Hindi, Marathi and English in one sentence?",
+    a: "Yes. Speech is transcribed in code-mixed mode, so a line like \u201clogin page almost complete hai, Riya Wednesday tak finish karegi\u201d stays as spoken instead of being forced into one language. Names and project vocabulary are passed as key terms to improve accuracy.",
   },
   {
-    q: "What if the AI extracts a tentative discussion as a decision?",
-    a: "Every extracted item starts as a draft. Nothing becomes a task without explicit manager approval, and every claim links straight to the audio timestamp so it can be verified in one click.",
+    q: "Can I check where a decision came from?",
+    a: "Every decision and task carries evidence: the transcript segment, the speaker and the timestamp. Click it and the transcript scrolls to that line and the audio plays from that second.",
   },
   {
-    q: "Who can access recordings and transcripts?",
-    a: "All meetings, audio streams and minutes are scoped strictly to members of that project and company. People outside the project cannot see them.",
+    q: "Who can see a meeting?",
+    a: "Only members of that project, plus company admins. Audio is served through an authenticated route, never a public link, and every meeting stores the consent confirmation from the person who recorded it.",
   },
 ];
 
@@ -30,49 +27,38 @@ export default function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-24 lg:py-[140px]">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <Reveal className="lg:col-span-4 space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-marketing-muted">
-            Edge cases
-          </p>
-          <h2 className="text-[36px] lg:text-[40px] font-semibold leading-[1.08] tracking-[-0.02em] text-marketing-paper">
-            How it handles the hard cases.
-          </h2>
-          <p className="text-[17px] leading-[28px] text-[#C7CCD8]">
-            Built for messy real-world meetings, not scripted demos.
-          </p>
-        </Reveal>
+    <section id="faq" className="mx-auto max-w-[900px] scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:py-32">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slateink/50">Questions</p>
+      <h2 className="mt-3 font-display text-[30px] leading-[1.16] text-slateink sm:text-[38px] lg:text-[42px]">
+        The parts people ask about first
+      </h2>
 
-        <div className="lg:col-span-8 divide-y divide-white/10 rounded-hero border border-white/10 bg-white/[0.03] px-6">
-          {FAQS.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div key={item.q} className="py-5">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                  className="flex w-full items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marketing-brand/60 rounded"
-                >
-                  <span className="text-base font-medium text-marketing-paper">
-                    {item.q}
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-marketing-muted transition-transform duration-320 ${
-                      isOpen ? "rotate-180 text-marketing-paper" : ""
-                    }`}
-                  />
-                </button>
-                <div className="accordion-panel" data-open={isOpen ? "true" : "false"}>
-                  <div className="accordion-inner">
-                    <p className="pt-3 text-sm leading-6 text-[#C7CCD8]">{item.a}</p>
-                  </div>
+      <div className="mt-8 divide-y divide-slateink/10 border-y border-slateink/10 sm:mt-10">
+        {QUESTIONS.map((item, index) => {
+          const isOpen = openIndex === index;
+          return (
+            <div key={item.q}>
+              <button
+                type="button"
+                onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                aria-expanded={isOpen}
+                className="flex w-full items-center justify-between gap-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:gap-6 sm:py-5"
+              >
+                <span className="text-[15px] font-medium text-slateink">{item.q}</span>
+                <Plus
+                  className={`h-4 w-4 shrink-0 text-slateink/50 transition-transform duration-320 ${
+                    isOpen ? "rotate-45" : ""
+                  }`}
+                />
+              </button>
+              <div className="accordion-panel" data-open={isOpen}>
+                <div className="accordion-inner">
+                  <p className="max-w-[70ch] pb-6 text-[14px] leading-7 text-slateink/70">{item.a}</p>
                 </div>
               </div>
-            );
-          })}
-        </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

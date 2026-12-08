@@ -9,6 +9,8 @@ import { cn } from "@/utils/cn";
 const VARIANT_CLASSES = {
   primary:
     "bg-primary text-white hover:bg-primary-dark border border-transparent shadow-sm",
+  brand:
+    "rounded-full bg-brand text-white hover:bg-brand-dark border border-transparent shadow-pill focus-visible:ring-brand/40",
   secondary:
     "bg-surface text-ink border border-line hover:bg-slate-50",
   ghost:

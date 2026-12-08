@@ -14,12 +14,8 @@ import {
 } from "@/components/meetings/ApprovalPanels";
 import AudioPlayer, { AudioPlayerBar } from "@/components/meetings/AudioPlayer";
 import EvidencePanel from "@/components/meetings/EvidencePanel";
-import {
-  ActionItemEditorRow,
-  DecisionEditorRow,
-} from "@/components/meetings/ReviewItemEditors";
+import ReviewSectionsList from "@/components/meetings/ReviewSectionsList";
 import ReviewToolbar from "@/components/meetings/ReviewToolbar";
-import Card from "@/components/ui/Card";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import ErrorState from "@/components/ui/ErrorState";
 import Modal from "@/components/ui/Modal";
@@ -231,63 +227,16 @@ export default function MeetingReviewPage() {
       <ApprovalResultBanner result={approvalResult} projectId={projectId} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-8 space-y-5">
-          <Card className="space-y-2.5">
-            <h2 className="text-base font-semibold text-ink">Summary</h2>
-            <textarea
-              rows={4}
-              disabled={approvedLocked}
-              value={draft.summary || ""}
-              onChange={(e) => patchField("summary", e.target.value)}
-              onBlur={scheduleAutosave}
-              aria-label="Meeting summary"
-              className="w-full rounded-control border border-line bg-surface px-3 py-2 text-sm leading-6 text-ink focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:bg-slate-50"
-            />
-          </Card>
-
-          <Card className="space-y-3">
-            <h2 className="text-base font-semibold text-ink">Decisions</h2>
-            {(draft.decisions || []).length === 0 ? (
-              <p className="text-sm text-muted">No decisions extracted.</p>
-            ) : (
-              <div className="space-y-3">
-                {(draft.decisions || []).map((d) => (
-                  <DecisionEditorRow
-                    key={d._id}
-                    decision={d}
-                    disabled={approvedLocked}
-                    segmentsById={segmentsById}
-                    onPatch={(id, changes) => patchItem("decisions", id, changes)}
-                    onBlurSave={scheduleAutosave}
-                    onOpenEvidence={handleOpenEvidence}
-                  />
-                ))}
-              </div>
-            )}
-          </Card>
-
-          <Card className="space-y-3">
-            <h2 className="text-base font-semibold text-ink">Action items</h2>
-            {actionItems.length === 0 ? (
-              <p className="text-sm text-muted">No action items extracted.</p>
-            ) : (
-              <div className="space-y-3">
-                {actionItems.map((item) => (
-                  <ActionItemEditorRow
-                    key={item._id}
-                    item={item}
-                    members={members}
-                    disabled={approvedLocked}
-                    segmentsById={segmentsById}
-                    onPatch={(id, changes) => patchItem("actionItems", id, changes)}
-                    onBlurSave={scheduleAutosave}
-                    onOpenEvidence={handleOpenEvidence}
-                  />
-                ))}
-              </div>
-            )}
-          </Card>
-        </div>
+        <ReviewSectionsList
+          draft={draft}
+          members={members}
+          segmentsById={segmentsById}
+          disabled={approvedLocked}
+          onPatchField={patchField}
+          onPatchItem={patchItem}
+          onBlurSave={scheduleAutosave}
+          onOpenEvidence={handleOpenEvidence}
+        />
 
         <div className="lg:col-span-4 lg:sticky lg:top-20">
           <ApprovalSummaryCard
@@ -320,7 +269,7 @@ export default function MeetingReviewPage() {
         size="md"
       >
         <div className="space-y-4">
-          <AudioPlayerBar fallbackDurationSec={meeting.durationSec} />
+          <AudioPlayerBar fallbackDurationSec={meeting.durationSec} sticky={false} />
           <EvidencePanel
             selectedItem={evidenceModalItem}
             segmentsById={segmentsById}

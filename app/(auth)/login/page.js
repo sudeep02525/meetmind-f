@@ -11,7 +11,6 @@ import { AlertCircle, Eye, EyeOff } from "lucide-react";
 // 2. components
 import AuthBrandShell from "@/components/layout/AuthBrandShell";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
 import Input from "@/components/ui/Input";
 
 // 4. store
@@ -25,6 +24,9 @@ import { applyFieldErrors, messageFor } from "@/utils/errors";
 
 // 7. validators
 import { loginSchema } from "@/validators/auth.validators";
+
+const FIELD_CLASS =
+  "rounded-xl border-slateink/15 bg-white focus:border-brand focus-visible:ring-brand/30";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -67,93 +69,106 @@ function LoginFormContent() {
   };
 
   return (
-    <AuthBrandShell cardWidthClass="max-w-sm">
-      <Card>
-        <div className="mb-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">Sign in</h2>
-          <p className="mt-1 text-sm text-muted">
-            Access your company workspace and meeting tasks.
-          </p>
-        </div>
-
-        {expired && !bannerError ? (
-          <div className="mb-4 flex items-start gap-2 rounded-control border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-warning">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>Your session expired. Please sign in again.</span>
-          </div>
-        ) : null}
-
-        {bannerError ? (
-          <div className="mb-4 flex items-start gap-2 rounded-control border border-red-200 bg-red-50 px-3 py-2.5 text-xs text-danger">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{bannerError}</span>
-          </div>
-        ) : null}
-
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-          <Input
-            label="Work email"
-            type="email"
-            autoComplete="email"
-            placeholder="name@company.com"
-            required
-            error={errors.email?.message}
-            {...register("email")}
-          />
-
-          <Input
-            label="Password"
-            type={showPassword ? "text" : "password"}
-            autoComplete="current-password"
-            placeholder="Enter your password"
-            required
-            error={errors.password?.message}
-            rightElement={
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                className="text-muted hover:text-ink"
-              >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
-            }
-            {...register("password")}
-          />
-
-          <label className="flex items-center gap-2 text-xs text-muted cursor-pointer">
-            <input
-              type="checkbox"
-              className="h-4 w-4 rounded border-line text-primary focus:ring-primary/40"
-              {...register("rememberMe")}
-            />
-            <span>Remember me on this device</span>
-          </label>
-
-          <Button
-            type="submit"
-            fullWidth
-            loading={isSubmitting}
-            loadingText="Signing in..."
-          >
-            Sign in
-          </Button>
-        </form>
-
-        <p className="mt-5 text-center text-xs text-muted">
-          New company?{" "}
-          <Link href="/register" className="font-medium text-primary hover:text-primary-dark">
-            Create a workspace
-          </Link>
+    <AuthBrandShell cardWidthClass="max-w-md">
+      <div className="mb-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-dark">
+          Welcome back
         </p>
-      </Card>
+        <h2 className="mt-1 font-display text-[32px] leading-[1.14] text-slateink">
+          Sign in to MeetMind
+        </h2>
+        <p className="mt-1.5 text-[13px] leading-6 text-slateink/70">
+          Access your company workspace and meeting tasks.
+        </p>
+      </div>
+
+      {expired && !bannerError ? (
+        <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-warning">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>Your session expired. Please sign in again.</span>
+        </div>
+      ) : null}
+
+      {bannerError ? (
+        <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-danger">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{bannerError}</span>
+        </div>
+      ) : null}
+
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <Input
+          label="Work email"
+          type="email"
+          autoComplete="email"
+          placeholder="name@company.com"
+          required
+          className={FIELD_CLASS}
+          error={errors.email?.message}
+          {...register("email")}
+        />
+
+        <Input
+          label="Password"
+          type={showPassword ? "text" : "password"}
+          autoComplete="current-password"
+          placeholder="Enter your password"
+          required
+          className={FIELD_CLASS}
+          error={errors.password?.message}
+          rightElement={
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="text-muted hover:text-slateink"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          }
+          {...register("password")}
+        />
+
+        <label className="flex cursor-pointer items-center gap-2 text-xs text-slateink/70">
+          <input
+            type="checkbox"
+            className="h-4 w-4 rounded border-slateink/20 accent-brand focus:ring-brand/40"
+            {...register("rememberMe")}
+          />
+          <span>Remember me on this device</span>
+        </label>
+
+        <Button
+          type="submit"
+          variant="brand"
+          fullWidth
+          loading={isSubmitting}
+          loadingText="Signing in..."
+          className="h-11 rounded-full text-[14px] font-semibold"
+        >
+          Sign in
+        </Button>
+      </form>
+
+      <p className="mt-6 text-center text-[13px] text-slateink/70">
+        New company?{" "}
+        <Link href="/register" className="font-semibold text-brand hover:text-brand-dark">
+          Create a workspace
+        </Link>
+      </p>
     </AuthBrandShell>
   );
 }
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="mx-auto w-full max-w-sm p-6 text-center text-sm text-muted">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="mx-auto w-full max-w-md p-6 text-center text-sm text-slateink/60">
+          Loading...
+        </div>
+      }
+    >
       <LoginFormContent />
     </Suspense>
   );
