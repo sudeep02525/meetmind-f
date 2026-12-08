@@ -1,0 +1,210 @@
+"use client";
+
+// 1. external libraries
+import Link from "next/link";
+import { CheckCircle2, Circle, Clock, X } from "lucide-react";
+
+// 2. components
+import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import Skeleton from "@/components/ui/Skeleton";
+import StatusPill from "@/components/ui/StatusPill";
+
+// 6. utils
+import {
+  formatCount,
+  formatDate,
+  formatDueText,
+  formatFeedTime,
+  isTaskOverdue,
+} from "@/utils/format";
+
+export function OnboardingCard({ steps = [], onDismiss }) {
+  return (
+    <Card className="border-indigo-200 bg-primary-soft/40">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-sm font-semibold text-ink">
+            Welcome to MeetMind — 3 steps to get started
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-4">
+            {steps.map((step, idx) => (
+              <Link
+                key={step.label}
+                href={step.href}
+                className="inline-flex items-center gap-2 text-xs font-medium text-ink hover:text-primary"
+              >
+                {step.done ? (
+                  <CheckCircle2 className="h-4 w-4 text-success" />
+                ) : (
+                  <Circle className="h-4 w-4 text-muted" />
+                )}
+                <span className={step.done ? "line-through text-muted" : ""}>
+                  {idx + 1}. {step.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onDismiss}
+          aria-label="Dismiss welcome checklist"
+          className="rounded-control p-1 text-muted hover:bg-white/70 hover:text-ink"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+    </Card>
+  );
+}
+
+export function NeedsReviewCard({ meetings = [] }) {
+  return (
+    <Card className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-base font-semibold text-ink">Needs your review</h2>
+        <span className="text-xs text-muted tabular-nums">
+          {formatCount(meetings.length, "meeting")}
+        </span>
+      </div>
+      {meetings.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted">
+          No drafts waiting for review right now.
+        </p>
+      ) : (
+        <div className="divide-y divide-line">
+          {meetings.slice(0, 5).map((m) => (
+            <div
+              key={m._id}
+              className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  {m.project?.key ? (
+                    <Badge tone="primary" className="font-mono">
+                      {m.project.key}
+                    </Badge>
+                  ) : null}
+                  <p className="truncate text-sm font-medium text-ink">{m.title}</p>
+                </div>
+                <p className="mt-0.5 text-xs text-muted">
+                  Draft ready {formatFeedTime(m.updatedAt || m.createdAt)}
+                </p>
+              </div>
+              <Link href={`/meetings/${m._id}/review`}>
+                <Button variant="secondary" size="sm">
+                  Review
+                </Button>
+              </Link>
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+export function MyTasksDueCard({ tasks = [], loading = false, fullWidth = false }) {
+  return (
+    <Card className={`space-y-4 ${fullWidth ? "lg:col-span-2" : ""}`}>
+      <div className="flex items-center justify-between">
+        <h2 className="text-base font-semibold text-ink">My tasks due soon</h2>
+        <Link href="/tasks" className="text-xs font-medium text-primary hover:text-primary-dark">
+          View all
+        </Link>
+      </div>
+      {loading ? (
+        <Skeleton variant="line" count={4} />
+      ) : tasks.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted">
+          Nothing assigned to you right now.
+        </p>
+      ) : (
+        <div className="divide-y divide-line">
+          {tasks.map((task) => {
+            const overdue = isTaskOverdue(task);
+            return (
+              <Link
+                key={task._id}
+                href={
+                  task.project?._id ? `/projects/${task.project._id}/tasks` : "/tasks"
+                }
+                className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0 hover:bg-slate-50/70 rounded-control px-2 -mx-2"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    {task.code ? (
+                      <span className="font-mono text-xs text-muted">{task.code}</span>
+                    ) : null}
+                    <p className="truncate text-sm font-medium text-ink">{task.title}</p>
+                  </div>
+                  <p
+                    className={`mt-0.5 flex items-center gap-1 text-xs ${
+                      overdue ? "font-medium text-danger" : "text-muted"
+                    }`}
+                  >
+                    <Clock className="h-3 w-3" />
+                    <span>{formatDueText(task.dueDate, task.status === "done")}</span>
+                  </p>
+                </div>
+                <StatusPill status={task.status} kind="task" size="sm" />
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+export function RecentMeetingsCard({ meetings = [] }) {
+  return (
+    <Card className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-base font-semibold text-ink">Recent meetings</h2>
+        <Link href="/projects" className="text-xs font-medium text-primary hover:text-primary-dark">
+          All projects
+        </Link>
+      </div>
+      {meetings.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted">
+          No meetings recorded yet. Open a project to upload your first meeting.
+        </p>
+      ) : (
+        <div className="divide-y divide-line">
+          {meetings.slice(0, 5).map((meeting) => (
+            <Link
+              key={meeting._id}
+              href={`/meetings/${meeting._id}`}
+              className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0 hover:bg-slate-50 rounded-control px-2 -mx-2"
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  {meeting.project?.key ? (
+                    <Badge tone="primary" className="font-mono">
+                      {meeting.project.key}
+                    </Badge>
+                  ) : null}
+                  <p className="truncate text-sm font-medium text-ink">{meeting.title}</p>
+                </div>
+                <p className="mt-0.5 text-xs text-muted tabular-nums">
+                  {formatDate(meeting.meetingDate || meeting.createdAt)}
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                {typeof meeting.taskCount === "number" ? (
+                  <span className="text-xs text-muted tabular-nums">
+                    {formatCount(meeting.taskCount, "task")}
+                  </span>
+                ) : null}
+                <StatusPill status={meeting.status} kind="meeting" size="sm" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+    </Card>
+  );
+}

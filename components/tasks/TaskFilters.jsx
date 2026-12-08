@@ -1,0 +1,115 @@
+"use client";
+
+// 2. components
+import SearchInput from "@/components/ui/SearchInput";
+
+const MINE_SEGMENTS = [
+  { key: "all", label: "All" },
+  { key: "todo", label: "To do" },
+  { key: "in_progress", label: "In progress" },
+  { key: "done", label: "Done" },
+  { key: "overdue", label: "Overdue" },
+];
+
+export default function TaskFilters({
+  mode = "project",
+  search = "",
+  onSearchChange,
+  assigneeId = "",
+  onAssigneeChange,
+  priority = "",
+  onPriorityChange,
+  overdueOnly = false,
+  onOverdueChange,
+  mineSegment = "all",
+  onMineSegmentChange,
+  members = [],
+  loading = false,
+}) {
+  if (mode === "mine") {
+    return (
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-1 rounded-control border border-line bg-surface p-1">
+          {MINE_SEGMENTS.map((seg) => {
+            const active = mineSegment === seg.key;
+            return (
+              <button
+                key={seg.key}
+                type="button"
+                onClick={() => onMineSegmentChange?.(seg.key)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                  active
+                    ? "bg-primary-soft text-primary-dark"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                {seg.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <SearchInput
+          value={search}
+          onChange={onSearchChange}
+          placeholder="Search my tasks..."
+          loading={loading}
+          className="w-full sm:max-w-xs"
+          ariaLabel="Search my tasks"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <SearchInput
+        value={search}
+        onChange={onSearchChange}
+        placeholder="Search tasks by title or code..."
+        loading={loading}
+        className="w-full sm:w-64"
+        ariaLabel="Search project tasks"
+      />
+
+      <select
+        aria-label="Filter by assignee"
+        value={assigneeId}
+        onChange={(e) => onAssigneeChange?.(e.target.value)}
+        className="h-10 rounded-control border border-line bg-surface px-3 text-sm text-ink focus:border-primary focus-visible:outline-none"
+      >
+        <option value="">All assignees</option>
+        {members.map((m) => {
+          const u = m.user || m;
+          return (
+            <option key={u._id} value={u._id}>
+              {u.name}
+            </option>
+          );
+        })}
+      </select>
+
+      <select
+        aria-label="Filter by priority"
+        value={priority}
+        onChange={(e) => onPriorityChange?.(e.target.value)}
+        className="h-10 rounded-control border border-line bg-surface px-3 text-sm text-ink focus:border-primary focus-visible:outline-none"
+      >
+        <option value="">All priorities</option>
+        <option value="high">High priority</option>
+        <option value="medium">Medium priority</option>
+        <option value="low">Low priority</option>
+      </select>
+
+      <label className="inline-flex h-10 items-center gap-2 rounded-control border border-line bg-surface px-3 text-sm text-ink cursor-pointer">
+        <input
+          type="checkbox"
+          checked={overdueOnly}
+          onChange={(e) => onOverdueChange?.(e.target.checked)}
+          className="h-4 w-4 rounded border-line text-primary focus:ring-primary/40"
+        />
+        <span>Overdue only</span>
+      </label>
+    </div>
+  );
+}

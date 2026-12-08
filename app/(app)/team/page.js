@@ -1,0 +1,230 @@
+"use client";
+
+// 1. external libraries
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Copy, UserPlus, Users } from "lucide-react";
+
+// 2. components
+import PageHeader from "@/components/layout/PageHeader";
+import InviteEmployeeModal from "@/components/team/InviteEmployeeModal";
+import Avatar from "@/components/ui/Avatar";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import EmptyState from "@/components/ui/EmptyState";
+import ErrorState from "@/components/ui/ErrorState";
+import Skeleton from "@/components/ui/Skeleton";
+import StatusPill from "@/components/ui/StatusPill";
+
+// 3. hooks
+import usePermission from "@/hooks/usePermission";
+
+// 4. store
+import useAuthStore from "@/store/authStore";
+import { toast } from "@/store/uiStore";
+
+// 5. services
+import { getUsers, updateUser } from "@/services/userService";
+
+// 6. utils
+import { messageFor } from "@/utils/errors";
+import { formatDate } from "@/utils/format";
+
+// 7. constants
+import { queryKeys } from "@/constants/queryKeys";
+
+export default function TeamPage() {
+  const queryClient = useQueryClient();
+  const currentUser = useAuthStore((s) => s.user);
+  const { isAdmin } = usePermission();
+  const [inviteOpen, setInviteOpen] = useState(false);
+
+  const usersQuery = useQuery({
+    queryKey: queryKeys.users({ limit: 100 }),
+    queryFn: () => getUsers({ limit: 100 }),
+    enabled: isAdmin,
+  });
+
+  const updateUserMutation = useMutation({
+    mutationFn: ({ userId, payload }) => updateUser(userId, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["users"] });
+      toast.success("Employee updated");
+    },
+    onError: (error) => toast.error(messageFor(error)),
+  });
+
+  const copyLink = async (link) => {
+    if (!link) return;
+    try {
+      await navigator.clipboard.writeText(link);
+      toast.success("Invite link copied");
+    } catch {
+      toast.error("Could not copy link");
+    }
+  };
+
+  if (!isAdmin) {
+    return (
+      <EmptyState
+        title="Admin access required"
+        description="Only company admins can view and manage company employees."
+      />
+    );
+  }
+
+  const users = usersQuery.data?.items || [];
+  const activeCount = users.filter((u) => u.status === "active").length;
+  const invitedCount = users.filter((u) => u.status === "invited").length;
+  const adminCount = users.filter(
+    (u) => u.role === "company_admin" && u.status !== "inactive"
+  ).length;
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Team"
+        subtitle="Manage employees, workspace roles and pending invitations."
+        action={
+          <Button icon={UserPlus} onClick={() => setInviteOpen(true)}>
+            Invite employee
+          </Button>
+        }
+      />
+
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {[
+          { label: "Total", value: users.length },
+          { label: "Active", value: activeCount },
+          { label: "Invited", value: invitedCount },
+          { label: "Admins", value: adminCount },
+        ].map((stat) => (
+          <Card key={stat.label}>
+            <p className="text-2xl font-semibold text-ink tabular-nums">{stat.value}</p>
+            <p className="mt-1 text-xs font-medium text-muted">{stat.label}</p>
+          </Card>
+        ))}
+      </div>
+
+      {usersQuery.isLoading ? (
+        <Skeleton variant="table-row" count={5} />
+      ) : usersQuery.isError ? (
+        <ErrorState
+          message={messageFor(usersQuery.error)}
+          onRetry={() => usersQuery.refetch()}
+        />
+      ) : users.length === 0 ? (
+        <EmptyState
+          icon={Users}
+          title="No employees yet"
+          description="Invite your team members so you can add them to projects."
+          action={
+            <Button icon={UserPlus} onClick={() => setInviteOpen(true)}>
+              Invite employee
+            </Button>
+          }
+        />
+      ) : (
+        <div className="overflow-x-auto rounded-card border border-line bg-surface shadow-card">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-line bg-slate-50/70 text-xs font-medium text-muted">
+              <tr>
+                <th className="px-5 py-3">Person</th>
+                <th className="px-5 py-3">Company role</th>
+                <th className="px-5 py-3">Status</th>
+                <th className="px-5 py-3 text-right">Projects</th>
+                <th className="px-5 py-3">Last login</th>
+                <th className="px-5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {users.map((u) => {
+                const isSelf = currentUser?._id === u._id;
+                const isLastAdmin = u.role === "company_admin" && adminCount <= 1;
+                return (
+                  <tr key={u._id} className="hover:bg-slate-50/60">
+                    <td className="px-5 py-3.5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <Avatar name={u.name} src={u.avatarUrl} size="sm" />
+                        <div className="min-w-0">
+                          <p className="truncate font-medium text-ink">
+                            {u.name}
+                            {isSelf ? (
+                              <span className="ml-1.5 text-xs font-normal text-muted">
+                                (You)
+                              </span>
+                            ) : null}
+                          </p>
+                          <p className="truncate text-xs text-muted">{u.email}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-5 py-3.5">
+                      <select
+                        aria-label={`Role for ${u.name}`}
+                        value={u.role}
+                        disabled={isSelf || isLastAdmin}
+                        onChange={(e) =>
+                          updateUserMutation.mutate({
+                            userId: u._id,
+                            payload: { role: e.target.value },
+                          })
+                        }
+                        className="rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-ink disabled:bg-slate-50 disabled:text-muted"
+                      >
+                        <option value="member">Member</option>
+                        <option value="company_admin">Company Admin</option>
+                      </select>
+                    </td>
+                    <td className="px-5 py-3.5">
+                      <StatusPill status={u.status} kind="user" size="sm" />
+                    </td>
+                    <td className="px-5 py-3.5 text-right font-mono text-xs text-ink tabular-nums">
+                      {u.projectCount ?? u.projectsCount ?? 0}
+                    </td>
+                    <td className="px-5 py-3.5 text-xs text-muted tabular-nums">
+                      {u.lastLoginAt ? formatDate(u.lastLoginAt) : "Never"}
+                    </td>
+                    <td className="px-5 py-3.5 text-right">
+                      <div className="inline-flex items-center gap-2">
+                        {u.status === "invited" && u.inviteLink ? (
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            icon={Copy}
+                            onClick={() => copyLink(u.inviteLink)}
+                          >
+                            Copy link
+                          </Button>
+                        ) : null}
+                        {!isSelf && !isLastAdmin ? (
+                          <Button
+                            variant={u.status === "inactive" ? "secondary" : "danger"}
+                            size="sm"
+                            onClick={() =>
+                              updateUserMutation.mutate({
+                                userId: u._id,
+                                payload: {
+                                  status:
+                                    u.status === "inactive" ? "active" : "inactive",
+                                },
+                              })
+                            }
+                          >
+                            {u.status === "inactive" ? "Reactivate" : "Deactivate"}
+                          </Button>
+                        ) : null}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <InviteEmployeeModal open={inviteOpen} onClose={() => setInviteOpen(false)} />
+    </div>
+  );
+}

@@ -1,0 +1,88 @@
+"use client";
+
+// 1. external libraries
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Mic } from "lucide-react";
+
+// 2. components
+import PageHeader from "@/components/layout/PageHeader";
+import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
+import RoleBadge from "@/components/ui/RoleBadge";
+
+// 3. hooks
+import usePermission from "@/hooks/usePermission";
+
+// 6. utils
+import { cn } from "@/utils/cn";
+
+export default function ProjectTabs({ project }) {
+  const pathname = usePathname();
+  const projectId = project?._id;
+  const { canManageProject, canCreateMeeting, myProjectRole } = usePermission(projectId);
+
+  if (!projectId) return null;
+
+  const tabs = [
+    { href: `/projects/${projectId}`, label: "Overview", exact: true },
+    { href: `/projects/${projectId}/meetings`, label: "Meetings" },
+    { href: `/projects/${projectId}/tasks`, label: "Tasks" },
+    { href: `/projects/${projectId}/members`, label: "Members" },
+  ];
+
+  if (canManageProject) {
+    tabs.push({ href: `/projects/${projectId}/settings`, label: "Settings" });
+  }
+
+  return (
+    <div className="space-y-4">
+      <PageHeader
+        backHref="/projects"
+        backLabel="All projects"
+        title={project.name}
+        subtitle={project.description || "Project overview, meetings, decisions and tasks."}
+        badge={
+          <div className="flex items-center gap-2">
+            <Badge tone="primary" className="font-mono">
+              {project.key}
+            </Badge>
+            {myProjectRole ? <RoleBadge role={myProjectRole} /> : null}
+            {project.status === "archived" ? <Badge tone="muted">Archived</Badge> : null}
+          </div>
+        }
+        action={
+          canCreateMeeting && project.status !== "archived" ? (
+            <Link href={`/projects/${projectId}/meetings/new`}>
+              <Button icon={Mic}>New meeting</Button>
+            </Link>
+          ) : null
+        }
+      />
+
+      <nav className="border-b border-line" aria-label="Project sections">
+        <div className="flex items-center gap-6 overflow-x-auto">
+          {tabs.map((tab) => {
+            const active = tab.exact
+              ? pathname === tab.href
+              : pathname === tab.href || pathname.startsWith(`${tab.href}/`);
+            return (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                className={cn(
+                  "whitespace-nowrap border-b-2 py-3 text-sm font-medium transition-colors",
+                  active
+                    ? "border-primary text-primary"
+                    : "border-transparent text-muted hover:text-ink"
+                )}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
+}

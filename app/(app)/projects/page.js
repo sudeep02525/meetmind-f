@@ -1,0 +1,178 @@
+"use client";
+
+// 1. external libraries
+import { Suspense, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { FolderKanban, Plus } from "lucide-react";
+
+// 2. components
+import PageHeader from "@/components/layout/PageHeader";
+import ProjectCard from "@/components/projects/ProjectCard";
+import ProjectForm from "@/components/projects/ProjectForm";
+import Button from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import ErrorState from "@/components/ui/ErrorState";
+import Pagination from "@/components/ui/Pagination";
+import SearchInput from "@/components/ui/SearchInput";
+import Skeleton from "@/components/ui/Skeleton";
+
+// 3. hooks
+import useDebounce from "@/hooks/useDebounce";
+import usePermission from "@/hooks/usePermission";
+import useProjects from "@/hooks/useProjects";
+
+// 6. utils
+import { messageFor } from "@/utils/errors";
+
+function ProjectsContent() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const { isAdmin } = usePermission();
+
+  const initialSearch = searchParams.get("search") || "";
+  const initialStatus = searchParams.get("status") || "active";
+  const initialPage = Number(searchParams.get("page") || 1);
+
+  const [search, setSearch] = useState(initialSearch);
+  const [status, setStatus] = useState(initialStatus);
+  const [page, setPage] = useState(initialPage);
+  const [createOpen, setCreateOpen] = useState(false);
+
+  const debouncedSearch = useDebounce(search.trim(), 300);
+
+  const updateUrlParams = (next) => {
+    const params = new URLSearchParams(searchParams.toString());
+    Object.entries(next).forEach(([k, v]) => {
+      if (!v || (k === "page" && Number(v) === 1)) params.delete(k);
+      else params.set(k, String(v));
+    });
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
+  const projectsQuery = useProjects({
+    search: debouncedSearch || undefined,
+    status: status === "all" ? undefined : status,
+    page,
+    limit: 12,
+  });
+
+  const items = useMemo(() => projectsQuery.data?.items || [], [projectsQuery.data]);
+  const meta = projectsQuery.data?.meta;
+
+  const filteredItems = useMemo(() => {
+    if (!search.trim()) return items;
+    const q = search.trim().toLowerCase();
+    return items.filter(
+      (p) =>
+        p.name?.toLowerCase().includes(q) ||
+        p.key?.toLowerCase().includes(q) ||
+        p.description?.toLowerCase().includes(q)
+    );
+  }, [items, search]);
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Projects"
+        subtitle="Workspaces for your team's meetings, approved minutes and tasks."
+        action={
+          isAdmin ? (
+            <Button icon={Plus} onClick={() => setCreateOpen(true)}>
+              New project
+            </Button>
+          ) : null
+        }
+      />
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <SearchInput
+          value={search}
+          onChange={(val) => {
+            setSearch(val);
+            setPage(1);
+            updateUrlParams({ search: val.trim(), page: 1 });
+          }}
+          placeholder="Search projects by name or key..."
+          loading={projectsQuery.isFetching}
+          className="w-full sm:max-w-xs"
+          ariaLabel="Search projects"
+        />
+
+        <select
+          aria-label="Filter projects by status"
+          value={status}
+          onChange={(e) => {
+            const val = e.target.value;
+            setStatus(val);
+            setPage(1);
+            updateUrlParams({ status: val, page: 1 });
+          }}
+          className="h-10 rounded-control border border-line bg-surface px-3 text-sm text-ink focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        >
+          <option value="active">Active projects</option>
+          <option value="archived">Archived projects</option>
+          <option value="all">All statuses</option>
+        </select>
+      </div>
+
+      {projectsQuery.isLoading ? (
+        <Skeleton variant="card" count={6} />
+      ) : projectsQuery.isError ? (
+        <ErrorState
+          message={messageFor(projectsQuery.error)}
+          onRetry={() => projectsQuery.refetch()}
+        />
+      ) : filteredItems.length === 0 ? (
+        <EmptyState
+          icon={FolderKanban}
+          title={search ? `No projects match "${search}"` : "No projects yet"}
+          description={
+            isAdmin
+              ? "Create your first one to start recording meetings."
+              : "You are not on a project yet. Ask your admin to add you."
+          }
+          action={
+            isAdmin && !search ? (
+              <Button icon={Plus} onClick={() => setCreateOpen(true)}>
+                Create project
+              </Button>
+            ) : null
+          }
+        />
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filteredItems.map((project) => (
+              <ProjectCard key={project._id} project={project} />
+            ))}
+          </div>
+          <Pagination
+            meta={meta}
+            onPageChange={(nextPage) => {
+              setPage(nextPage);
+              updateUrlParams({ page: nextPage });
+            }}
+          />
+        </>
+      )}
+
+      <ProjectForm
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        onCreated={(p) => {
+          if (p?._id) router.push(`/projects/${p._id}`);
+        }}
+      />
+    </div>
+  );
+}
+
+export default function ProjectsPage() {
+  return (
+    <Suspense fallback={<Skeleton variant="card" count={6} />}>
+      <ProjectsContent />
+    </Suspense>
+  );
+}
