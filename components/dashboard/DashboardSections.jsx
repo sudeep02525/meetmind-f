@@ -29,13 +29,13 @@ export function StatCard({ label, value, href, danger = false }) {
     <Link href={href} className="block">
       <Card hoverable>
         <p
-          className={`text-2xl font-semibold tabular-nums ${
-            danger ? "text-danger" : "text-ink"
+          className={`font-display text-[36px] leading-none tabular-nums ${
+            danger ? "text-danger" : "text-slateink"
           }`}
         >
           {displayValue}
         </p>
-        <p className="mt-1 text-xs font-medium text-muted">{label}</p>
+        <p className="mt-2 text-xs font-medium text-muted">{label}</p>
       </Card>
     </Link>
   );
@@ -43,10 +43,10 @@ export function StatCard({ label, value, href, danger = false }) {
 
 export function OnboardingCard({ steps = [], onDismiss }) {
   return (
-    <Card className="border-indigo-200 bg-primary-soft/40">
+    <Card className="border-brand/25 bg-gradient-to-r from-brand-soft/75 via-cream to-white/90">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-sm font-semibold text-ink">
+          <h2 className="font-display text-[22px] leading-snug text-slateink">
             Welcome to MeetMind — 3 steps to get started
           </h2>
           <div className="mt-3 flex flex-wrap gap-4">
@@ -85,7 +85,7 @@ export function NeedsReviewCard({ meetings = [] }) {
   return (
     <Card className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold text-ink">Needs your review</h2>
+        <h2 className="font-display text-[22px] leading-tight text-slateink">Needs your review</h2>
         <span className="text-xs text-muted tabular-nums">
           {formatCount(meetings.length, "meeting")}
         </span>
@@ -131,7 +131,7 @@ export function MyTasksDueCard({ tasks = [], loading = false, fullWidth = false 
   return (
     <Card className={`space-y-4 ${fullWidth ? "lg:col-span-2" : ""}`}>
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold text-ink">My tasks due soon</h2>
+        <h2 className="font-display text-[22px] leading-tight text-slateink">My tasks due soon</h2>
         <Link href="/tasks" className="text-xs font-medium text-primary hover:text-primary-dark">
           View all
         </Link>
@@ -152,7 +152,7 @@ export function MyTasksDueCard({ tasks = [], loading = false, fullWidth = false 
                 href={
                   task.project?._id ? `/projects/${task.project._id}/tasks` : "/tasks"
                 }
-                className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0 hover:bg-slate-50/70 rounded-control px-2 -mx-2"
+                className="-mx-2 flex items-center justify-between gap-3 rounded-xl px-2.5 py-3 first:pt-0 last:pb-0 hover:bg-cream/65"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ export function RecentMeetingsCard({ meetings = [] }) {
   return (
     <Card className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold text-ink">Recent meetings</h2>
+        <h2 className="font-display text-[22px] leading-tight text-slateink">Recent meetings</h2>
         <Link href="/projects" className="text-xs font-medium text-primary hover:text-primary-dark">
           All projects
         </Link>
@@ -199,7 +199,7 @@ export function RecentMeetingsCard({ meetings = [] }) {
             <Link
               key={meeting._id}
               href={`/meetings/${meeting._id}`}
-              className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0 hover:bg-slate-50 rounded-control px-2 -mx-2"
+              className="-mx-2 flex flex-wrap items-center justify-between gap-3 rounded-xl px-2.5 py-3 first:pt-0 last:pb-0 hover:bg-cream/65"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">

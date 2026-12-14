@@ -66,24 +66,24 @@ export default function NotificationBell() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Notifications"
-        className="relative flex h-9 w-9 items-center justify-center rounded-control border border-transparent text-muted hover:bg-slate-100 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="relative flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-muted transition-colors hover:border-slateink/10 hover:bg-white/80 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 ? (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-white tabular-nums">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white tabular-nums">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         ) : null}
       </button>
 
       {open ? (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-card border border-line bg-surface shadow-lg z-40 overflow-hidden">
-          <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <span className="text-sm font-semibold text-ink">Notifications</span>
+        <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-[22px] border border-white/85 bg-white/95 shadow-glass backdrop-blur-xl sm:w-96">
+          <div className="flex items-center justify-between border-b border-slateink/10 px-4 py-3">
+            <span className="font-display text-lg text-slateink">Notifications</span>
             <Link
               href="/notifications"
               onClick={() => setOpen(false)}
-              className="text-xs font-medium text-primary hover:text-primary-dark"
+              className="text-xs font-semibold text-brand hover:text-brand-dark"
             >
               View all
             </Link>
@@ -107,9 +107,9 @@ export default function NotificationBell() {
                     key={item._id}
                     type="button"
                     onClick={() => handleOpenItem(item)}
-                    className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-slate-50 transition-colors"
+                    className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-cream/60"
                   >
-                    <div className="mt-0.5 rounded-full bg-slate-100 p-1.5 text-muted shrink-0">
+                    <div className="mt-0.5 shrink-0 rounded-full bg-brand-soft p-1.5 text-brand-dark">
                       <Icon className="h-3.5 w-3.5" />
                     </div>
                     <div className="min-w-0 flex-1">

@@ -122,13 +122,13 @@ export default function MeetingForm({ projectId }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <Card className="space-y-4">
-        <div className="flex items-center gap-2 rounded-control bg-slate-100 p-1">
+        <div className="flex items-center gap-1.5 rounded-full bg-cream p-1">
           <button
             type="button"
             onClick={() => setMode("record")}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-xs font-medium transition-colors ${
+            className={`flex flex-1 items-center justify-center gap-2 rounded-full py-2 text-xs font-medium transition-colors ${
               mode === "record"
-                ? "bg-surface text-ink shadow-sm"
+                ? "bg-white text-ink shadow-sm"
                 : "text-muted hover:text-ink"
             }`}
           >
@@ -138,9 +138,9 @@ export default function MeetingForm({ projectId }) {
           <button
             type="button"
             onClick={() => setMode("upload")}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-xs font-medium transition-colors ${
+            className={`flex flex-1 items-center justify-center gap-2 rounded-full py-2 text-xs font-medium transition-colors ${
               mode === "upload"
-                ? "bg-surface text-ink shadow-sm"
+                ? "bg-white text-ink shadow-sm"
                 : "text-muted hover:text-ink"
             }`}
           >

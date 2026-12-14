@@ -20,8 +20,8 @@ export default function DecisionRow({
 
   return (
     <div
-      className={`flex flex-col gap-2 rounded-control border px-3.5 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between ${
-        selected ? "border-evidence bg-teal-50/40" : "border-line bg-surface"
+      className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between ${
+        selected ? "border-evidence bg-[#E8F6F3]/80" : "border-line bg-white/90"
       }`}
     >
       <div className="min-w-0 space-y-1">

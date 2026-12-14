@@ -42,9 +42,9 @@ export default function MemberTable({
 
   return (
     <>
-      <div className="hidden md:block overflow-x-auto rounded-card border border-line bg-surface shadow-card">
+      <div className="hidden overflow-x-auto rounded-card border border-white/85 bg-white/90 shadow-card md:block">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-line bg-slate-50/70 text-xs font-medium text-muted">
+          <thead className="border-b border-line bg-cream/75 text-xs font-medium text-muted">
             <tr>
               <th className="px-5 py-3">Person</th>
               <th className="px-5 py-3">Project role</th>
@@ -59,7 +59,7 @@ export default function MemberTable({
               const userId = userObj._id || member.userId;
               const isSelf = currentUser?._id === userId;
               return (
-                <tr key={member._id || userId} className="hover:bg-slate-50/60">
+                <tr key={member._id || userId} className="hover:bg-cream/55">
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3 min-w-0">
                       <Avatar name={userObj.name} src={userObj.avatarUrl} size="sm" />

@@ -29,13 +29,13 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="marketing-bokeh relative overflow-hidden px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-16 lg:pt-20">
+        <section className="marketing-bokeh relative px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-16 lg:pt-20">
           <div className="relative mx-auto max-w-[1180px] text-center">
             <div className="flex justify-center">
               <HeroStatusChip />
             </div>
 
-            <h1 className="mx-auto mt-6 max-w-[18ch] font-display text-[38px] leading-[1.08] text-slateink sm:mt-8 sm:max-w-[19ch] sm:text-[58px] lg:text-[82px]">
+            <h1 className="mx-auto mt-6 max-w-[17ch] font-display text-[38px] leading-[1.12] text-slateink sm:mt-8 sm:text-[56px] lg:text-[74px]">
               Meetings should end with decisions, not notes.
             </h1>
 

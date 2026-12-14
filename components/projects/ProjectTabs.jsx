@@ -60,8 +60,8 @@ export default function ProjectTabs({ project }) {
         }
       />
 
-      <nav className="border-b border-line" aria-label="Project sections">
-        <div className="flex items-center gap-6 overflow-x-auto">
+      <nav className="border-b border-slateink/10 pb-2.5" aria-label="Project sections">
+        <div className="flex items-center gap-2 overflow-x-auto sm:gap-2.5">
           {tabs.map((tab) => {
             const active = tab.exact
               ? pathname === tab.href
@@ -71,10 +71,10 @@ export default function ProjectTabs({ project }) {
                 key={tab.href}
                 href={tab.href}
                 className={cn(
-                  "whitespace-nowrap border-b-2 py-3 text-sm font-medium transition-colors",
+                  "whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
                   active
-                    ? "border-primary text-primary"
-                    : "border-transparent text-muted hover:text-ink"
+                    ? "bg-brand text-white shadow-sm"
+                    : "bg-white/65 text-slateink/70 hover:bg-white hover:text-slateink"
                 )}
               >
                 {tab.label}

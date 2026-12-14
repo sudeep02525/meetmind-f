@@ -72,29 +72,29 @@ export default function Modal({
       <div
         ref={dialogRef}
         className={cn(
-          "w-full rounded-card border border-line bg-surface shadow-xl overflow-hidden flex flex-col max-h-[90vh] animate-riseIn",
+          "flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[26px] border border-white/85 bg-white/95 shadow-glass backdrop-blur-xl animate-riseIn",
           SIZE_CLASSES[size] || SIZE_CLASSES.md
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-slateink/10 px-6 py-4">
           <div className="min-w-0">
-            {title ? <h2 className="text-base font-semibold text-ink">{title}</h2> : null}
+            {title ? <h2 className="font-display text-[24px] leading-tight text-slateink">{title}</h2> : null}
             {description ? <p className="mt-1 text-xs text-muted">{description}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-control p-1 text-muted hover:bg-slate-100 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="rounded-full p-1.5 text-muted hover:bg-cream hover:text-slateink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="overflow-y-auto px-5 py-4">{children}</div>
+        <div className="overflow-y-auto px-6 py-5">{children}</div>
 
         {footer ? (
-          <div className="flex items-center justify-end gap-2 border-t border-line bg-slate-50/70 px-5 py-3">
+          <div className="flex items-center justify-end gap-2 border-t border-slateink/10 bg-cream/60 px-6 py-3.5">
             {footer}
           </div>
         ) : null}

@@ -58,7 +58,7 @@ export default function EvidencePanel({
         </p>
       ) : (
         <div className="space-y-4">
-          <div className="rounded-control bg-slate-50 px-3 py-2">
+          <div className="rounded-xl bg-cream/80 px-3 py-2">
             <p className="text-xs font-medium text-muted">Selected item</p>
             <p className="mt-0.5 text-sm font-medium text-ink">
               {selectedItem.title || selectedItem.text}
@@ -76,7 +76,7 @@ export default function EvidencePanel({
               return (
                 <div
                   key={`${ev.segId}-${idx}`}
-                  className="rounded-control border border-teal-200 bg-teal-50/50 p-3.5 space-y-2.5"
+                  className="space-y-2.5 rounded-2xl border border-evidence/25 bg-[#E8F6F3]/75 p-3.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-semibold text-evidence">

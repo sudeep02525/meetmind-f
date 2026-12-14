@@ -7,7 +7,7 @@ import Image from "next/image";
 import { cn } from "@/utils/cn";
 
 const AVATAR_BG = [
-  "bg-indigo-100 text-indigo-700",
+  "bg-brand-soft text-brand-dark",
   "bg-teal-100 text-teal-700",
   "bg-amber-100 text-amber-700",
   "bg-sky-100 text-sky-700",

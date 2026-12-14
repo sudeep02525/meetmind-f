@@ -35,8 +35,8 @@ export default function AudioDropZone({
         onClick={() => fileInputRef.current?.click()}
         className={`cursor-pointer rounded-card border-2 border-dashed px-6 py-10 text-center transition-colors ${
           dragging
-            ? "border-primary bg-primary-soft/50"
-            : "border-line bg-slate-50/70 hover:bg-slate-50"
+            ? "border-brand bg-brand-soft/60"
+            : "border-slateink/15 bg-cream/70 hover:bg-cream"
         }`}
       >
         <input
@@ -57,7 +57,7 @@ export default function AudioDropZone({
       </div>
 
       {selectedFile ? (
-        <div className="flex items-center justify-between gap-3 rounded-control border border-line bg-slate-50 px-3.5 py-2.5">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-cream/80 px-3.5 py-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <FileAudio className="h-4 w-4 shrink-0 text-primary" />
             <div className="min-w-0">

@@ -60,13 +60,13 @@ export default function Topbar() {
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-line bg-surface/95 px-4 sm:px-6 backdrop-blur">
-      <div className="flex items-center gap-3 flex-1 min-w-0">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slateink/10 bg-white/70 px-4 backdrop-blur-xl sm:px-6">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
           type="button"
           onClick={openSidebar}
           aria-label="Open navigation"
-          className="rounded-control p-2 text-muted hover:bg-slate-100 hover:text-ink lg:hidden"
+          className="rounded-full p-2 text-muted hover:bg-cream hover:text-ink lg:hidden"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -84,7 +84,7 @@ export default function Topbar() {
           />
 
           {dropdownOpen && debounced.length >= 2 ? (
-            <div className="absolute left-0 right-0 mt-2 max-h-96 overflow-y-auto rounded-card border border-line bg-surface p-2 shadow-lg z-40">
+            <div className="absolute left-0 right-0 z-40 mt-2 max-h-96 overflow-y-auto rounded-[20px] border border-white/80 bg-white/95 p-2 shadow-glass backdrop-blur-xl">
               {searchQuery.isError ? (
                 <p className="px-3 py-4 text-xs text-muted">
                   Could not search right now.
@@ -105,7 +105,7 @@ export default function Topbar() {
                           key={d._id || idx}
                           type="button"
                           onClick={() => navigateTo(`/meetings/${d.meetingId}`)}
-                          className="flex w-full items-start gap-2 rounded-control px-2.5 py-2 text-left text-xs hover:bg-slate-50"
+                          className="flex w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left text-xs hover:bg-cream/70"
                         >
                           <MessageSquareQuote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-evidence" />
                           <span className="line-clamp-2 text-ink">{d.text}</span>
@@ -124,7 +124,7 @@ export default function Topbar() {
                           key={m._id}
                           type="button"
                           onClick={() => navigateTo(`/meetings/${m._id}`)}
-                          className="flex w-full items-center gap-2 rounded-control px-2.5 py-2 text-left text-xs hover:bg-slate-50"
+                          className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs hover:bg-cream/70"
                         >
                           <FileText className="h-3.5 w-3.5 shrink-0 text-primary" />
                           <span className="truncate text-ink">{m.title}</span>
@@ -149,7 +149,7 @@ export default function Topbar() {
                                 : "/tasks"
                             )
                           }
-                          className="flex w-full items-center gap-2 rounded-control px-2.5 py-2 text-left text-xs hover:bg-slate-50"
+                          className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs hover:bg-cream/70"
                         >
                           <CheckSquare className="h-3.5 w-3.5 shrink-0 text-muted" />
                           <span className="font-mono text-[11px] text-muted">

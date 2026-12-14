@@ -16,14 +16,14 @@ export default function SearchInput({
 }) {
   return (
     <div className={cn("relative", className)}>
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="h-10 w-full rounded-control border border-line bg-surface pl-9 pr-8 text-sm text-ink placeholder:text-muted/70 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="h-10 w-full rounded-full border border-slateink/15 bg-white/90 pl-10 pr-9 text-sm text-ink placeholder:text-muted/70 focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
       />
       {loading ? (
         <Loader2 className="absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted" />

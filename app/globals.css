@@ -9,15 +9,15 @@
 
   html,
   body {
-    background-color: #F8FAFC;
-    color: #0F172A;
+    background-color: #F8F2E9;
+    color: #12212E;
     font-family: var(--font-inter), system-ui, sans-serif;
     letter-spacing: 0.005em;
     -webkit-font-smoothing: antialiased;
   }
 
   * {
-    border-color: #E2E8F0;
+    border-color: #E8E1D6;
   }
 
   button,
@@ -36,28 +36,31 @@
 
 @layer utilities {
   .font-display {
-    letter-spacing: 0.015em;
-    word-spacing: 0.04em;
+    letter-spacing: 0.005em;
+    word-spacing: 0.02em;
   }
 }
 
 /* ---------------------------------------------------------------
-   Marketing shell: one page-wide gradient, light at the top,
-   deep navy in the evidence band, warm again at the bottom.
-   Sections set their own background; this is the base wash.
+   Unified page-wide canvas: consistent warm cream (#F8F2E9) from
+   hero to footer so top and lower sections never clash in color.
    --------------------------------------------------------------- */
 .marketing-shell {
-  background:
-    linear-gradient(180deg, #DCEAF6 0%, #EAF1F6 18%, #F8F2E9 46%, #F8F2E9 100%);
+  background-color: #F8F2E9;
 }
 
-/* soft bokeh blobs behind the hero */
+/* Logged-in workspace backdrop: matches marketing canvas */
+.app-shell {
+  background-color: #F8F2E9;
+}
+
+/* subtle warm bokeh whisper behind the hero without blue/cream color split */
 .marketing-bokeh::before,
 .marketing-bokeh::after {
   content: "";
   position: absolute;
   border-radius: 999px;
-  filter: blur(60px);
+  filter: blur(70px);
   pointer-events: none;
 }
 .marketing-bokeh::before {
@@ -65,14 +68,14 @@
   height: 420px;
   top: -80px;
   right: -60px;
-  background: radial-gradient(circle, rgba(239, 106, 61, 0.18), transparent 70%);
+  background: radial-gradient(circle, rgba(239, 106, 61, 0.08), transparent 70%);
 }
 .marketing-bokeh::after {
-  width: 520px;
-  height: 520px;
-  top: 120px;
-  left: -140px;
-  background: radial-gradient(circle, rgba(94, 156, 214, 0.22), transparent 70%);
+  width: 480px;
+  height: 480px;
+  top: 100px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 70%);
 }
 
 /* glass card */

@@ -77,10 +77,10 @@ export default function TaskDrawer({ task, onClose, onStatusChange }) {
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-[1px]">
+      <div className="fixed inset-0 z-50 flex justify-end bg-slateink/35 backdrop-blur-[2px]">
         <div className="fixed inset-0" onClick={onClose} />
-        <div className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-line bg-surface shadow-2xl">
-          <div className="flex items-center justify-between border-b border-line px-5 py-4">
+        <div className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-white/85 bg-white/95 shadow-glass backdrop-blur-xl">
+          <div className="flex items-center justify-between border-b border-slateink/10 px-5 py-4">
             <div className="flex items-center gap-2">
               {task.code ? (
                 <Badge tone="primary" className="font-mono">
@@ -95,7 +95,7 @@ export default function TaskDrawer({ task, onClose, onStatusChange }) {
               type="button"
               onClick={onClose}
               aria-label="Close task drawer"
-              className="rounded-control p-1 text-muted hover:bg-slate-100 hover:text-ink"
+              className="rounded-full p-1.5 text-muted hover:bg-cream hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -216,7 +216,7 @@ export default function TaskDrawer({ task, onClose, onStatusChange }) {
             ) : null}
 
             {task.meetingId ? (
-              <div className="rounded-control border border-line bg-slate-50/70 p-4 space-y-2.5">
+              <div className="space-y-2.5 rounded-2xl border border-line bg-cream/70 p-4">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs font-semibold text-ink">
                     <MessageSquareQuote className="h-4 w-4 text-evidence" />
@@ -237,7 +237,7 @@ export default function TaskDrawer({ task, onClose, onStatusChange }) {
                       <Link
                         key={`${ev.segId}-${idx}`}
                         href={`/meetings/${task.meetingId}?tab=transcript&seg=${ev.segId}`}
-                        className="block rounded-control border border-teal-200 bg-teal-50/50 px-3 py-2 text-xs text-ink hover:bg-teal-50"
+                        className="block rounded-xl border border-evidence/25 bg-[#E8F6F3] px-3 py-2 text-xs text-ink hover:bg-[#D5EFE9]"
                       >
                         &ldquo;{ev.quote}&rdquo;
                       </Link>
@@ -251,7 +251,7 @@ export default function TaskDrawer({ task, onClose, onStatusChange }) {
           </div>
 
           {canManageProject || deletable ? (
-            <div className="flex items-center justify-between border-t border-line bg-slate-50/70 px-5 py-3">
+            <div className="flex items-center justify-between border-t border-slateink/10 bg-cream/60 px-5 py-3">
               {deletable ? (
                 <Button
                   variant="danger"

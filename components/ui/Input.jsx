@@ -38,10 +38,10 @@ const Input = forwardRef(function Input(
           id={fieldId}
           ref={ref}
           className={cn(
-            "w-full rounded-control border bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-            "disabled:bg-slate-50 disabled:text-muted disabled:cursor-not-allowed",
-            error ? "border-danger" : "border-line focus:border-primary",
+            "w-full rounded-xl border bg-white/95 px-3.5 py-2 text-sm text-ink placeholder:text-muted/70 transition-colors",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30",
+            "disabled:bg-cream/60 disabled:text-muted disabled:cursor-not-allowed",
+            error ? "border-danger" : "border-slateink/15 focus:border-brand",
             rightElement ? "pr-10" : "",
             className
           )}

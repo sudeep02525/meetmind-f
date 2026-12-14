@@ -107,7 +107,7 @@ function ProjectMeetingsContent() {
             setPage(1);
             updateUrl({ status: val, page: 1 });
           }}
-          className="h-10 rounded-control border border-line bg-surface px-3 text-sm text-ink focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="h-10 rounded-full border border-slateink/15 bg-white/90 px-4 text-sm text-ink focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
         >
           <option value="">All statuses</option>
           <option value="draft_ready">Needs review</option>

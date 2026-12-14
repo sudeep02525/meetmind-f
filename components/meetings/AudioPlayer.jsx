@@ -106,7 +106,7 @@ export function AudioPlayerBar({ fallbackDurationSec = 0, sticky = true }) {
 
   return (
     <div
-      className={`${stickyClass} flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface px-4 py-3 shadow-card`}
+      className={`${stickyClass} flex flex-wrap items-center gap-3 rounded-card border border-white/90 bg-white/95 px-4 py-3 shadow-card backdrop-blur-md`}
     >
       <button
         type="button"
@@ -142,10 +142,10 @@ export function AudioPlayerBar({ fallbackDurationSec = 0, sticky = true }) {
             key={rate}
             type="button"
             onClick={() => setPlaybackRate(rate)}
-            className={`rounded-control px-2 py-1 text-xs font-medium tabular-nums transition-colors ${
+            className={`rounded-full px-2.5 py-1 text-xs font-medium tabular-nums transition-colors ${
               playbackRate === rate
-                ? "bg-primary-soft text-primary-dark"
-                : "text-muted hover:bg-slate-100 hover:text-ink"
+                ? "bg-brand-soft text-brand-dark"
+                : "text-muted hover:bg-cream hover:text-ink"
             }`}
           >
             {rate}x

@@ -69,9 +69,9 @@ export default function NotificationsPage() {
                 key={item._id}
                 type="button"
                 onClick={() => handleClick(item)}
-                className="flex w-full items-start gap-3.5 px-5 py-4 text-left hover:bg-slate-50 transition-colors"
+                className="flex w-full items-start gap-3.5 px-5 py-4 text-left transition-colors hover:bg-cream/60"
               >
-                <div className="mt-0.5 rounded-full bg-slate-100 p-2 text-muted shrink-0">
+                <div className="mt-0.5 shrink-0 rounded-full bg-brand-soft p-2 text-brand-dark">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">

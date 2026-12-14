@@ -4,12 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: { DEFAULT: "#4F46E5", dark: "#3730A3", soft: "#EEF2FF" },
-        ink: "#0F172A",
+        primary: { DEFAULT: "#EF6A3D", dark: "#D9562C", soft: "#FDEBE3" },
+        ink: "#12212E",
         muted: "#64748B",
-        canvas: "#F8FAFC",
+        canvas: "#F8F2E9",
         surface: "#FFFFFF",
-        line: "#E2E8F0",
+        line: "#E8E1D6",
         evidence: "#0D9488",
         success: "#059669",
         warning: "#D97706",
@@ -22,9 +22,9 @@ export default {
         slateink: "#12212E",
       },
       borderRadius: {
-        card: "16px",
-        hero: "24px",
-        control: "10px",
+        card: "22px",
+        hero: "28px",
+        control: "12px",
       },
       boxShadow: {
         card: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06)",

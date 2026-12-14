@@ -8,13 +8,13 @@ import { cn } from "@/utils/cn";
 
 const VARIANT_CLASSES = {
   primary:
-    "bg-primary text-white hover:bg-primary-dark border border-transparent shadow-sm",
+    "bg-brand text-white hover:bg-brand-dark border border-transparent shadow-pill",
   brand:
-    "rounded-full bg-brand text-white hover:bg-brand-dark border border-transparent shadow-pill focus-visible:ring-brand/40",
+    "bg-brand text-white hover:bg-brand-dark border border-transparent shadow-pill focus-visible:ring-brand/40",
   secondary:
-    "bg-surface text-ink border border-line hover:bg-slate-50",
+    "bg-white/90 text-slateink border border-slateink/15 hover:bg-white shadow-sm",
   ghost:
-    "bg-transparent text-muted hover:text-ink hover:bg-slate-100 border border-transparent",
+    "bg-transparent text-muted hover:text-slateink hover:bg-cream/80 border border-transparent",
   danger:
     "bg-transparent text-danger hover:bg-red-50 border border-transparent",
   dangerSolid:
@@ -22,8 +22,8 @@ const VARIANT_CLASSES = {
 };
 
 const SIZE_CLASSES = {
-  sm: "h-8 px-3 text-xs gap-1.5",
-  md: "h-10 px-4 text-sm gap-2",
+  sm: "h-8 px-3.5 text-xs gap-1.5",
+  md: "h-10 px-5 text-sm gap-2",
 };
 
 export default function Button({
@@ -46,8 +46,8 @@ export default function Button({
       type={type}
       disabled={isDisabled}
       className={cn(
-        "inline-flex items-center justify-center rounded-control font-medium transition-all duration-120 active:scale-[0.98]",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+        "inline-flex items-center justify-center rounded-full font-medium transition-all duration-120 active:scale-[0.98]",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
         "disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100",
         VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,
         SIZE_CLASSES[size] || SIZE_CLASSES.md,
@@ -58,7 +58,7 @@ export default function Button({
     >
       {loading ? (
         <>
-          <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
           <span>{loadingText}</span>
         </>
       ) : (

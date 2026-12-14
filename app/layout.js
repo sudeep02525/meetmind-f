@@ -1,5 +1,5 @@
 // 1. external libraries
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 
 // 2. components
 import Toaster from "@/components/ui/Toaster";
@@ -15,10 +15,10 @@ const inter = Inter({
   display: "swap",
 });
 
-// display serif for the marketing page headlines
-const instrumentSerif = Instrument_Serif({
+// editorial serif for display headlines (wider, open proportions without condensed crowding)
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
@@ -34,7 +34,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable}`}
+      className={`${inter.variable} ${newsreader.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-canvas font-sans text-ink" suppressHydrationWarning>

@@ -22,10 +22,10 @@ const TranscriptSegment = memo(function TranscriptSegment({
     <div
       id={`seg-${segId}`}
       data-start-ms={startMs}
-      className={`group flex gap-3 rounded-control border-l-2 px-3 py-2.5 transition-colors ${
+      className={`group flex gap-3 rounded-xl border-l-2 px-3 py-2.5 transition-colors ${
         isActive
-          ? "border-evidence bg-teal-50/70"
-          : "border-transparent hover:bg-slate-50"
+          ? "border-evidence bg-[#E8F6F3]"
+          : "border-transparent hover:bg-cream/70"
       }`}
     >
       <button

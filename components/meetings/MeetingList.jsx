@@ -56,9 +56,9 @@ export default function MeetingList({ meetings = [], projectId }) {
         />
       ))}
 
-      <div className="hidden md:block overflow-x-auto rounded-card border border-line bg-surface shadow-card">
+      <div className="hidden overflow-x-auto rounded-card border border-white/85 bg-white/90 shadow-card md:block">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-line bg-slate-50/70 text-xs font-medium text-muted">
+          <thead className="border-b border-line bg-cream/75 text-xs font-medium text-muted">
             <tr>
               <th className="px-5 py-3">Title</th>
               <th className="px-5 py-3">Date</th>
@@ -75,7 +75,7 @@ export default function MeetingList({ meetings = [], projectId }) {
                 <tr
                   key={meeting._id}
                   onClick={() => router.push(`/meetings/${meeting._id}`)}
-                  className="cursor-pointer hover:bg-slate-50 transition-colors"
+                  className="cursor-pointer transition-colors hover:bg-cream/55"
                 >
                   <td className="px-5 py-3.5 max-w-xs">
                     <Link

@@ -59,7 +59,7 @@ export default function TaskCard({
               href={`/meetings/${task.meetingId}`}
               onClick={(e) => e.stopPropagation()}
               title="Created from meeting"
-              className="rounded p-1 text-evidence hover:bg-teal-50"
+              className="rounded-full p-1 text-evidence hover:bg-[#E8F6F3]"
             >
               <FileText className="h-3.5 w-3.5" />
             </Link>

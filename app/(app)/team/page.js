@@ -125,9 +125,9 @@ export default function TeamPage() {
           }
         />
       ) : (
-        <div className="overflow-x-auto rounded-card border border-line bg-surface shadow-card">
+        <div className="overflow-x-auto rounded-card border border-white/85 bg-white/90 shadow-card">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-line bg-slate-50/70 text-xs font-medium text-muted">
+            <thead className="border-b border-line bg-cream/75 text-xs font-medium text-muted">
               <tr>
                 <th className="px-5 py-3">Person</th>
                 <th className="px-5 py-3">Company role</th>
@@ -142,7 +142,7 @@ export default function TeamPage() {
                 const isSelf = currentUser?._id === u._id;
                 const isLastAdmin = u.role === "company_admin" && adminCount <= 1;
                 return (
-                  <tr key={u._id} className="hover:bg-slate-50/60">
+                  <tr key={u._id} className="hover:bg-cream/55">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3 min-w-0">
                         <Avatar name={u.name} src={u.avatarUrl} size="sm" />
@@ -170,7 +170,7 @@ export default function TeamPage() {
                             payload: { role: e.target.value },
                           })
                         }
-                        className="rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-ink disabled:bg-slate-50 disabled:text-muted"
+                        className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink disabled:bg-cream/60 disabled:text-muted"
                       >
                         <option value="member">Member</option>
                         <option value="company_admin">Company Admin</option>

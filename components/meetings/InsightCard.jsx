@@ -19,7 +19,7 @@ export function EvidenceChip({
 
   if (validRefs.length === 0) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-line bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-muted">
+      <span className="inline-flex items-center gap-1 rounded-full border border-line bg-cream/80 px-2.5 py-0.5 text-[11px] font-medium text-muted">
         No transcript link
       </span>
     );
@@ -32,7 +32,7 @@ export function EvidenceChip({
         e.stopPropagation();
         onClick?.(validRefs[0].segId);
       }}
-      className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-medium text-evidence hover:bg-teal-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evidence/40"
+      className="inline-flex items-center gap-1 rounded-full border border-evidence/25 bg-[#E8F6F3] px-2.5 py-0.5 text-[11px] font-medium text-evidence transition-colors hover:bg-[#D5EFE9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evidence/40"
     >
       <MessageSquareQuote className="h-3 w-3" />
       <span>{label}</span>

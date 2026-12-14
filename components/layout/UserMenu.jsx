@@ -58,12 +58,12 @@ export default function UserMenu() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center gap-2 rounded-control px-2 py-1.5 text-left hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="flex items-center gap-2 rounded-full border border-transparent px-2.5 py-1.5 text-left transition-colors hover:border-slateink/10 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
         aria-expanded={open}
       >
         <Avatar name={user.name} src={user.avatarUrl} size="sm" />
-        <div className="hidden sm:block min-w-0">
-          <p className="truncate text-xs font-medium text-ink max-w-[120px]">
+        <div className="hidden min-w-0 sm:block">
+          <p className="max-w-[120px] truncate text-xs font-medium text-ink">
             {user.name}
           </p>
         </div>
@@ -71,8 +71,8 @@ export default function UserMenu() {
       </button>
 
       {open ? (
-        <div className="absolute right-0 mt-2 w-60 rounded-card border border-line bg-surface p-2 shadow-lg z-40">
-          <div className="border-b border-line px-3 py-2.5 space-y-1">
+        <div className="absolute right-0 z-40 mt-2 w-60 rounded-[20px] border border-white/85 bg-white/95 p-2 shadow-glass backdrop-blur-xl">
+          <div className="space-y-1 border-b border-slateink/10 px-3 py-2.5">
             <p className="truncate text-sm font-medium text-ink">{user.name}</p>
             <p className="truncate text-xs text-muted">{user.email}</p>
             <div className="pt-1">
@@ -83,7 +83,7 @@ export default function UserMenu() {
             type="button"
             disabled={signingOut}
             onClick={handleLogout}
-            className="mt-1 flex w-full items-center gap-2 rounded-control px-3 py-2 text-sm text-danger hover:bg-red-50 disabled:opacity-60"
+            className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-danger hover:bg-red-50 disabled:opacity-60"
           >
             <LogOut className="h-4 w-4" />
             <span>{signingOut ? "Signing out..." : "Sign out"}</span>

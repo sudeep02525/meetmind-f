@@ -9,6 +9,7 @@ import {
   FolderKanban,
   LayoutDashboard,
   Settings,
+  ShieldCheck,
   Users,
   X,
 } from "lucide-react";
@@ -51,14 +52,14 @@ export default function Sidebar() {
   }
 
   const content = (
-    <div className="flex h-full flex-col border-r border-line bg-surface">
-      <div className="flex h-16 items-center justify-between border-b border-line px-5">
-        <Link href="/dashboard" onClick={closeSidebar} className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-8 w-8 items-center justify-center rounded-control bg-primary text-sm font-bold text-white shrink-0">
+    <div className="flex h-full flex-col border-r border-slateink/10 bg-white/75 backdrop-blur-xl">
+      <div className="flex h-16 items-center justify-between border-b border-slateink/10 px-5">
+        <Link href="/dashboard" onClick={closeSidebar} className="flex min-w-0 items-center gap-2.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white shadow-pill">
             M
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-ink">
+            <p className="truncate font-display text-[19px] leading-tight text-slateink">
               {company?.name || "MeetMind"}
             </p>
             <p className="text-[11px] text-muted">MeetMind workspace</p>
@@ -68,13 +69,13 @@ export default function Sidebar() {
           type="button"
           onClick={closeSidebar}
           aria-label="Close navigation"
-          className="rounded-control p-1 text-muted hover:bg-slate-100 lg:hidden"
+          className="rounded-full p-1.5 text-muted hover:bg-cream hover:text-slateink lg:hidden"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 p-3" aria-label="Primary navigation">
+      <nav className="flex-1 space-y-1.5 p-3.5" aria-label="Primary navigation">
         {navItems.map((item) => {
           const active =
             pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -85,18 +86,23 @@ export default function Sidebar() {
               href={item.href}
               onClick={closeSidebar}
               className={cn(
-                "flex items-center justify-between rounded-control px-3 py-2.5 text-sm font-medium transition-colors",
+                "flex items-center justify-between rounded-full px-3.5 py-2.5 text-sm font-medium transition-all duration-200",
                 active
-                  ? "bg-primary-soft text-primary-dark"
-                  : "text-muted hover:bg-slate-100 hover:text-ink"
+                  ? "bg-brand-soft text-brand-dark shadow-sm"
+                  : "text-slateink/70 hover:bg-cream/85 hover:text-slateink"
               )}
             >
               <span className="flex items-center gap-2.5">
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon className={cn("h-4 w-4 shrink-0", active ? "text-brand" : "")} />
                 <span>{item.label}</span>
               </span>
               {item.badge != null ? (
-                <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-xs font-medium text-ink tabular-nums">
+                <span
+                  className={cn(
+                    "rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums",
+                    active ? "bg-white text-brand-dark" : "bg-cream text-slateink/80"
+                  )}
+                >
                   {item.badge}
                 </span>
               ) : null}
@@ -104,22 +110,34 @@ export default function Sidebar() {
           );
         })}
       </nav>
+
+      <div className="p-3.5">
+        <div className="rounded-2xl border border-slateink/10 bg-cream/70 p-3">
+          <div className="flex items-center gap-2 text-xs font-medium text-slateink">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-evidence" />
+            <span>Evidence-linked workspace</span>
+          </div>
+          <p className="mt-1 text-[11px] leading-4 text-muted">
+            Consent recorded · Audio stays project-scoped
+          </p>
+        </div>
+      </div>
     </div>
   );
 
   return (
     <>
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-60">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-64">
         {content}
       </aside>
 
       {sidebarOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/40"
+            className="fixed inset-0 bg-slateink/35 backdrop-blur-[2px]"
             onClick={closeSidebar}
           />
-          <aside className="relative z-10 w-64 max-w-[80vw] h-full">{content}</aside>
+          <aside className="relative z-10 h-full w-64 max-w-[82vw]">{content}</aside>
         </div>
       ) : null}
     </>

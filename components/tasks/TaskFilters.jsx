@@ -29,7 +29,7 @@ export default function TaskFilters({
   if (mode === "mine") {
     return (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-1 rounded-control border border-line bg-surface p-1">
+        <div className="flex flex-wrap items-center gap-1 rounded-full border border-slateink/10 bg-white/85 p-1 shadow-sm">
           {MINE_SEGMENTS.map((seg) => {
             const active = mineSegment === seg.key;
             return (
@@ -37,9 +37,9 @@ export default function TaskFilters({
                 key={seg.key}
                 type="button"
                 onClick={() => onMineSegmentChange?.(seg.key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? "bg-primary-soft text-primary-dark"
+                    ? "bg-brand text-white shadow-sm"
                     : "text-muted hover:text-ink"
                 }`}
               >
@@ -76,7 +76,7 @@ export default function TaskFilters({
         aria-label="Filter by assignee"
         value={assigneeId}
         onChange={(e) => onAssigneeChange?.(e.target.value)}
-        className="h-10 rounded-control border border-line bg-surface px-3 text-sm text-ink focus:border-primary focus-visible:outline-none"
+        className="h-10 rounded-full border border-slateink/15 bg-white/90 px-4 text-sm text-ink focus:border-brand focus-visible:outline-none"
       >
         <option value="">All assignees</option>
         {members.map((m) => {
@@ -93,7 +93,7 @@ export default function TaskFilters({
         aria-label="Filter by priority"
         value={priority}
         onChange={(e) => onPriorityChange?.(e.target.value)}
-        className="h-10 rounded-control border border-line bg-surface px-3 text-sm text-ink focus:border-primary focus-visible:outline-none"
+        className="h-10 rounded-full border border-slateink/15 bg-white/90 px-4 text-sm text-ink focus:border-brand focus-visible:outline-none"
       >
         <option value="">All priorities</option>
         <option value="high">High priority</option>
@@ -101,12 +101,12 @@ export default function TaskFilters({
         <option value="low">Low priority</option>
       </select>
 
-      <label className="inline-flex h-10 items-center gap-2 rounded-control border border-line bg-surface px-3 text-sm text-ink cursor-pointer">
+      <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-slateink/15 bg-white/90 px-4 text-sm text-ink">
         <input
           type="checkbox"
           checked={overdueOnly}
           onChange={(e) => onOverdueChange?.(e.target.checked)}
-          className="h-4 w-4 rounded border-line text-primary focus:ring-primary/40"
+          className="h-4 w-4 rounded border-line accent-brand focus:ring-brand/40"
         />
         <span>Overdue only</span>
       </label>

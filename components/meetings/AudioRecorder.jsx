@@ -48,7 +48,7 @@ export default function AudioRecorder({ attachedBlob, onAttachRecording, onClear
       ) : null}
 
       {state === "idle" || state === "requesting" || state === "error" ? (
-        <div className="flex flex-col items-center justify-center rounded-card border border-dashed border-line bg-slate-50/70 px-6 py-10 text-center">
+        <div className="flex flex-col items-center justify-center rounded-card border border-dashed border-slateink/15 bg-cream/70 px-6 py-10 text-center">
           <button
             type="button"
             disabled={state === "requesting"}
@@ -70,7 +70,7 @@ export default function AudioRecorder({ attachedBlob, onAttachRecording, onClear
       ) : null}
 
       {state === "recording" || state === "paused" ? (
-        <div className="flex flex-col items-center justify-center rounded-card border border-line bg-slate-50/70 px-6 py-8 text-center space-y-5">
+        <div className="flex flex-col items-center justify-center space-y-5 rounded-card border border-line bg-cream/75 px-6 py-8 text-center">
           <div className="flex items-center gap-2.5">
             <span
               className={`h-3 w-3 rounded-full ${
@@ -117,7 +117,7 @@ export default function AudioRecorder({ attachedBlob, onAttachRecording, onClear
       ) : null}
 
       {state === "stopped" && blob ? (
-        <div className="rounded-card border border-line bg-slate-50/60 p-5 space-y-4">
+        <div className="space-y-4 rounded-card border border-line bg-cream/75 p-5">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-ink">Recorded audio</span>
             <span className="font-mono text-xs text-muted tabular-nums">
