@@ -28,8 +28,8 @@ export default function TaskFilters({
 }) {
   if (mode === "mine") {
     return (
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-1 rounded-full border border-slateink/10 bg-white/85 p-1 shadow-sm">
+      <div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="inline-flex w-fit max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-slateink/10 bg-white/85 p-1 shadow-sm">
           {MINE_SEGMENTS.map((seg) => {
             const active = mineSegment === seg.key;
             return (
@@ -37,7 +37,7 @@ export default function TaskFilters({
                 key={seg.key}
                 type="button"
                 onClick={() => onMineSegmentChange?.(seg.key)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? "bg-brand text-white shadow-sm"
                     : "text-muted hover:text-ink"
@@ -54,7 +54,7 @@ export default function TaskFilters({
           onChange={onSearchChange}
           placeholder="Search my tasks..."
           loading={loading}
-          className="w-full sm:max-w-xs"
+          className="w-full md:w-72 shrink-0"
           ariaLabel="Search my tasks"
         />
       </div>

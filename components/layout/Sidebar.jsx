@@ -111,7 +111,7 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div className="p-3.5">
+      <div className="p-3.5 pb-16">
         <div className="rounded-2xl border border-slateink/10 bg-cream/70 p-3">
           <div className="flex items-center gap-2 text-xs font-medium text-slateink">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-evidence" />

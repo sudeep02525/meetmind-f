@@ -111,7 +111,7 @@ export default function TaskBoard({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex w-full flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <TaskFilters
           mode={mode}
           search={search}

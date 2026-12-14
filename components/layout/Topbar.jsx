@@ -60,8 +60,9 @@ export default function Topbar() {
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slateink/10 bg-white/70 px-4 backdrop-blur-xl sm:px-6">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+    <header className="sticky top-0 z-20 h-16 border-b border-slateink/10 bg-white/70 backdrop-blur-xl">
+      <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
           type="button"
           onClick={openSidebar}
@@ -167,9 +168,10 @@ export default function Topbar() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <NotificationBell />
-        <UserMenu />
+        <div className="flex items-center gap-2">
+          <NotificationBell />
+          <UserMenu />
+        </div>
       </div>
     </header>
   );

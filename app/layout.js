@@ -34,6 +34,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${newsreader.variable}`}
       suppressHydrationWarning
     >
