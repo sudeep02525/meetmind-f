@@ -3,15 +3,29 @@
 // 2. components
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
+import ErrorState from "@/components/ui/ErrorState";
 import Skeleton from "@/components/ui/Skeleton";
 
 // 3. hooks
 import useAuth from "@/hooks/useAuth";
 
 export default function AppShell({ children }) {
-  const { user } = useAuth({ required: true });
+  const { user, error, refetch } = useAuth({ required: true });
 
   if (!user) {
+    if (error) {
+      return (
+        <div className="app-shell marketing-bokeh flex min-h-screen items-center justify-center p-6">
+          <div className="w-full max-w-md">
+            <ErrorState
+              message={error.message || "Could not verify your session."}
+              onRetry={() => refetch()}
+            />
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="app-shell flex min-h-screen">
         <div className="hidden border-r border-slateink/10 bg-white/75 p-5 backdrop-blur-xl lg:block lg:w-64">

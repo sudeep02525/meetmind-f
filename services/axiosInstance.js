@@ -1,11 +1,16 @@
 // 1. external libraries
 import axios from "axios";
 
+// 4. store
+import useAuthStore from "@/store/authStore";
+
 const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
   withCredentials: true,
   timeout: 60000,
 });
+
+let refreshPromise = null;
 
 axiosInstance.interceptors.response.use(
   (res) => res,
@@ -17,17 +22,25 @@ axiosInstance.interceptors.response.use(
     const isAuthCall =
       original?.url?.includes("/auth/refresh") ||
       original?.url?.includes("/auth/login") ||
-      original?.url?.includes("/auth/register-company") ||
-      original?.url?.includes("/auth/me");
+      original?.url?.includes("/auth/register-company");
 
     if (status === 401 && !isAuthCall && !original?._retried) {
       original._retried = true;
       try {
-        await axiosInstance.post("/auth/refresh");
+        if (!refreshPromise) {
+          refreshPromise = axiosInstance.post("/auth/refresh").finally(() => {
+            refreshPromise = null;
+          });
+        }
+        await refreshPromise;
         return axiosInstance(original);
       } catch (refreshError) {
-        if (typeof window !== "undefined") {
-          window.location.href = "/login?expired=1";
+        useAuthStore.getState().clear();
+        if (
+          typeof window !== "undefined" &&
+          !window.location.pathname.startsWith("/login")
+        ) {
+          window.location.replace("/login?expired=1");
         }
         return Promise.reject(refreshError);
       }

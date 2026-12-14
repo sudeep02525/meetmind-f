@@ -26,16 +26,30 @@ export default function useAuth({ required = true } = {}) {
   });
 
   useEffect(() => {
-    if (query.isSuccess && query.data) {
+    if (query.isSuccess && query.data?.user) {
       setSession(query.data);
-    }
-    if (query.isError) {
+    } else if (query.isSuccess && !query.data?.user) {
       clear();
       if (required) {
         router.replace("/login");
       }
     }
-  }, [query.isSuccess, query.isError, query.data, required, setSession, clear, router]);
+    if (query.isError && query.error?.status !== 0) {
+      clear();
+      if (required) {
+        router.replace("/login");
+      }
+    }
+  }, [
+    query.isSuccess,
+    query.isError,
+    query.data,
+    query.error,
+    required,
+    setSession,
+    clear,
+    router,
+  ]);
 
   return {
     user,
@@ -43,6 +57,7 @@ export default function useAuth({ required = true } = {}) {
     memberships,
     hydrated,
     isLoading: query.isLoading,
+    error: query.isError ? query.error : null,
     refetch: query.refetch,
   };
 }
