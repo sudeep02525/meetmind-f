@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import gsap from "gsap";
 import { Bell, CheckSquare, FileText, UserPlus } from "lucide-react";
 
 // 3. hooks
@@ -11,6 +12,7 @@ import useNotifications, {
   useMarkNotificationRead,
   useUnreadCount,
 } from "@/hooks/useNotifications";
+import useReducedMotion from "@/hooks/useReducedMotion";
 
 // 6. utils
 import { formatFeedTime } from "@/utils/format";
@@ -30,10 +32,17 @@ export default function NotificationBell() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef(null);
+  const badgeRef = useRef(null);
+  const prevCountRef = useRef(0);
+  const reduced = useReducedMotion();
 
   const unreadQuery = useUnreadCount(true);
   const listQuery = useNotifications({ limit: 5 });
   const markRead = useMarkNotificationRead();
+
+  const unreadCount = Number(
+    unreadQuery.data?.count ?? unreadQuery.data?.unreadCount ?? 0
+  );
 
   useEffect(() => {
     const onOutside = (e) => {
@@ -45,9 +54,17 @@ export default function NotificationBell() {
     return () => document.removeEventListener("mousedown", onOutside);
   }, []);
 
-  const unreadCount = Number(
-    unreadQuery.data?.count ?? unreadQuery.data?.unreadCount ?? 0
-  );
+  useEffect(() => {
+    if (unreadCount > 0 && unreadCount !== prevCountRef.current && badgeRef.current && !reduced) {
+      gsap.fromTo(
+        badgeRef.current,
+        { scale: 1.3 },
+        { scale: 1, duration: 0.25, ease: "back.out(2)" }
+      );
+    }
+    prevCountRef.current = unreadCount;
+  }, [unreadCount, reduced]);
+
   const items = listQuery.data?.items?.slice(0, 5) || [];
 
   const handleOpenItem = async (item) => {
@@ -66,36 +83,40 @@ export default function NotificationBell() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Notifications"
-        className="relative flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-muted transition-colors hover:border-slateink/10 hover:bg-white/80 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
+        aria-expanded={open}
+        className="relative flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-transparent text-slate-600 transition-colors hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
       >
-        <Bell className="h-4 w-4" />
+        <Bell className="h-4 w-4" aria-hidden="true" />
         {unreadCount > 0 ? (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white tabular-nums">
+          <span
+            ref={badgeRef}
+            className="absolute right-1 top-1 sm:-right-0.5 sm:-top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-white tabular-nums"
+          >
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         ) : null}
       </button>
 
       {open ? (
-        <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-[22px] border border-white/85 bg-white/95 shadow-glass backdrop-blur-xl sm:w-96">
-          <div className="flex items-center justify-between border-b border-slateink/10 px-4 py-3">
-            <span className="font-display text-lg text-slateink">Notifications</span>
+        <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-card border border-slate-200 bg-white shadow-glass sm:w-96">
+          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+            <span className="text-sm font-semibold text-slate-900">Notifications</span>
             <Link
               href="/notifications"
               onClick={() => setOpen(false)}
-              className="text-xs font-semibold text-brand hover:text-brand-dark"
+              className="text-xs font-semibold text-primary hover:text-primary-dark"
             >
               View all
             </Link>
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-line">
+          <div className="max-h-80 overflow-y-auto divide-y divide-slate-200">
             {listQuery.isLoading ? (
-              <div className="px-4 py-6 text-center text-xs text-muted">
+              <div className="px-4 py-6 text-center text-xs text-slate-500">
                 Loading notifications...
               </div>
             ) : items.length === 0 ? (
-              <div className="px-4 py-6 text-center text-xs text-muted">
+              <div className="px-4 py-6 text-center text-xs text-slate-500">
                 You are all caught up.
               </div>
             ) : (
@@ -107,19 +128,19 @@ export default function NotificationBell() {
                     key={item._id}
                     type="button"
                     onClick={() => handleOpenItem(item)}
-                    className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-cream/60"
+                    className="flex min-h-[44px] w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-slate-50"
                   >
-                    <div className="mt-0.5 shrink-0 rounded-full bg-brand-soft p-1.5 text-brand-dark">
-                      <Icon className="h-3.5 w-3.5" />
+                    <div className="mt-0.5 shrink-0 rounded-full bg-primary-soft p-1.5 text-primary-dark">
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-medium text-ink line-clamp-1">
+                      <p className="text-xs font-medium text-slate-900 line-clamp-1">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 text-xs text-muted line-clamp-2">
+                      <p className="mt-0.5 text-xs text-slate-600 line-clamp-2">
                         {item.body}
                       </p>
-                      <p className="mt-1 text-[11px] text-muted tabular-nums">
+                      <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
                         {formatFeedTime(item.createdAt)}
                       </p>
                     </div>

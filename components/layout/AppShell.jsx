@@ -1,21 +1,27 @@
 "use client";
 
+// 1. external libraries
+import { usePathname } from "next/navigation";
+
 // 2. components
-import Sidebar from "./Sidebar";
+import Sidebar, { MobileBottomNav } from "./Sidebar";
 import Topbar from "./Topbar";
 import ErrorState from "@/components/ui/ErrorState";
 import Skeleton from "@/components/ui/Skeleton";
 
 // 3. hooks
 import useAuth from "@/hooks/useAuth";
+import useFadeIn from "@/hooks/useFadeIn";
 
 export default function AppShell({ children }) {
+  const pathname = usePathname();
   const { user, error, refetch } = useAuth({ required: true });
+  const mainRef = useFadeIn({ enabled: Boolean(user), triggerKey: pathname });
 
   if (!user) {
     if (error) {
       return (
-        <div className="app-shell marketing-bokeh flex min-h-screen items-center justify-center p-6">
+        <div className="app-shell flex min-h-screen items-center justify-center p-6">
           <div className="w-full max-w-md">
             <ErrorState
               message={error.message || "Could not verify your session."}
@@ -28,12 +34,13 @@ export default function AppShell({ children }) {
 
     return (
       <div className="app-shell flex min-h-screen">
-        <div className="hidden border-r border-slateink/10 bg-white/75 p-5 backdrop-blur-xl lg:block lg:w-64">
+        <div className="hidden border-r border-slate-200 bg-white p-5 lg:block lg:w-64">
           <Skeleton variant="line" count={6} />
         </div>
         <div className="flex-1">
-          <div className="h-16 border-b border-slateink/10 bg-white/70 backdrop-blur-xl" />
-          <div className="mx-auto w-full max-w-7xl space-y-6 px-6 py-6">
+          <div className="h-16 border-b border-slate-200 bg-white" />
+          <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+            <Skeleton variant="stats" count={4} />
             <Skeleton variant="card" count={3} />
           </div>
         </div>
@@ -42,14 +49,18 @@ export default function AppShell({ children }) {
   }
 
   return (
-    <div className="app-shell marketing-bokeh relative min-h-screen overflow-x-clip text-slateink">
+    <div className="app-shell relative min-h-screen overflow-x-clip text-slate-900">
       <Sidebar />
       <div className="relative z-10 flex min-h-screen flex-col lg:pl-64">
         <Topbar />
-        <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+        <main
+          ref={mainRef}
+          className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-24 sm:px-6 sm:py-8 lg:pb-8"
+        >
           {children}
         </main>
       </div>
+      <MobileBottomNav />
     </div>
   );
 }

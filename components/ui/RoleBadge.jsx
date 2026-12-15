@@ -1,5 +1,8 @@
 "use client";
 
+// 1. external libraries
+import { ShieldCheck, User } from "lucide-react";
+
 // 2. components
 import Badge from "./Badge";
 
@@ -8,6 +11,11 @@ import { PROJECT_ROLE_LABELS, USER_ROLE_LABELS } from "@/constants/roles.constan
 
 export default function RoleBadge({ role }) {
   const label = USER_ROLE_LABELS[role] || PROJECT_ROLE_LABELS[role] || role || "Member";
-  const tone = role === "company_admin" || role === "manager" ? "primary" : "neutral";
-  return <Badge tone={tone}>{label}</Badge>;
+  const isLeader = role === "company_admin" || role === "manager";
+  const tone = isLeader ? "primary" : "neutral";
+  return (
+    <Badge tone={tone} icon={isLeader ? ShieldCheck : User}>
+      {label}
+    </Badge>
+  );
 }

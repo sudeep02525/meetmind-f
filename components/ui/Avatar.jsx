@@ -7,12 +7,12 @@ import Image from "next/image";
 import { cn } from "@/utils/cn";
 
 const AVATAR_BG = [
-  "bg-brand-soft text-brand-dark",
-  "bg-teal-100 text-teal-700",
-  "bg-amber-100 text-amber-700",
+  "bg-primary-soft text-primary-dark",
+  "bg-evidence-soft text-evidence-dark",
+  "bg-amber-100 text-amber-800",
   "bg-sky-100 text-sky-700",
   "bg-emerald-100 text-emerald-700",
-  "bg-rose-100 text-rose-700",
+  "bg-slate-200 text-slate-800",
 ];
 
 const SIZE_CLASSES = {
@@ -52,7 +52,7 @@ export default function Avatar({ name = "", src = "", size = "sm", className = "
         width={px}
         height={px}
         className={cn(
-          "rounded-full object-cover border border-line shrink-0",
+          "rounded-full object-cover border border-slate-200 shrink-0",
           sizeClass,
           className
         )}

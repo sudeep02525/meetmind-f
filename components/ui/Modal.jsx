@@ -4,6 +4,9 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
+// 3. hooks
+import useFadeIn from "@/hooks/useFadeIn";
+
 // 6. utils
 import { cn } from "@/utils/cn";
 
@@ -23,6 +26,7 @@ export default function Modal({
   size = "md",
 }) {
   const dialogRef = useRef(null);
+  const contentRef = useFadeIn({ enabled: open });
 
   useEffect(() => {
     if (!open) return undefined;
@@ -61,7 +65,7 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px] animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px]"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}
@@ -70,22 +74,27 @@ export default function Modal({
       aria-label={title || "Dialog"}
     >
       <div
-        ref={dialogRef}
+        ref={(node) => {
+          dialogRef.current = node;
+          contentRef.current = node;
+        }}
         className={cn(
-          "flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[26px] border border-white/85 bg-white/95 shadow-glass backdrop-blur-xl animate-riseIn",
+          "flex max-h-[90vh] w-full flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-glass",
           SIZE_CLASSES[size] || SIZE_CLASSES.md
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slateink/10 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4">
           <div className="min-w-0">
-            {title ? <h2 className="font-display text-[24px] leading-tight text-slateink">{title}</h2> : null}
-            {description ? <p className="mt-1 text-xs text-muted">{description}</p> : null}
+            {title ? (
+              <h2 className="text-lg font-semibold leading-tight text-slate-900">{title}</h2>
+            ) : null}
+            {description ? <p className="mt-1 text-xs text-slate-500">{description}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-full p-1.5 text-muted hover:bg-cream hover:text-slateink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+            className="flex h-11 w-11 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <X className="h-4 w-4" />
           </button>
@@ -94,7 +103,7 @@ export default function Modal({
         <div className="overflow-y-auto px-6 py-5">{children}</div>
 
         {footer ? (
-          <div className="flex items-center justify-end gap-2 border-t border-slateink/10 bg-cream/60 px-6 py-3.5">
+          <div className="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3.5">
             {footer}
           </div>
         ) : null}

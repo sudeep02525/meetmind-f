@@ -1,20 +1,40 @@
 "use client";
 
+// 1. external libraries
+import { AlertCircle, AlertTriangle, CheckCircle2, Info, Sparkles } from "lucide-react";
+
 // 6. utils
 import { cn } from "@/utils/cn";
 
 const TONE_CLASSES = {
-  neutral: "bg-cream text-slateink/80 border-slateink/10",
-  muted: "bg-cream/80 text-muted border-slateink/10",
-  primary: "bg-brand-soft text-brand-dark border-brand/20",
-  evidence: "bg-[#E8F6F3] text-evidence border-evidence/20",
-  success: "bg-emerald-50 text-success border-emerald-200",
-  warning: "bg-amber-50 text-warning border-amber-200",
-  danger: "bg-red-50 text-danger border-red-200",
-  info: "bg-skysoft/70 text-info border-info/20",
+  neutral: "bg-slate-100 text-slate-700 border-slate-200",
+  muted: "bg-slate-50 text-slate-600 border-slate-200",
+  primary: "bg-primary-soft text-primary-dark border-primary/20",
+  evidence: "bg-evidence-soft text-evidence-dark border-evidence/25",
+  success: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  warning: "bg-amber-50 text-amber-800 border-amber-200",
+  danger: "bg-red-50 text-red-700 border-red-200",
+  info: "bg-sky-50 text-sky-700 border-sky-200",
 };
 
-export default function Badge({ children, tone = "neutral", className = "" }) {
+const DEFAULT_ICONS = {
+  primary: Sparkles,
+  evidence: Sparkles,
+  success: CheckCircle2,
+  warning: AlertTriangle,
+  danger: AlertCircle,
+  info: Info,
+};
+
+export default function Badge({
+  children,
+  tone = "neutral",
+  icon: CustomIcon = null,
+  showIcon = false,
+  className = "",
+}) {
+  const Icon = CustomIcon || (showIcon ? DEFAULT_ICONS[tone] : null);
+
   return (
     <span
       className={cn(
@@ -23,7 +43,8 @@ export default function Badge({ children, tone = "neutral", className = "" }) {
         className
       )}
     >
-      {children}
+      {Icon ? <Icon className="h-3 w-3 shrink-0" aria-hidden="true" /> : null}
+      <span>{children}</span>
     </span>
   );
 }

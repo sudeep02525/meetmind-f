@@ -1,5 +1,11 @@
 "use client";
 
+// 1. external libraries
+import { AlertCircle, CheckCircle2, Clock, Loader2 } from "lucide-react";
+
+// 3. hooks
+import useStatusPulse from "@/hooks/useStatusPulse";
+
 // 6. utils
 import { cn } from "@/utils/cn";
 
@@ -9,29 +15,31 @@ import { USER_STATUS_META } from "@/constants/roles.constants";
 import { TASK_STATUS_META } from "@/constants/task.constants";
 
 const TONE_CLASSES = {
-  muted: "bg-slate-100 text-muted border-slate-200",
-  info: "bg-sky-50 text-info border-sky-200",
-  warning: "bg-amber-50 text-warning border-amber-200",
-  success: "bg-emerald-50 text-success border-emerald-200",
-  danger: "bg-red-50 text-danger border-red-200",
+  muted: "bg-slate-100 text-slate-700 border-slate-200",
+  info: "bg-indigo-50 text-primary-dark border-primary/20",
+  warning: "bg-amber-50 text-amber-800 border-amber-200",
+  success: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  danger: "bg-red-50 text-red-700 border-red-200",
 };
 
-const DOT_CLASSES = {
-  muted: "bg-slate-400",
-  info: "bg-info",
-  warning: "bg-warning",
-  success: "bg-success",
-  danger: "bg-danger",
+const TONE_ICONS = {
+  muted: Clock,
+  info: Loader2,
+  warning: Clock,
+  success: CheckCircle2,
+  danger: AlertCircle,
 };
 
 export default function StatusPill({
   status,
   kind = "meeting",
   size = "md",
-  showDot = true,
+  showIcon = true,
   pulse = false,
   className = "",
 }) {
+  const pulseRef = useStatusPulse(pulse);
+
   let meta = null;
   if (kind === "task") {
     meta = TASK_STATUS_META[status];
@@ -43,6 +51,7 @@ export default function StatusPill({
 
   const label = meta?.label || status || "Unknown";
   const tone = meta?.tone || "muted";
+  const Icon = TONE_ICONS[tone] || Clock;
 
   return (
     <span
@@ -53,14 +62,13 @@ export default function StatusPill({
         className
       )}
     >
-      {showDot ? (
-        <span
-          className={cn(
-            "h-1.5 w-1.5 rounded-full shrink-0",
-            DOT_CLASSES[tone] || DOT_CLASSES.muted,
-            pulse ? "animate-pulse" : ""
-          )}
-        />
+      {showIcon ? (
+        <span ref={pulse ? pulseRef : undefined} className="inline-flex shrink-0">
+          <Icon
+            className={cn("h-3 w-3", tone === "info" && pulse ? "animate-spin" : "")}
+            aria-hidden="true"
+          />
+        </span>
       ) : null}
       <span>{label}</span>
     </span>

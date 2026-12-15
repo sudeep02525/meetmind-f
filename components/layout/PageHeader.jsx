@@ -17,21 +17,21 @@ export default function PageHeader({
       {backHref ? (
         <Link
           href={backHref}
-          className="inline-flex items-center gap-1.5 rounded-full border border-slateink/10 bg-white/80 px-3 py-1 text-xs font-medium text-slateink/75 shadow-sm transition-colors hover:bg-white hover:text-slateink"
+          className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{backLabel}</span>
         </Link>
       ) : null}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-display text-[30px] leading-[1.12] text-slateink sm:text-[38px]">
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               {title}
             </h1>
             {badge}
           </div>
-          {subtitle ? <p className="mt-1 text-sm text-slateink/65">{subtitle}</p> : null}
+          {subtitle ? <p className="mt-1 text-sm text-slate-600">{subtitle}</p> : null}
         </div>
         {action ? <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div> : null}
       </div>

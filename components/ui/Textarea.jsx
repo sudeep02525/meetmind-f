@@ -16,7 +16,7 @@ const Textarea = forwardRef(function Textarea(
   return (
     <div className="space-y-1.5">
       {label ? (
-        <label htmlFor={fieldId} className="block text-sm font-medium text-ink">
+        <label htmlFor={fieldId} className="block text-sm font-medium text-slate-900">
           {label}
           {required ? <span className="ml-0.5 text-danger">*</span> : null}
         </label>
@@ -26,10 +26,10 @@ const Textarea = forwardRef(function Textarea(
         ref={ref}
         rows={rows}
         className={cn(
-          "w-full rounded-xl border bg-white/95 px-3.5 py-2 text-sm text-ink placeholder:text-muted/70 transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30",
-          "disabled:bg-cream/60 disabled:text-muted disabled:cursor-not-allowed",
-          error ? "border-danger" : "border-slateink/15 focus:border-brand",
+          "w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+          "disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed",
+          error ? "border-danger" : "border-slate-200 focus:border-primary",
           className
         )}
         {...props}
@@ -37,7 +37,7 @@ const Textarea = forwardRef(function Textarea(
       {error ? (
         <p className="text-xs text-danger">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-muted">{hint}</p>
+        <p className="text-xs text-slate-500">{hint}</p>
       ) : null}
     </div>
   );
