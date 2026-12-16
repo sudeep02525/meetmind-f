@@ -21,10 +21,12 @@ import { messageFor } from "@/utils/errors";
 import { NOTIFICATION_POLL_MS } from "@/constants/api.constants";
 import { queryKeys } from "@/constants/queryKeys";
 
-export default function useNotifications(filters = {}) {
+export default function useNotifications(filters = {}, options = {}) {
   return useQuery({
     queryKey: queryKeys.notifications(filters),
     queryFn: () => getNotifications(filters),
+    placeholderData: (prev) => prev,
+    ...options,
   });
 }
 

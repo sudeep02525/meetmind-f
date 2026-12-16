@@ -16,16 +16,18 @@ import { queryKeys } from "@/constants/queryKeys";
 
 export default function useAuth({ required = true } = {}) {
   const router = useRouter();
-  const { user, company, memberships, hydrated, setSession, clear } = useAuthStore();
+  const { user, company, memberships, hydrated, signingOut, setSession, clear } = useAuthStore();
 
   const query = useQuery({
     queryKey: queryKeys.me,
     queryFn: getMe,
     retry: false,
     staleTime: 5 * 60 * 1000,
+    enabled: !signingOut,
   });
 
   useEffect(() => {
+    if (signingOut) return;
     if (query.isSuccess && query.data?.user) {
       setSession(query.data);
     } else if (query.isSuccess && !query.data?.user) {
@@ -41,6 +43,7 @@ export default function useAuth({ required = true } = {}) {
       }
     }
   }, [
+    signingOut,
     query.isSuccess,
     query.isError,
     query.data,

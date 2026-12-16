@@ -4,7 +4,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import gsap from "gsap";
 import { Bell, CheckSquare, FileText, UserPlus } from "lucide-react";
 
 // 3. hooks
@@ -12,7 +11,9 @@ import useNotifications, {
   useMarkNotificationRead,
   useUnreadCount,
 } from "@/hooks/useNotifications";
-import useReducedMotion from "@/hooks/useReducedMotion";
+
+// 4. store
+import useAuthStore from "@/store/authStore";
 
 // 6. utils
 import { formatFeedTime } from "@/utils/format";
@@ -30,14 +31,12 @@ function getNotificationIcon(type) {
 
 export default function NotificationBell() {
   const router = useRouter();
+  const { user, signingOut } = useAuthStore();
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef(null);
-  const badgeRef = useRef(null);
-  const prevCountRef = useRef(0);
-  const reduced = useReducedMotion();
 
-  const unreadQuery = useUnreadCount(true);
-  const listQuery = useNotifications({ limit: 5 });
+  const unreadQuery = useUnreadCount(Boolean(user) && !signingOut);
+  const listQuery = useNotifications({ limit: 5 }, { enabled: open && Boolean(user) && !signingOut });
   const markRead = useMarkNotificationRead();
 
   const unreadCount = Number(
@@ -53,17 +52,6 @@ export default function NotificationBell() {
     document.addEventListener("mousedown", onOutside);
     return () => document.removeEventListener("mousedown", onOutside);
   }, []);
-
-  useEffect(() => {
-    if (unreadCount > 0 && unreadCount !== prevCountRef.current && badgeRef.current && !reduced) {
-      gsap.fromTo(
-        badgeRef.current,
-        { scale: 1.3 },
-        { scale: 1, duration: 0.25, ease: "back.out(2)" }
-      );
-    }
-    prevCountRef.current = unreadCount;
-  }, [unreadCount, reduced]);
 
   const items = listQuery.data?.items?.slice(0, 5) || [];
 
@@ -84,13 +72,13 @@ export default function NotificationBell() {
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Notifications"
         aria-expanded={open}
-        className="relative flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-transparent text-slate-600 transition-colors hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+        className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-transparent text-slate-600 transition-colors hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 sm:h-9 sm:w-9"
       >
         <Bell className="h-4 w-4" aria-hidden="true" />
         {unreadCount > 0 ? (
           <span
-            ref={badgeRef}
-            className="absolute right-1 top-1 sm:-right-0.5 sm:-top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-white tabular-nums"
+            key={unreadCount}
+            className="animate-fadeIn absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0F243D] px-1 text-[10px] font-semibold text-white tabular-nums sm:-right-0.5 sm:-top-0.5"
           >
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>

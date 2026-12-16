@@ -29,13 +29,13 @@ export function StatCard({ label, value, href, danger = false }) {
     <Link href={href} className="block">
       <Card hoverable>
         <p
-          className={`font-display text-[36px] leading-none tabular-nums ${
-            danger ? "text-danger" : "text-slateink"
+          className={`font-editorial text-[36px] leading-none tabular-nums ${
+            danger ? "text-danger" : "text-slate-900"
           }`}
         >
           {displayValue}
         </p>
-        <p className="mt-2 text-xs font-medium text-muted">{label}</p>
+        <p className="mt-2 text-xs font-medium text-slate-500">{label}</p>
       </Card>
     </Link>
   );
@@ -43,10 +43,10 @@ export function StatCard({ label, value, href, danger = false }) {
 
 export function OnboardingCard({ steps = [], onDismiss }) {
   return (
-    <Card className="border-brand/25 bg-gradient-to-r from-brand-soft/75 via-cream to-white/90">
+    <Card className="border-sky-200/80 bg-gradient-to-r from-[#EBF4FC] via-[#F2F9FD] to-white">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="font-display text-[22px] leading-snug text-slateink">
+          <h2 className="font-editorial text-[23px] leading-snug text-slate-900">
             Welcome to MeetMind — 3 steps to get started
           </h2>
           <div className="mt-3 flex flex-wrap gap-4">
@@ -54,7 +54,7 @@ export function OnboardingCard({ steps = [], onDismiss }) {
               <Link
                 key={step.label}
                 href={step.href}
-                className="inline-flex items-center gap-2 text-xs font-medium text-ink hover:text-primary"
+                className="inline-flex items-center gap-2 text-xs font-medium text-slate-800 hover:text-sky-700"
               >
                 {step.done ? (
                   <CheckCircle2 className="h-4 w-4 text-success" />
@@ -85,8 +85,8 @@ export function NeedsReviewCard({ meetings = [] }) {
   return (
     <Card className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-[22px] leading-tight text-slateink">Needs your review</h2>
-        <span className="text-xs text-muted tabular-nums">
+        <h2 className="font-editorial text-[23px] leading-tight text-slate-900">Needs your review</h2>
+        <span className="text-xs text-slate-500 tabular-nums">
           {formatCount(meetings.length, "meeting")}
         </span>
       </div>
@@ -131,8 +131,8 @@ export function MyTasksDueCard({ tasks = [], loading = false, fullWidth = false 
   return (
     <Card className={`space-y-4 ${fullWidth ? "lg:col-span-2" : ""}`}>
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-[22px] leading-tight text-slateink">My tasks due soon</h2>
-        <Link href="/tasks" className="text-xs font-medium text-primary hover:text-primary-dark">
+        <h2 className="font-editorial text-[23px] leading-tight text-slate-900">My tasks due soon</h2>
+        <Link href="/tasks" className="text-xs font-semibold text-sky-700 hover:text-sky-900">
           View all
         </Link>
       </div>
@@ -184,8 +184,8 @@ export function RecentMeetingsCard({ meetings = [] }) {
   return (
     <Card className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-[22px] leading-tight text-slateink">Recent meetings</h2>
-        <Link href="/projects" className="text-xs font-medium text-primary hover:text-primary-dark">
+        <h2 className="font-editorial text-[23px] leading-tight text-slate-900">Recent meetings</h2>
+        <Link href="/projects" className="text-xs font-semibold text-sky-700 hover:text-sky-900">
           All projects
         </Link>
       </div>

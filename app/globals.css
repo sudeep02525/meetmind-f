@@ -28,22 +28,91 @@
   }
 
   :focus-visible {
-    outline: 2px solid #4F46E5;
+    outline: 2px solid #0284C7;
     outline-offset: 2px;
   }
 
   ::selection {
-    background: #4F46E5;
+    background: #0F243D;
     color: #FFFFFF;
   }
 }
 
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+.tm-atmosphere {
+  background: linear-gradient(
+    180deg,
+    #8bc8ed 0%,
+    #b6dff7 8%,
+    #8fc9ed 16%,
+    #77b4dd 22%,
+    #3d739b 27%,
+    #214767 34%,
+    #15314b 43%,
+    #0e2238 51%,
+    #0a1526 59%,
+    #0c1a2e 68%,
+    #142c44 77%,
+    #1c3e5e 85%,
+    #274b68 91%,
+    #684942 96%,
+    #b85e36 100%
+  );
+}
+
+.tm-sun-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 230, 0.9) 0%,
+    rgba(255, 225, 168, 0.48) 32%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+.tm-glass-sky {
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px -16px rgba(15, 38, 66, 0.22), 0 4px 14px rgba(15, 38, 66, 0.08);
+}
+
+.tm-glass-ocean {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px -18px rgba(4, 12, 24, 0.45);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: floatSlow 6.5s ease-in-out 1.4s infinite;
+}
+
 .marketing-shell {
-  background-color: #F8FAFC;
+  background-color: #8bc8ed;
 }
 
 .app-shell {
-  background-color: #F8FAFC;
+  background-color: #F4F8FC;
+  background-image: radial-gradient(
+    ellipse 85% 45% at 75% -10%,
+    rgba(139, 200, 237, 0.24),
+    rgba(182, 223, 247, 0.1) 45%,
+    transparent 75%
+  );
 }
 
 /* Subtle indigo + teal ambient wash behind public hero sections */
@@ -89,17 +158,20 @@
 
 .evidence-spotlight {
   background: radial-gradient(
-    380px circle at var(--spot-x, 50%) var(--spot-y, 40%),
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
     rgba(79, 70, 229, 0.08),
-    rgba(13, 148, 136, 0.05) 45%,
+    rgba(13, 148, 136, 0.045) 45%,
     transparent 75%
   );
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
   transition: opacity 250ms ease;
 }
 
 .tilt-card {
   position: relative;
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
     translate3d(0, var(--lift, 0px), 0);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
   will-change: transform;
@@ -107,6 +179,26 @@
 
 .tilt-card:hover {
   --lift: -4px;
+}
+
+.sheen-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--card-mx, 50%) var(--card-my, 50%),
+    rgba(79, 70, 229, 0.08),
+    rgba(13, 148, 136, 0.04) 45%,
+    transparent 75%
+  );
+  transition: opacity 250ms ease;
+}
+
+.sheen-card:hover::after {
+  opacity: 1;
 }
 
 .label-pill {
@@ -209,6 +301,8 @@
   height: 100%;
   opacity: 0.85;
   pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce), (scripting: none) {

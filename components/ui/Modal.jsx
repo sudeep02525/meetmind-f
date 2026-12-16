@@ -4,9 +4,6 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
-// 3. hooks
-import useFadeIn from "@/hooks/useFadeIn";
-
 // 6. utils
 import { cn } from "@/utils/cn";
 
@@ -26,7 +23,6 @@ export default function Modal({
   size = "md",
 }) {
   const dialogRef = useRef(null);
-  const contentRef = useFadeIn({ enabled: open });
 
   useEffect(() => {
     if (!open) return undefined;
@@ -74,12 +70,9 @@ export default function Modal({
       aria-label={title || "Dialog"}
     >
       <div
-        ref={(node) => {
-          dialogRef.current = node;
-          contentRef.current = node;
-        }}
+        ref={dialogRef}
         className={cn(
-          "flex max-h-[90vh] w-full flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-glass",
+          "animate-riseIn flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-glass",
           SIZE_CLASSES[size] || SIZE_CLASSES.md
         )}
       >

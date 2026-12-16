@@ -10,8 +10,8 @@ import ScrollLink from "@/components/marketing/ScrollLink";
 
 const LINKS = [
   { id: "how", label: "How it works" },
-  { id: "features", label: "Features" },
-  { id: "evidence", label: "Evidence" },
+  { id: "story", label: "Interactive Demo" },
+  { id: "evidence", label: "Privacy" },
   { id: "faq", label: "FAQ" },
 ];
 
@@ -22,13 +22,14 @@ export default function MarketingNav() {
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
       <nav
         aria-label="Main"
-        className="glass relative mx-auto flex h-14 max-w-[1180px] items-center justify-between gap-2 rounded-full px-3 sm:gap-3 sm:px-4"
+        className="relative mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-2 rounded-full border border-white/80 bg-white/90 px-4 shadow-glass backdrop-blur-xl sm:gap-3 sm:px-5"
       >
+
         <Link href="/" className="flex shrink-0 items-center gap-2 pl-1 sm:gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-[13px] font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E85D2F] text-[13px] font-bold text-white shadow-sm">
             M
           </span>
-          <span className="font-display text-base text-slateink sm:text-lg">MeetMind</span>
+          <span className="font-editorial text-[20px] font-medium text-slate-900">MeetMind</span>
         </Link>
 
         <div className="hidden items-center gap-5 md:flex lg:gap-7">
@@ -36,7 +37,7 @@ export default function MarketingNav() {
             <ScrollLink
               key={link.id}
               targetId={link.id}
-              className="whitespace-nowrap text-[13px] font-medium text-slateink/70 transition-colors duration-200 hover:text-slateink"
+              className="whitespace-nowrap text-[13px] font-medium text-slate-800/80 transition-colors duration-200 hover:text-slate-950"
             >
               {link.label}
             </ScrollLink>
@@ -46,13 +47,13 @@ export default function MarketingNav() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <Link
             href="/login"
-            className="hidden whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium text-slateink/75 transition-colors duration-200 hover:text-slateink sm:block sm:px-3.5"
+            className="hidden whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium text-slate-800/80 transition-colors duration-200 hover:text-slate-950 sm:block sm:px-3.5"
           >
             Login
           </Link>
           <Link
             href="/register"
-            className="whitespace-nowrap rounded-full bg-brand px-3.5 py-2 text-[12px] font-semibold text-white transition-all duration-200 hover:bg-brand-dark active:scale-[0.98] sm:px-4 sm:text-[13px]"
+            className="whitespace-nowrap rounded-full bg-[#E85D2F] px-3.5 py-2 text-[12px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#D54E21] active:scale-[0.98] sm:px-4 sm:text-[13px]"
           >
             Try for free
           </Link>
@@ -62,7 +63,7 @@ export default function MarketingNav() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-slateink/70 transition-colors hover:bg-white/60 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-slate-800 transition-colors hover:bg-white/70 md:hidden"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -75,16 +76,16 @@ export default function MarketingNav() {
                 key={link.id}
                 targetId={link.id}
                 onNavigate={() => setMenuOpen(false)}
-                className="block w-full rounded-2xl px-3.5 py-2.5 text-left text-sm font-medium text-slateink/80 transition-colors hover:bg-cream"
+                className="block w-full rounded-2xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-800 transition-colors hover:bg-slate-100"
               >
                 {link.label}
               </ScrollLink>
             ))}
-            <div className="mt-1 border-t border-line pt-1 sm:hidden">
+            <div className="mt-1 border-t border-slate-200 pt-1 sm:hidden">
               <Link
                 href="/login"
                 onClick={() => setMenuOpen(false)}
-                className="block rounded-2xl px-3.5 py-2.5 text-sm font-medium text-slateink hover:bg-cream"
+                className="block rounded-2xl px-3.5 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100"
               >
                 Login
               </Link>

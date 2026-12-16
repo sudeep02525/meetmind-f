@@ -3,6 +3,8 @@
 // 1. external libraries
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { FileCheck, Languages, ListChecks, Mic, Pause, Play } from "lucide-react";
 
 // 2. components
@@ -10,6 +12,11 @@ import { RecordMock, ReviewMock, TrackMock, TranscribeMock } from "@/components/
 
 // 3. hooks
 import useReducedMotion from "@/hooks/useReducedMotion";
+
+// 6. utils
+import { apply3DTilt, reset3DTilt } from "@/utils/tilt3d";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const STEP_DURATION_MS = 3000;
 
@@ -86,6 +93,32 @@ export default function PinnedPipeline() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
+  useGSAP(
+    () => {
+      if (reduced || !sectionRef.current) return undefined;
+      const cols = sectionRef.current.querySelectorAll("[data-pipeline-col]");
+      gsap.fromTo(
+        cols,
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.68,
+          stagger: 0.14,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        }
+      );
+      return undefined;
+    },
+    { scope: sectionRef, dependencies: [reduced] }
+  );
+
   // Auto-advance one by one every 3s when visible and not paused
   useEffect(() => {
     if (!shouldAutoPlay) return undefined;
@@ -154,7 +187,7 @@ export default function PinnedPipeline() {
       className="relative scroll-mt-16 py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,390px)_minmax(0,1fr)] lg:gap-14">
-        <div>
+        <div data-pipeline-col>
           <div className="flex items-center justify-between gap-3">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
               How it works
@@ -255,7 +288,12 @@ export default function PinnedPipeline() {
         </div>
 
         {/* Auto-scrolling 4-card vertical viewport */}
-        <div className="rounded-[28px] border border-slate-200 bg-white/90 p-4 shadow-glass backdrop-blur-md sm:p-6">
+        <div
+          data-pipeline-col
+          onMouseMove={(e) => apply3DTilt(e, 3.2)}
+          onMouseLeave={reset3DTilt}
+          className="tilt-card sheen-card rounded-[28px] border border-slate-200 bg-white/90 p-4 shadow-glass backdrop-blur-md sm:p-6"
+        >
           <div className="mb-3 flex items-center justify-between px-1">
             <div className="flex items-center gap-2.5">
               <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700">

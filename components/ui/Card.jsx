@@ -1,8 +1,5 @@
 "use client";
 
-// 3. hooks
-import useFadeIn from "@/hooks/useFadeIn";
-
 // 6. utils
 import { cn } from "@/utils/cn";
 
@@ -13,15 +10,13 @@ export default function Card({
   animate = false,
   ...rest
 }) {
-  const ref = useFadeIn({ enabled: animate });
-
   return (
     <div
-      ref={animate ? ref : undefined}
       className={cn(
-        "rounded-card border border-slate-200 bg-surface p-5 shadow-card",
+        "rounded-[20px] border border-slate-200/85 bg-white/95 p-5 shadow-[0_6px_24px_-10px_rgba(15,38,66,0.08)]",
+        animate ? "animate-fadeIn" : "",
         hoverable
-          ? "transition-transform duration-200 ease-enter hover:-translate-y-0.5 hover:border-primary/30"
+          ? "transition-all duration-200 ease-enter hover:-translate-y-0.5 hover:border-sky-400/50 hover:shadow-[0_14px_30px_-14px_rgba(15,38,66,0.14)]"
           : "",
         className
       )}

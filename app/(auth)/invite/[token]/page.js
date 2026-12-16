@@ -28,7 +28,7 @@ import { applyFieldErrors, messageFor } from "@/utils/errors";
 import { acceptInviteSchema } from "@/validators/auth.validators";
 
 const FIELD_CLASS =
-  "rounded-xl border-slateink/15 bg-white focus:border-brand focus-visible:ring-brand/30";
+  "rounded-xl border-slate-200 bg-white focus:border-[#E85D2F] focus-visible:ring-[#E85D2F]/25";
 
 function InviteFormContent() {
   const params = useParams();
@@ -96,15 +96,15 @@ function InviteFormContent() {
           <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-red-100 text-danger">
             <AlertTriangle className="h-5 w-5" />
           </div>
-          <h2 className="font-display text-[28px] leading-[1.15] text-slateink">
+          <h2 className="font-editorial text-[28px] leading-[1.15] text-slate-900">
             This invite link is invalid or expired
           </h2>
-          <p className="mt-2 text-sm text-slateink/70">
+          <p className="mt-2 text-sm text-slate-600">
             Ask your admin for a new invite link to join your workspace.
           </p>
           <div className="mt-6 flex justify-center">
             <Link href="/login">
-              <Button variant="brand" className="rounded-full px-6">
+              <Button variant="coral" className="rounded-full px-6">
                 Back to sign in
               </Button>
             </Link>
@@ -117,13 +117,13 @@ function InviteFormContent() {
   return (
     <AuthBrandShell cardWidthClass="max-w-md">
       <div className="mb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-dark">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E85D2F]">
           Team invitation
         </p>
-        <h2 className="mt-1 font-display text-[30px] leading-[1.15] text-slateink">
+        <h2 className="font-editorial mt-1.5 text-[30px] leading-[1.15] text-slate-900">
           {companyParam ? `Join ${companyParam}` : "Accept your workspace invite"}
         </h2>
-        <p className="mt-1.5 text-[13px] leading-6 text-slateink/70">
+        <p className="mt-1.5 text-[13.5px] leading-6 text-slate-600">
           {inviterParam
             ? `${inviterParam} invited you to MeetMind. Set a password to get started.`
             : "Set your name and password to activate your account."}
@@ -184,7 +184,7 @@ function InviteFormContent() {
 
         <Button
           type="submit"
-          variant="brand"
+          variant="coral"
           fullWidth
           loading={isSubmitting}
           loadingText="Activating account..."

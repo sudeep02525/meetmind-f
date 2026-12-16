@@ -11,6 +11,11 @@ const axiosInstance = axios.create({
 });
 
 let refreshPromise = null;
+let intentionalLogout = false;
+
+export function setIntentionalLogout(val) {
+  intentionalLogout = Boolean(val);
+}
 
 axiosInstance.interceptors.response.use(
   (res) => res,
@@ -22,9 +27,10 @@ axiosInstance.interceptors.response.use(
     const isAuthCall =
       original?.url?.includes("/auth/refresh") ||
       original?.url?.includes("/auth/login") ||
-      original?.url?.includes("/auth/register-company");
+      original?.url?.includes("/auth/register-company") ||
+      original?.url?.includes("/auth/logout");
 
-    if (status === 401 && !isAuthCall && !original?._retried) {
+    if (status === 401 && !intentionalLogout && !isAuthCall && !original?._retried) {
       original._retried = true;
       try {
         if (!refreshPromise) {

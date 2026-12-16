@@ -1,7 +1,7 @@
 "use client";
 
 // 1. external libraries
-import { Suspense, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -18,6 +18,7 @@ import useAuthStore from "@/store/authStore";
 
 // 5. services
 import { getMe, login } from "@/services/authService";
+import { setIntentionalLogout } from "@/services/axiosInstance";
 
 // 6. utils
 import { applyFieldErrors, messageFor } from "@/utils/errors";
@@ -26,18 +27,39 @@ import { applyFieldErrors, messageFor } from "@/utils/errors";
 import { loginSchema } from "@/validators/auth.validators";
 
 const FIELD_CLASS =
-  "rounded-xl border-slateink/15 bg-white focus:border-brand focus-visible:ring-brand/30";
+  "rounded-xl border-slate-200 bg-white focus:border-[#E85D2F] focus-visible:ring-[#E85D2F]/25";
 
-function LoginFormContent() {
-  const router = useRouter();
+function LoginSearchSync({ onSync }) {
   const searchParams = useSearchParams();
+
+  useEffect(() => {
+    onSync({
+      expired: searchParams.get("expired") === "1",
+      nextPath: searchParams.get("next") || "",
+    });
+  }, [searchParams, onSync]);
+
+  return null;
+}
+
+export default function LoginPage() {
+  const router = useRouter();
   const setSession = useAuthStore((s) => s.setSession);
 
   const [showPassword, setShowPassword] = useState(false);
   const [bannerError, setBannerError] = useState("");
+  const [expired, setExpired] = useState(false);
+  const nextPathRef = useRef("");
 
-  const expired = searchParams.get("expired") === "1";
-  const nextPath = searchParams.get("next");
+  useEffect(() => {
+    setIntentionalLogout(false);
+    useAuthStore.getState().setSigningOut(false);
+  }, []);
+
+  const handleParamSync = useCallback(({ expired: isExpired, nextPath }) => {
+    setExpired(isExpired);
+    nextPathRef.current = nextPath;
+  }, []);
 
   const {
     register,
@@ -51,11 +73,15 @@ function LoginFormContent() {
 
   const onSubmit = async (values) => {
     setBannerError("");
+    setIntentionalLogout(false);
     try {
       await login({ email: values.email, password: values.password });
       const me = await getMe();
       setSession(me);
-      const target = nextPath && nextPath.startsWith("/") ? nextPath : "/dashboard";
+      const target =
+        nextPathRef.current && nextPathRef.current.startsWith("/")
+          ? nextPathRef.current
+          : "/dashboard";
       router.replace(target);
     } catch (error) {
       if (error?.status === 401) {
@@ -70,14 +96,18 @@ function LoginFormContent() {
 
   return (
     <AuthBrandShell cardWidthClass="max-w-md">
+      <Suspense fallback={null}>
+        <LoginSearchSync onSync={handleParamSync} />
+      </Suspense>
+
       <div className="mb-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-dark">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E85D2F]">
           Welcome back
         </p>
-        <h2 className="mt-1 font-display text-[32px] leading-[1.14] text-slateink">
+        <h2 className="font-editorial mt-1.5 text-[30px] leading-[1.12] text-slate-900 sm:text-[34px]">
           Sign in to MeetMind
         </h2>
-        <p className="mt-1.5 text-[13px] leading-6 text-slateink/70">
+        <p className="mt-1.5 text-[13.5px] leading-6 text-slate-600">
           Access your company workspace and meeting tasks.
         </p>
       </div>
@@ -129,10 +159,10 @@ function LoginFormContent() {
           {...register("password")}
         />
 
-        <label className="flex cursor-pointer items-center gap-2 text-xs text-slateink/70">
+        <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-600">
           <input
             type="checkbox"
-            className="h-4 w-4 rounded border-slateink/20 accent-brand focus:ring-brand/40"
+            className="h-4 w-4 rounded border-slate-300 accent-[#E85D2F] focus:ring-[#E85D2F]/30"
             {...register("rememberMe")}
           />
           <span>Remember me on this device</span>
@@ -140,7 +170,7 @@ function LoginFormContent() {
 
         <Button
           type="submit"
-          variant="brand"
+          variant="coral"
           fullWidth
           loading={isSubmitting}
           loadingText="Signing in..."
@@ -150,26 +180,12 @@ function LoginFormContent() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-[13px] text-slateink/70">
+      <p className="mt-6 text-center text-[13px] text-slate-600">
         New company?{" "}
-        <Link href="/register" className="font-semibold text-brand hover:text-brand-dark">
+        <Link href="/register" className="font-semibold text-[#E85D2F] hover:text-[#D54E21]">
           Create a workspace
         </Link>
       </p>
     </AuthBrandShell>
-  );
-}
-
-export default function LoginPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="mx-auto w-full max-w-md p-6 text-center text-sm text-slateink/60">
-          Loading...
-        </div>
-      }
-    >
-      <LoginFormContent />
-    </Suspense>
   );
 }

@@ -1,5 +1,5 @@
 // 1. external libraries
-import { Inter } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 
 // 2. components
 import Toaster from "@/components/ui/Toaster";
@@ -15,6 +15,14 @@ const inter = Inter({
   display: "swap",
 });
 
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
 export const metadata = {
   title: "MeetMind — Turn meetings into decisions and tasks",
   description:
@@ -26,7 +34,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={inter.variable}
+      className={`${inter.variable} ${newsreader.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-canvas font-sans text-ink" suppressHydrationWarning>

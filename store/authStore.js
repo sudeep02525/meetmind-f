@@ -14,12 +14,15 @@ const useAuthStore = create((set) => ({
   company: null,
   memberships: [],
   hydrated: false,
+  signingOut: false,
+  setSigningOut: (signingOut) => set({ signingOut: Boolean(signingOut) }),
   setSession: (payload) =>
     set({
       user: payload?.user || null,
       company: payload?.company || null,
       memberships: payload?.memberships || [],
       hydrated: true,
+      signingOut: false,
     }),
   setCompany: (company) => set({ company }),
   clear: () => {

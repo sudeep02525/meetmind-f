@@ -16,6 +16,7 @@ import { toast } from "@/store/uiStore";
 
 // 5. services
 import { logout } from "@/services/authService";
+import { setIntentionalLogout } from "@/services/axiosInstance";
 
 export default function UserMenu() {
   const router = useRouter();
@@ -37,13 +38,16 @@ export default function UserMenu() {
 
   const handleLogout = async () => {
     setSigningOut(true);
+    setIntentionalLogout(true);
+    useAuthStore.getState().setSigningOut(true);
+    await queryClient.cancelQueries();
     try {
       await logout();
     } catch {
       // Clear local state regardless of network failure on logout
     } finally {
       clear();
-      queryClient.clear();
+      queryClient.removeQueries();
       setOpen(false);
       setSigningOut(false);
       toast.success("Signed out");
