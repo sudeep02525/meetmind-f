@@ -13,6 +13,9 @@ import Input from "@/components/ui/Input";
 import Modal from "@/components/ui/Modal";
 import Select from "@/components/ui/Select";
 
+// 3. hooks
+import usePermission from "@/hooks/usePermission";
+
 // 4. store
 import { toast } from "@/store/uiStore";
 
@@ -28,6 +31,7 @@ import { inviteUserSchema } from "@/validators/auth.validators";
 
 export default function InviteEmployeeModal({ open, onClose }) {
   const queryClient = useQueryClient();
+  const { isAdmin } = usePermission();
   const [inviteLink, setInviteLink] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -155,11 +159,15 @@ export default function InviteEmployeeModal({ open, onClose }) {
           />
           <Select
             label="Company role"
-            options={[
-              { value: "member", label: "Member" },
-              { value: "project_manager", label: "Project Manager" },
-              { value: "company_admin", label: "Company Admin" },
-            ]}
+            options={
+              isAdmin
+                ? [
+                    { value: "member", label: "Member" },
+                    { value: "project_manager", label: "Project Manager" },
+                    { value: "company_admin", label: "Company Admin" },
+                  ]
+                : [{ value: "member", label: "Member" }]
+            }
             error={errors.role?.message}
             {...register("role")}
           />

@@ -14,6 +14,7 @@ import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import Modal from "@/components/ui/Modal";
+import RoleBadge from "@/components/ui/RoleBadge";
 import Skeleton from "@/components/ui/Skeleton";
 import StatusPill from "@/components/ui/StatusPill";
 
@@ -37,7 +38,7 @@ import { queryKeys } from "@/constants/queryKeys";
 export default function TeamPage() {
   const queryClient = useQueryClient();
   const currentUser = useAuthStore((s) => s.user);
-  const { isAdmin } = usePermission();
+  const { isAdmin, canManageTeam } = usePermission();
   const [inviteOpen, setInviteOpen] = useState(false);
   const [resentLinks, setResentLinks] = useState({});
   const [resentInvite, setResentInvite] = useState(null);
@@ -46,7 +47,7 @@ export default function TeamPage() {
   const usersQuery = useQuery({
     queryKey: queryKeys.users({ limit: 100 }),
     queryFn: () => getUsers({ limit: 100 }),
-    enabled: isAdmin,
+    enabled: canManageTeam,
   });
 
   const updateUserMutation = useMutation({
@@ -93,11 +94,11 @@ export default function TeamPage() {
     onError: (error) => toast.error(messageFor(error)),
   });
 
-  if (!isAdmin) {
+  if (!canManageTeam) {
     return (
       <EmptyState
-        title="Admin access required"
-        description="Only company admins can view and manage company employees."
+        title="Team access required"
+        description="Only company admins and project managers can view and invite team members."
       />
     );
   }
@@ -189,22 +190,26 @@ export default function TeamPage() {
                       </div>
                     </td>
                     <td className="px-5 py-3.5">
-                      <select
-                        aria-label={`Role for ${u.name}`}
-                        value={u.role}
-                        disabled={isSelf || isLastAdmin}
-                        onChange={(e) =>
-                          updateUserMutation.mutate({
-                            userId: u._id,
-                            payload: { role: e.target.value },
-                          })
-                        }
-                        className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink disabled:bg-cream/60 disabled:text-muted"
-                      >
-                        <option value="member">Member</option>
-                        <option value="project_manager">Project Manager</option>
-                        <option value="company_admin">Company Admin</option>
-                      </select>
+                      {isAdmin ? (
+                        <select
+                          aria-label={`Role for ${u.name}`}
+                          value={u.role}
+                          disabled={isSelf || isLastAdmin}
+                          onChange={(e) =>
+                            updateUserMutation.mutate({
+                              userId: u._id,
+                              payload: { role: e.target.value },
+                            })
+                          }
+                          className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink disabled:bg-cream/60 disabled:text-muted"
+                        >
+                          <option value="member">Member</option>
+                          <option value="project_manager">Project Manager</option>
+                          <option value="company_admin">Company Admin</option>
+                        </select>
+                      ) : (
+                        <RoleBadge role={u.role} />
+                      )}
                     </td>
                     <td className="px-5 py-3.5">
                       <StatusPill status={u.status} kind="user" size="sm" />
@@ -240,7 +245,7 @@ export default function TeamPage() {
                             );
                           })()
                         ) : null}
-                        {!isSelf && !isLastAdmin ? (
+                        {isAdmin && !isSelf && !isLastAdmin ? (
                           <Button
                             variant={u.status === "inactive" ? "secondary" : "danger"}
                             size="sm"

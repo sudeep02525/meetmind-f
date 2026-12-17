@@ -25,13 +25,14 @@ import useUiStore from "@/store/uiStore";
 
 // 6. utils
 import { cn } from "@/utils/cn";
-import { isCompanyAdmin } from "@/utils/permissions";
+import { isCompanyAdmin, isProjectManager } from "@/utils/permissions";
 
 function useNavItems() {
   const { user } = useAuthStore();
   const summaryQuery = useTaskSummary({ enabled: Boolean(user) });
 
   const admin = isCompanyAdmin(user);
+  const teamAccess = admin || isProjectManager(user);
   const myOpenTasks = summaryQuery.data?.myOpenTasks ?? summaryQuery.data?.openTasks;
 
   const navItems = [
@@ -48,8 +49,11 @@ function useNavItems() {
     { href: "/notifications", label: "Notifications", shortLabel: "Alerts", icon: Bell },
   ];
 
-  if (admin) {
+  if (teamAccess) {
     navItems.push({ href: "/team", label: "Team", shortLabel: "Team", icon: Users });
+  }
+
+  if (admin) {
     navItems.push({ href: "/settings", label: "Settings", shortLabel: "Settings", icon: Settings });
   }
 
