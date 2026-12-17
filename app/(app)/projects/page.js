@@ -28,7 +28,7 @@ function ProjectsContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { canCreateProject } = usePermission();
+  const { canCreateProject, isAdmin } = usePermission();
 
   const initialSearch = searchParams.get("search") || "";
   const initialStatus = searchParams.get("status") || "active";
