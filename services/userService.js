@@ -11,6 +11,11 @@ export const inviteUser = async (payload) => {
   return res.data.data;
 };
 
+export const resendInvite = async (userId) => {
+  const res = await axiosInstance.post(`/users/${userId}/resend-invite`);
+  return res.data.data;
+};
+
 export const acceptInvite = async (payload) => {
   const res = await axiosInstance.post("/users/accept-invite", payload);
   return res.data.data;

@@ -3,7 +3,7 @@
 // 1. external libraries
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Copy, UserPlus, Users } from "lucide-react";
+import { Copy, RefreshCw, UserPlus, Users } from "lucide-react";
 
 // 2. components
 import PageHeader from "@/components/layout/PageHeader";
@@ -24,7 +24,7 @@ import useAuthStore from "@/store/authStore";
 import { toast } from "@/store/uiStore";
 
 // 5. services
-import { getUsers, updateUser } from "@/services/userService";
+import { getUsers, resendInvite, updateUser } from "@/services/userService";
 
 // 6. utils
 import { messageFor } from "@/utils/errors";
@@ -54,15 +54,28 @@ export default function TeamPage() {
     onError: (error) => toast.error(messageFor(error)),
   });
 
-  const copyLink = async (link) => {
+  const copyLink = async (link, successMessage = "Invite link copied") => {
     if (!link) return;
     try {
       await navigator.clipboard.writeText(link);
-      toast.success("Invite link copied");
+      toast.success(successMessage);
     } catch {
       toast.error("Could not copy link");
     }
   };
+
+  const resendInviteMutation = useMutation({
+    mutationFn: (userId) => resendInvite(userId),
+    onSuccess: (data) => {
+      const link = data?.inviteLink || data?.link;
+      if (link) {
+        copyLink(link, "New invite link copied (valid for 72 hours)");
+      } else {
+        toast.success("Invite link regenerated");
+      }
+    },
+    onError: (error) => toast.error(messageFor(error)),
+  });
 
   if (!isAdmin) {
     return (
@@ -188,14 +201,22 @@ export default function TeamPage() {
                     </td>
                     <td className="px-5 py-3.5 text-right">
                       <div className="inline-flex items-center gap-2">
-                        {u.status === "invited" && u.inviteLink ? (
+                        {u.status === "invited" ? (
                           <Button
                             variant="secondary"
                             size="sm"
-                            icon={Copy}
-                            onClick={() => copyLink(u.inviteLink)}
+                            icon={u.inviteLink ? Copy : RefreshCw}
+                            loading={
+                              resendInviteMutation.isPending &&
+                              resendInviteMutation.variables === u._id
+                            }
+                            onClick={() =>
+                              u.inviteLink
+                                ? copyLink(u.inviteLink)
+                                : resendInviteMutation.mutate(u._id)
+                            }
                           >
-                            Copy link
+                            {u.inviteLink ? "Copy link" : "Resend invite"}
                           </Button>
                         ) : null}
                         {!isSelf && !isLastAdmin ? (
