@@ -54,7 +54,7 @@ export default function AudioRecorder({ attachedBlob, onAttachRecording, onClear
             disabled={state === "requesting"}
             onClick={start}
             aria-label="Start recording"
-            className="flex h-20 w-20 items-center justify-center rounded-full bg-primary text-white shadow-md transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 disabled:opacity-60"
+            className="flex h-20 w-20 items-center justify-center rounded-full bg-[#0F243D] text-white shadow-md transition-colors hover:bg-[#193556] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30 disabled:opacity-60"
           >
             <Mic className="h-8 w-8" />
           </button>
@@ -91,7 +91,7 @@ export default function AudioRecorder({ attachedBlob, onAttachRecording, onClear
               (heightClass, idx) => (
                 <span
                   key={idx}
-                  className={`w-1.5 rounded-full bg-primary/70 ${heightClass} ${
+                  className={`w-1.5 rounded-full bg-[#0284C7]/75 ${heightClass} ${
                     state === "recording" ? "animate-pulse" : "opacity-40"
                   }`}
                 />

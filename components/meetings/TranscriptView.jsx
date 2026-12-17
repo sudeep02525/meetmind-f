@@ -61,7 +61,7 @@ export default function TranscriptView({
     <div className="space-y-4">
       <AudioPlayerBar fallbackDurationSec={transcript?.durationSec || durationSec} />
 
-      <Card className="p-3 sm:p-4 space-y-1">
+      <Card className="space-y-1 p-3 sm:p-4">
         {segments.map((segment) => (
           <TranscriptSegment
             key={segment.segId}

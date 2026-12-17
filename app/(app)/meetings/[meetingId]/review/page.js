@@ -269,7 +269,16 @@ export default function MeetingReviewPage() {
         size="md"
       >
         <div className="space-y-4">
-          <AudioPlayerBar fallbackDurationSec={meeting.durationSec} sticky={false} />
+          <AudioPlayerBar
+            fallbackDurationSec={
+              transcriptQuery.data?.durationSec ||
+              meeting.durationSec ||
+              Math.ceil(
+                ((transcriptQuery.data?.segments || []).slice(-1)[0]?.endMs || 0) / 1000
+              )
+            }
+            sticky={false}
+          />
           <EvidencePanel
             selectedItem={evidenceModalItem}
             segmentsById={segmentsById}

@@ -35,8 +35,8 @@ export default function AudioDropZone({
         onClick={() => fileInputRef.current?.click()}
         className={`cursor-pointer rounded-card border-2 border-dashed px-6 py-10 text-center transition-colors ${
           dragging
-            ? "border-brand bg-brand-soft/60"
-            : "border-slateink/15 bg-cream/70 hover:bg-cream"
+            ? "border-sky-500 bg-[#E6F1FA]/70"
+            : "border-slate-300/80 bg-[#F8FBFE] hover:bg-[#EFF6FC]"
         }`}
       >
         <input
@@ -46,10 +46,10 @@ export default function AudioDropZone({
           className="hidden"
           onChange={(e) => onFilePicked?.(e.target.files?.[0])}
         />
-        <UploadCloud className="mx-auto h-8 w-8 text-primary" />
+        <UploadCloud className="mx-auto h-8 w-8 text-[#0284C7]" />
         <p className="mt-3 text-sm font-medium text-ink">
           Drag and drop audio here, or{" "}
-          <span className="text-primary underline">browse</span>
+          <span className="text-[#0F243D] underline">browse</span>
         </p>
         <p className="mt-1 text-xs text-muted">
           webm, wav, mp3, m4a, ogg, flac, mp4 up to {MAX_UPLOAD_MB} MB
@@ -59,7 +59,7 @@ export default function AudioDropZone({
       {selectedFile ? (
         <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-cream/80 px-3.5 py-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <FileAudio className="h-4 w-4 shrink-0 text-primary" />
+            <FileAudio className="h-4 w-4 shrink-0 text-[#0284C7]" />
             <div className="min-w-0">
               <p className="truncate text-xs font-medium text-ink">
                 {selectedFile.name}

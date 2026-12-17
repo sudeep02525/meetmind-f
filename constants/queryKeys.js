@@ -12,6 +12,7 @@ export const queryKeys = {
   meeting: (id) => ["meeting", id],
   meetingStatus: (id) => ["meeting", id, "status"],
   transcript: (id) => ["meeting", id, "transcript"],
+  speakers: (id) => ["meeting", id, "speakers"],
   mom: (id) => ["meeting", id, "mom"],
   tasks: (filters = {}) => ["tasks", filters],
   task: (id) => ["task", id],

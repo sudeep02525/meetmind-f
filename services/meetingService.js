@@ -58,3 +58,16 @@ export const deleteMeeting = async (meetingId) => {
   const res = await axiosInstance.delete(`/meetings/${meetingId}`);
   return res.data.data;
 };
+
+export const getMeetingSpeakers = async (meetingId) => {
+  const res = await axiosInstance.get(`/meetings/${meetingId}/speakers`);
+  return res.data.data;
+};
+
+export const mapMeetingSpeaker = async (meetingId, speakerId, payload) => {
+  const res = await axiosInstance.patch(
+    `/meetings/${meetingId}/speakers/${encodeURIComponent(speakerId)}`,
+    payload
+  );
+  return res.data.data;
+};

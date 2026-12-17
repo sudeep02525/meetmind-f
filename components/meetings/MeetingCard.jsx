@@ -28,7 +28,7 @@ export default function MeetingCard({ meeting }) {
       <div className="flex items-start justify-between gap-2">
         <h3
           title={meeting.title}
-          className="text-sm font-semibold text-ink line-clamp-2"
+          className="font-editorial line-clamp-2 text-[19px] font-normal leading-snug text-slate-900"
         >
           {meeting.title}
         </h3>

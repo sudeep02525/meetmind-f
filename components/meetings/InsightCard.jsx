@@ -17,24 +17,30 @@ export default function InsightCard({
 }) {
   return (
     <div className="space-y-4">
-      <Card className="space-y-2.5">
+      <Card className="space-y-2.5 border-sky-200/80 bg-gradient-to-br from-[#F2F8FD] to-white">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-primary" />
-          <h2 className="text-base font-semibold text-ink">Meeting summary</h2>
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6F1FA] text-[#0284C7]">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+          <h2 className="font-editorial text-[21px] font-normal leading-tight text-slate-900">
+            Meeting summary
+          </h2>
         </div>
-        <p className="text-sm leading-6 text-ink">
+        <p className="text-sm leading-6 text-slate-700">
           {summary || "No summary has been generated for this meeting yet."}
         </p>
       </Card>
 
       {highlights.length > 0 ? (
         <Card className="space-y-3">
-          <h2 className="text-base font-semibold text-ink">Key highlights</h2>
+          <h2 className="font-editorial text-[21px] font-normal leading-tight text-slate-900">
+            Key highlights
+          </h2>
           <ul className="space-y-2.5">
             {highlights.map((item, idx) => (
               <li
                 key={item._id || idx}
-                className="flex flex-col gap-1.5 rounded-control border border-line bg-slate-50/70 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-1.5 rounded-xl border border-slate-200/80 bg-[#F8FBFE] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <span className="text-sm text-ink">{item.text}</span>
                 <EvidenceChip

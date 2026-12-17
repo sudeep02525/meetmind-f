@@ -173,6 +173,9 @@ function MeetingWorkspaceContent() {
 
   const activeInsights = momQuery.data?.insights || momQuery.data || insights || {};
   const audioSrc = getMeetingAudioUrl(meetingId);
+  const lastSegmentEndSec = Math.ceil((segments[segments.length - 1]?.endMs || 0) / 1000);
+  const fallbackDurationSec =
+    transcriptQuery.data?.durationSec || meeting.durationSec || lastSegmentEndSec;
 
   return (
     <div className="space-y-6">
@@ -221,9 +224,7 @@ function MeetingWorkspaceContent() {
 
             {tabParam === "minutes" ? (
               <div className="space-y-4">
-                <AudioPlayerBar
-                  fallbackDurationSec={transcriptQuery.data?.durationSec || meeting.durationSec}
-                />
+                <AudioPlayerBar fallbackDurationSec={fallbackDurationSec} />
                 <MomPreview
                   insights={activeInsights}
                   memberLookup={memberLookup}
@@ -245,7 +246,7 @@ function MeetingWorkspaceContent() {
                 isError={transcriptQuery.isError}
                 errorMessage={messageFor(transcriptQuery.error)}
                 onRetry={() => transcriptQuery.refetch()}
-                durationSec={meeting.durationSec}
+                durationSec={fallbackDurationSec}
               />
             ) : (
               <EvidenceMapList

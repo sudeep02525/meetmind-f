@@ -18,9 +18,9 @@ export default function Tabs({ items = [], value, onChange, className = "" }) {
               onClick={() => onChange?.(item.key)}
               className={cn(
                 "relative inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-200",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40",
                 active
-                  ? "bg-primary text-white shadow-sm"
+                  ? "bg-[#0F243D] text-white shadow-sm"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
               )}
             >

@@ -19,6 +19,9 @@ const ALLOWED_EXTENSIONS = new Set([
 
 export function validateAudioFile(file) {
   if (!file) return "Attach a recording before creating the meeting.";
+  if (file.size < 512) {
+    return "This file is too small or empty to be a valid audio recording.";
+  }
   const maxBytes = MAX_UPLOAD_MB * 1024 * 1024;
   if (file.size > maxBytes) {
     return `File exceeds the ${MAX_UPLOAD_MB} MB limit. Try a shorter recording.`;
@@ -31,6 +34,28 @@ export function validateAudioFile(file) {
   return "";
 }
 
+export async function probeAudioFile(file) {
+  const basicError = validateAudioFile(file);
+  if (basicError) return basicError;
+  if (typeof file.slice !== "function") return "";
+
+  try {
+    const headText = await file.slice(0, 64).text();
+    const trimmed = headText.trimStart().toLowerCase();
+    if (
+      trimmed.startsWith("<!doctype") ||
+      trimmed.startsWith("<html") ||
+      trimmed.startsWith("<?xml") ||
+      trimmed.startsWith("{")
+    ) {
+      return "This file is not valid audio (it looks like a webpage or text download rather than an audio recording).";
+    }
+  } catch {
+    // Allow upload if File.slice().text() is unavailable
+  }
+  return "";
+}
+
 export function getMeetingAudioUrl(meetingId) {
   if (!meetingId) return "";
   const base = API_URL.replace(/\/+$/, "");
@@ -38,9 +63,9 @@ export function getMeetingAudioUrl(meetingId) {
 }
 
 const SPEAKER_COLORS = [
-  "text-primary",
+  "text-sky-700",
   "text-evidence",
-  "text-warning",
+  "text-[#0F243D]",
   "text-info",
   "text-success",
 ];

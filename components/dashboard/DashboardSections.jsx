@@ -2,7 +2,7 @@
 
 // 1. external libraries
 import Link from "next/link";
-import { CheckCircle2, Circle, Clock, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Circle, ClipboardCheck, Clock, Mic, X } from "lucide-react";
 
 // 2. components
 import Badge from "@/components/ui/Badge";
@@ -26,10 +26,24 @@ import {
 export function StatCard({ label, value, href, danger = false }) {
   const displayValue = useCountUp(value, { duration: 900, start: true });
   return (
-    <Link href={href} className="block">
-      <Card hoverable>
+    <Link href={href} className="group block">
+      <Card
+        hoverable
+        className={`relative overflow-hidden transition-colors ${
+          danger ? "border-red-200/80 bg-gradient-to-br from-red-50/40 to-white" : ""
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              danger ? "bg-danger" : "bg-[#0284C7]"
+            }`}
+            aria-hidden="true"
+          />
+          <ArrowUpRight className="h-4 w-4 text-slate-300 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0F243D]" />
+        </div>
         <p
-          className={`font-editorial text-[36px] leading-none tabular-nums ${
+          className={`font-editorial mt-3 text-[36px] leading-none tabular-nums sm:text-[40px] ${
             danger ? "text-danger" : "text-slate-900"
           }`}
         >
@@ -85,8 +99,13 @@ export function NeedsReviewCard({ meetings = [] }) {
   return (
     <Card className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="font-editorial text-[23px] leading-tight text-slate-900">Needs your review</h2>
-        <span className="text-xs text-slate-500 tabular-nums">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6F1FA] text-[#0F243D]">
+            <ClipboardCheck className="h-4 w-4 text-sky-700" aria-hidden="true" />
+          </span>
+          <h2 className="font-editorial text-[22px] leading-tight text-slate-900">Needs your review</h2>
+        </div>
+        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 tabular-nums">
           {formatCount(meetings.length, "meeting")}
         </span>
       </div>
@@ -131,8 +150,13 @@ export function MyTasksDueCard({ tasks = [], loading = false, fullWidth = false 
   return (
     <Card className={`space-y-4 ${fullWidth ? "lg:col-span-2" : ""}`}>
       <div className="flex items-center justify-between">
-        <h2 className="font-editorial text-[23px] leading-tight text-slate-900">My tasks due soon</h2>
-        <Link href="/tasks" className="text-xs font-semibold text-sky-700 hover:text-sky-900">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+            <Clock className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <h2 className="font-editorial text-[22px] leading-tight text-slate-900">My tasks due soon</h2>
+        </div>
+        <Link href="/tasks" className="text-xs font-semibold text-sky-700 hover:text-[#0F243D]">
           View all
         </Link>
       </div>
@@ -152,7 +176,7 @@ export function MyTasksDueCard({ tasks = [], loading = false, fullWidth = false 
                 href={
                   task.project?._id ? `/projects/${task.project._id}/tasks` : "/tasks"
                 }
-                className="-mx-2 flex items-center justify-between gap-3 rounded-xl px-2.5 py-3 first:pt-0 last:pb-0 hover:bg-cream/65"
+                className="-mx-2 flex items-center justify-between gap-3 rounded-xl px-2.5 py-3 first:pt-0 last:pb-0 transition-colors hover:bg-[#EEF6FC]/70"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
@@ -184,8 +208,13 @@ export function RecentMeetingsCard({ meetings = [] }) {
   return (
     <Card className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="font-editorial text-[23px] leading-tight text-slate-900">Recent meetings</h2>
-        <Link href="/projects" className="text-xs font-semibold text-sky-700 hover:text-sky-900">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6F1FA] text-[#0F243D]">
+            <Mic className="h-4 w-4 text-sky-700" aria-hidden="true" />
+          </span>
+          <h2 className="font-editorial text-[22px] leading-tight text-slate-900">Recent meetings</h2>
+        </div>
+        <Link href="/projects" className="text-xs font-semibold text-sky-700 hover:text-[#0F243D]">
           All projects
         </Link>
       </div>
@@ -199,7 +228,7 @@ export function RecentMeetingsCard({ meetings = [] }) {
             <Link
               key={meeting._id}
               href={`/meetings/${meeting._id}`}
-              className="-mx-2 flex flex-wrap items-center justify-between gap-3 rounded-xl px-2.5 py-3 first:pt-0 last:pb-0 hover:bg-cream/65"
+              className="-mx-2 flex flex-wrap items-center justify-between gap-3 rounded-xl px-2.5 py-3 first:pt-0 last:pb-0 transition-colors hover:bg-[#EEF6FC]/70"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">

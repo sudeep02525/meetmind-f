@@ -3,9 +3,6 @@
 // 1. external libraries
 import { AlertCircle, CheckCircle2, Clock, Loader2 } from "lucide-react";
 
-// 3. hooks
-import useStatusPulse from "@/hooks/useStatusPulse";
-
 // 6. utils
 import { cn } from "@/utils/cn";
 
@@ -16,7 +13,7 @@ import { TASK_STATUS_META } from "@/constants/task.constants";
 
 const TONE_CLASSES = {
   muted: "bg-slate-100 text-slate-700 border-slate-200",
-  info: "bg-indigo-50 text-primary-dark border-primary/20",
+  info: "bg-sky-50 text-sky-800 border-sky-200",
   warning: "bg-amber-50 text-amber-800 border-amber-200",
   success: "bg-emerald-50 text-emerald-700 border-emerald-200",
   danger: "bg-red-50 text-red-700 border-red-200",
@@ -38,8 +35,6 @@ export default function StatusPill({
   pulse = false,
   className = "",
 }) {
-  const pulseRef = useStatusPulse(pulse);
-
   let meta = null;
   if (kind === "task") {
     meta = TASK_STATUS_META[status];
@@ -63,7 +58,7 @@ export default function StatusPill({
       )}
     >
       {showIcon ? (
-        <span ref={pulse ? pulseRef : undefined} className="inline-flex shrink-0">
+        <span className={cn("inline-flex shrink-0", pulse ? "animate-pulse" : "")}>
           <Icon
             className={cn("h-3 w-3", tone === "info" && pulse ? "animate-spin" : "")}
             aria-hidden="true"

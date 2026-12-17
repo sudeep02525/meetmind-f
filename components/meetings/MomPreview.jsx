@@ -33,8 +33,12 @@ export default function MomPreview({
 
       <Card className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-ink">Decisions</h2>
-          <span className="text-xs text-muted tabular-nums">{decisions.length}</span>
+          <h2 className="font-editorial text-[21px] font-normal leading-tight text-slate-900">
+            Decisions
+          </h2>
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 tabular-nums">
+            {decisions.length}
+          </span>
         </div>
         {decisions.length === 0 ? (
           <p className="text-sm text-muted">No decisions extracted from this meeting.</p>
@@ -55,8 +59,12 @@ export default function MomPreview({
 
       <Card className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-ink">Open questions</h2>
-          <span className="text-xs text-muted tabular-nums">{openQuestions.length}</span>
+          <h2 className="font-editorial text-[21px] font-normal leading-tight text-slate-900">
+            Open questions
+          </h2>
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 tabular-nums">
+            {openQuestions.length}
+          </span>
         </div>
         {openQuestions.length === 0 ? (
           <p className="text-sm text-muted">No open questions recorded.</p>
@@ -81,8 +89,12 @@ export default function MomPreview({
 
       <Card className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-ink">Action items</h2>
-          <span className="text-xs text-muted tabular-nums">{actionItems.length}</span>
+          <h2 className="font-editorial text-[21px] font-normal leading-tight text-slate-900">
+            Action items
+          </h2>
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 tabular-nums">
+            {actionItems.length}
+          </span>
         </div>
         {actionItems.length === 0 ? (
           <p className="text-sm text-muted">No action items extracted from this meeting.</p>

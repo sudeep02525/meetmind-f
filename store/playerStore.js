@@ -9,11 +9,13 @@ const usePlayerStore = create((set) => ({
   durationMs: 0,
   playbackRate: 1,
   seekTargetMs: null,
+  seekAutoPlay: true,
   setCurrent: (currentMs) => set({ currentMs }),
   setPlaying: (isPlaying) => set({ isPlaying }),
   setDuration: (durationMs) => set({ durationMs }),
   setPlaybackRate: (playbackRate) => set({ playbackRate }),
-  seek: (ms) => set({ seekTargetMs: ms }),
+  seek: (ms, autoPlay = true) =>
+    set({ seekTargetMs: Math.max(0, Number(ms) || 0), seekAutoPlay: autoPlay }),
   clearSeek: () => set({ seekTargetMs: null }),
   resetPlayer: () =>
     set({
@@ -22,6 +24,7 @@ const usePlayerStore = create((set) => ({
       durationMs: 0,
       playbackRate: 1,
       seekTargetMs: null,
+      seekAutoPlay: true,
     }),
 }));
 

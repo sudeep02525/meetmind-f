@@ -2,6 +2,7 @@
 
 // 1. external libraries
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 // 2. components
 import Avatar from "@/components/ui/Avatar";
@@ -20,37 +21,40 @@ export default function ProjectCard({ project }) {
   const openTasks = project.openTaskCount ?? project.counts?.openTasks ?? 0;
 
   return (
-    <Link href={`/projects/${project._id}`} className="block h-full">
+    <Link href={`/projects/${project._id}`} className="group block h-full">
       <Card hoverable className="flex h-full flex-col justify-between gap-4">
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             <Badge tone="primary" className="font-mono tracking-wide">
               {project.key}
             </Badge>
-            {project.status === "archived" ? (
-              <Badge tone="muted">Archived</Badge>
-            ) : project.myRole ? (
-              <RoleBadge role={project.myRole} />
-            ) : null}
+            <div className="flex items-center gap-1.5">
+              {project.status === "archived" ? (
+                <Badge tone="muted">Archived</Badge>
+              ) : project.myRole ? (
+                <RoleBadge role={project.myRole} />
+              ) : null}
+              <ArrowUpRight className="h-4 w-4 text-slate-300 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0F243D]" />
+            </div>
           </div>
 
           <div>
             <h3
               title={project.name}
-              className="text-base font-semibold text-ink line-clamp-1"
+              className="font-editorial line-clamp-1 text-[21px] font-normal leading-snug text-slate-900"
             >
               {project.name}
             </h3>
             <p
               title={project.description || ""}
-              className="mt-1 text-sm text-muted line-clamp-2 min-h-[2.5rem]"
+              className="mt-1.5 min-h-[2.5rem] line-clamp-2 text-[13px] leading-5 text-slate-500"
             >
               {project.description || "No project description added yet."}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-line pt-3">
+        <div className="flex items-center justify-between border-t border-slate-200/80 pt-3">
           <div className="flex items-center">
             {visibleMembers.length > 0 ? (
               <div className="flex -space-x-2">
@@ -76,7 +80,7 @@ export default function ProjectCard({ project }) {
             )}
           </div>
 
-          <span className="text-xs font-medium text-muted tabular-nums">
+          <span className="rounded-full bg-[#EEF6FC] px-2.5 py-0.5 text-xs font-medium text-[#0F243D] tabular-nums">
             {formatCount(openTasks, "open task")}
           </span>
         </div>

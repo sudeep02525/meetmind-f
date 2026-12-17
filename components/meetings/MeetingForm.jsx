@@ -23,7 +23,7 @@ import { toast } from "@/store/uiStore";
 import { createMeeting } from "@/services/meetingService";
 
 // 6. utils
-import { validateAudioFile } from "@/utils/audio";
+import { probeAudioFile, validateAudioFile } from "@/utils/audio";
 import { applyFieldErrors, messageFor } from "@/utils/errors";
 
 // 7. constants & validators
@@ -61,11 +61,17 @@ export default function MeetingForm({ projectId }) {
 
   const consentAccepted = watch("consentAccepted");
 
-  const handleFilePicked = (file) => {
+  const handleFilePicked = async (file) => {
     if (!file) return;
-    const err = validateAudioFile(file);
-    if (err) {
-      setAudioError(err);
+    const syncErr = validateAudioFile(file);
+    if (syncErr) {
+      setAudioError(syncErr);
+      setSelectedFile(null);
+      return;
+    }
+    const contentErr = await probeAudioFile(file);
+    if (contentErr) {
+      setAudioError(contentErr);
       setSelectedFile(null);
       return;
     }
