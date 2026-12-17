@@ -6,6 +6,7 @@ import { Pause, Play, Volume2 } from "lucide-react";
 
 // 4. store
 import usePlayerStore from "@/store/playerStore";
+import { toast } from "@/store/uiStore";
 
 // 6. utils
 import { formatClock } from "@/utils/format";
@@ -15,6 +16,7 @@ export default function AudioPlayer({ src }) {
   const pendingSeekRef = useRef(null);
   const pendingAutoPlayRef = useRef(true);
   const probingWebmRef = useRef(false);
+  const errorNotifiedRef = useRef(false);
   const {
     isPlaying,
     playbackRate,
@@ -29,6 +31,9 @@ export default function AudioPlayer({ src }) {
   useEffect(() => {
     const audio = ref.current;
     if (!audio) return undefined;
+    probingWebmRef.current = false;
+    pendingSeekRef.current = null;
+    errorNotifiedRef.current = false;
 
     const syncDuration = () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
@@ -97,6 +102,12 @@ export default function AudioPlayer({ src }) {
     const onError = () => {
       probingWebmRef.current = false;
       setPlaying(false);
+      if (!errorNotifiedRef.current) {
+        errorNotifiedRef.current = true;
+        toast.error(
+          "Audio recording not found on this server (it may have been uploaded from another machine)."
+        );
+      }
     };
 
     audio.addEventListener("timeupdate", onTime);
@@ -116,12 +127,12 @@ export default function AudioPlayer({ src }) {
       audio.removeEventListener("pause", onPause);
       audio.removeEventListener("error", onError);
     };
-  }, [setCurrent, setDuration, setPlaying]);
+  }, [src, setCurrent, setDuration, setPlaying]);
 
   useEffect(() => {
     if (!ref.current) return;
     ref.current.playbackRate = playbackRate;
-  }, [playbackRate]);
+  }, [src, playbackRate]);
 
   useEffect(() => {
     if (seekTargetMs == null || !ref.current) return;
@@ -145,17 +156,15 @@ export default function AudioPlayer({ src }) {
   }, [seekTargetMs, seekAutoPlay, clearSeek, setCurrent, setPlaying]);
 
   useEffect(() => {
-    if (!ref.current || probingWebmRef.current) return;
+    if (!ref.current || !src || probingWebmRef.current) return;
     if (isPlaying) {
       ref.current.play().catch(() => setPlaying(false));
     } else {
       ref.current.pause();
     }
-  }, [isPlaying, setPlaying]);
+  }, [src, isPlaying, setPlaying]);
 
-  if (!src) return null;
-
-  return <audio ref={ref} src={src} preload="metadata" className="hidden" />;
+  return <audio ref={ref} src={src || undefined} preload="metadata" className="hidden" />;
 }
 
 const WAVE_BARS = [
