@@ -16,7 +16,6 @@ import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Skeleton from "@/components/ui/Skeleton";
 import Textarea from "@/components/ui/Textarea";
-import Tooltip from "@/components/ui/Tooltip";
 
 // 3. hooks
 import usePermission from "@/hooks/usePermission";
@@ -70,13 +69,33 @@ export default function CompanySettingsPage() {
     defaultValues: { name: "", timezone: "Asia/Kolkata", logoUrl: "" },
   });
 
-  // ---- MOM structure (header / footer that prints on every MOM PDF) ----
+  // ---- MOM structure (header / footer images that print on every MOM PDF) ----
   const [momTemplate, setMomTemplate] = useState({
-    headerText: "",
-    footerText: "",
+    headerImageUrl: "",
+    footerImageUrl: "",
     showEvidence: true,
     showConsent: true,
   });
+
+  const handleTemplateImageChange = (field) => (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!["image/png", "image/jpeg"].includes(file.type)) {
+      toast.error("Please select a PNG or JPG image.");
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      toast.error("Image must be 1 MB or smaller.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setMomTemplate((current) => ({ ...current, [field]: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   const templateQuery = useQuery({
     queryKey: queryKeys.momTemplate,
@@ -88,8 +107,8 @@ export default function CompanySettingsPage() {
     const saved = templateQuery.data?.template;
     if (saved) {
       setMomTemplate({
-        headerText: saved.headerText || "",
-        footerText: saved.footerText || "",
+        headerImageUrl: saved.headerImageUrl || "",
+        footerImageUrl: saved.footerImageUrl || "",
         showEvidence: saved.showEvidence !== false,
         showConsent: saved.showConsent !== false,
       });
@@ -203,29 +222,55 @@ export default function CompanySettingsPage() {
         <Card className="lg:col-span-3">
           <h2 className="text-base font-semibold text-ink">MOM structure</h2>
           <p className="mt-1 text-xs text-muted">
-            Ye header aur footer har Minutes of Meeting ke PDF pe chhapte hain. Evidence aur
-            consent line ko yahan se on/off kar sakte ho.
+            Header aur footer images har Minutes of Meeting PDF pe chhapte hain. Agar image upload
+            nahi karoge to company ke details automatically use honge.
           </p>
 
           <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <Input
-              label="Header text"
-              placeholder="ABC Technologies · Internal"
-              maxLength={300}
-              value={momTemplate.headerText}
-              onChange={(event) =>
-                setMomTemplate((current) => ({ ...current, headerText: event.target.value }))
-              }
-            />
-            <Input
-              label="Footer text"
-              placeholder="Prepared by the project team · Confidential"
-              maxLength={300}
-              value={momTemplate.footerText}
-              onChange={(event) =>
-                setMomTemplate((current) => ({ ...current, footerText: event.target.value }))
-              }
-            />
+            {[
+              { field: "headerImageUrl", label: "Header image (PNG / JPG, max 1 MB)" },
+              { field: "footerImageUrl", label: "Footer image (PNG / JPG, max 1 MB)" },
+            ].map(({ field, label }) => {
+              const value = momTemplate[field];
+              return (
+                <div key={field} className="space-y-2 rounded-control border border-line p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-ink">{label}</span>
+                    {value ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setMomTemplate((current) => ({ ...current, [field]: "" }))
+                        }
+                        className="text-xs font-medium text-danger hover:underline"
+                      >
+                        Remove
+                      </button>
+                    ) : null}
+                  </div>
+                  {value ? (
+                    <div className="flex h-16 items-center justify-center overflow-hidden rounded border border-slate-200 bg-slate-50 p-2">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={value}
+                        alt={label}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <p className="text-xs text-muted">
+                      No image uploaded — company details will be used on the PDF.
+                    </p>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg"
+                    onChange={handleTemplateImageChange(field)}
+                    className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-control file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-200"
+                  />
+                </div>
+              );
+            })}
           </div>
 
           <div className="mt-4 space-y-2">
@@ -262,20 +307,6 @@ export default function CompanySettingsPage() {
               Save MOM structure
             </Button>
           </div>
-        </Card>
-
-        <Card className="space-y-3 border-red-200">
-          <h2 className="text-base font-semibold text-danger">Danger zone</h2>
-          <p className="text-xs text-muted leading-5">
-            Archiving the entire company workspace is disabled in v1.
-          </p>
-          <Tooltip content="Workspace archiving is out of scope in v1">
-            <span>
-              <Button variant="danger" disabled>
-                Archive workspace
-              </Button>
-            </span>
-          </Tooltip>
         </Card>
       </div>
     </div>

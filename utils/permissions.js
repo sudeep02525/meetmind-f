@@ -10,19 +10,24 @@ export const projectRole = (memberships, projectId) =>
   memberships?.find((m) => m.projectId === projectId)?.role || null;
 
 export const canManageProject = (user, memberships, projectId) =>
-  isCompanyAdmin(user) || projectRole(memberships, projectId) === "manager";
+  isCompanyAdmin(user) ||
+  isProjectManager(user) ||
+  projectRole(memberships, projectId) === "manager";
 
 export const canReviewMeeting = (user, memberships, projectId) =>
   canManageProject(user, memberships, projectId);
 
 export const canCreateMeeting = (user, memberships, projectId) =>
-  isCompanyAdmin(user) || Boolean(projectRole(memberships, projectId));
+  isCompanyAdmin(user) ||
+  isProjectManager(user) ||
+  Boolean(projectRole(memberships, projectId));
 
 export const canEditTask = (user, memberships, task) => {
   const taskProjectId = task?.project?._id || task?.projectId;
   const taskAssigneeId = task?.assignee?._id || task?.assigneeId;
   return (
     isCompanyAdmin(user) ||
+    isProjectManager(user) ||
     canManageProject(user, memberships, taskProjectId) ||
     Boolean(user?._id && taskAssigneeId === user._id)
   );
@@ -30,5 +35,9 @@ export const canEditTask = (user, memberships, task) => {
 
 export const canDeleteTask = (user, memberships, task) => {
   const taskProjectId = task?.project?._id || task?.projectId;
-  return isCompanyAdmin(user) || canManageProject(user, memberships, taskProjectId);
+  return (
+    isCompanyAdmin(user) ||
+    isProjectManager(user) ||
+    canManageProject(user, memberships, taskProjectId)
+  );
 };
