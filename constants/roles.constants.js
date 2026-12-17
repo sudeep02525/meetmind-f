@@ -1,10 +1,12 @@
 export const USER_ROLE = {
   COMPANY_ADMIN: "company_admin",
+  PROJECT_MANAGER: "project_manager",
   MEMBER: "member",
 };
 
 export const USER_ROLE_LABELS = {
   company_admin: "Company Admin",
+  project_manager: "Project Manager",
   member: "Member",
 };
 

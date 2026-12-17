@@ -60,7 +60,10 @@ export const inviteUserSchema = yup.object({
     .max(60, "Name must be at most 60 characters")
     .required("Name is required"),
   email: yup.string().trim().email("Enter a valid email").required("Email is required"),
-  role: yup.string().oneOf(["member", "company_admin"]).required("Role is required"),
+  role: yup
+    .string()
+    .oneOf(["member", "project_manager", "company_admin"])
+    .required("Role is required"),
 });
 
 export const companySettingsSchema = yup.object({

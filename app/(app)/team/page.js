@@ -173,6 +173,7 @@ export default function TeamPage() {
                         className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink disabled:bg-cream/60 disabled:text-muted"
                       >
                         <option value="member">Member</option>
+                        <option value="project_manager">Project Manager</option>
                         <option value="company_admin">Company Admin</option>
                       </select>
                     </td>

@@ -28,7 +28,7 @@ function ProjectsContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { isAdmin } = usePermission();
+  const { canCreateProject } = usePermission();
 
   const initialSearch = searchParams.get("search") || "";
   const initialStatus = searchParams.get("status") || "active";
@@ -78,7 +78,7 @@ function ProjectsContent() {
         title="Projects"
         subtitle="Workspaces for your team's meetings, approved minutes and tasks."
         action={
-          isAdmin ? (
+          canCreateProject ? (
             <Button icon={Plus} onClick={() => setCreateOpen(true)}>
               New project
             </Button>

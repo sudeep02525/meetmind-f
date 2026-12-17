@@ -157,6 +157,7 @@ export default function InviteEmployeeModal({ open, onClose }) {
             label="Company role"
             options={[
               { value: "member", label: "Member" },
+              { value: "project_manager", label: "Project Manager" },
               { value: "company_admin", label: "Company Admin" },
             ]}
             error={errors.role?.message}

@@ -1,5 +1,9 @@
 export const isCompanyAdmin = (user) => user?.role === "company_admin";
 
+export const isProjectManager = (user) => user?.role === "project_manager";
+
+export const canCreateProject = (user) => isCompanyAdmin(user) || isProjectManager(user);
+
 export const projectRole = (memberships, projectId) =>
   memberships?.find((m) => m.projectId === projectId)?.role || null;
 

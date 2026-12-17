@@ -11,6 +11,8 @@ export default function usePermission(projectId) {
 
   return {
     isAdmin: perms.isCompanyAdmin(user),
+    isProjectManager: perms.isProjectManager(user),
+    canCreateProject: perms.canCreateProject(user),
     myProjectRole: perms.projectRole(memberships, projectId),
     canManageProject: perms.canManageProject(user, memberships, projectId),
     canReviewMeeting: perms.canReviewMeeting(user, memberships, projectId),
