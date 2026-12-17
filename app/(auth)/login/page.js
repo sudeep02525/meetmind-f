@@ -28,6 +28,8 @@ import { loginSchema } from "@/validators/auth.validators";
 
 const FIELD_CLASS =
   "rounded-xl border-slate-200 bg-white focus:border-[#E85D2F] focus-visible:ring-[#E85D2F]/25";
+const REMEMBER_EMAIL_KEY = "mm_remember_email";
+const REMEMBER_PREF_KEY = "mm_remember_pref";
 
 function LoginSearchSync({ onSync }) {
   const searchParams = useSearchParams();
@@ -65,11 +67,28 @@ export default function LoginPage() {
     register,
     handleSubmit,
     setError,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: yupResolver(loginSchema),
     defaultValues: { email: "", password: "", rememberMe: true },
   });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const savedPref = window.localStorage.getItem(REMEMBER_PREF_KEY);
+      const savedEmail = window.localStorage.getItem(REMEMBER_EMAIL_KEY);
+      if (savedPref === "false") {
+        setValue("rememberMe", false);
+      } else if (savedEmail) {
+        setValue("email", savedEmail);
+        setValue("rememberMe", true);
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }, [setValue]);
 
   const onSubmit = async (values) => {
     // Keep the current banner while the request runs so repeated submits don't jump the form
@@ -78,7 +97,18 @@ export default function LoginPage() {
       await login({ email: values.email, password: values.password });
       const me = await getMe();
       setBannerError("");
-      setSession(me);
+      try {
+        if (values.rememberMe) {
+          window.localStorage.setItem(REMEMBER_EMAIL_KEY, values.email.trim());
+          window.localStorage.setItem(REMEMBER_PREF_KEY, "true");
+        } else {
+          window.localStorage.removeItem(REMEMBER_EMAIL_KEY);
+          window.localStorage.setItem(REMEMBER_PREF_KEY, "false");
+        }
+      } catch {
+        // Ignore storage access restrictions
+      }
+      setSession(me, { rememberMe: Boolean(values.rememberMe) });
       const target =
         nextPathRef.current && nextPathRef.current.startsWith("/")
           ? nextPathRef.current

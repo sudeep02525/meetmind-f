@@ -3,10 +3,11 @@
 // 1. external libraries
 import { create } from "zustand";
 
-export function setSessionCookie() {
+export function setSessionCookie(persistent = true) {
   if (typeof document !== "undefined") {
     const secure = window.location.protocol === "https:" ? "; Secure" : "";
-    document.cookie = `mm_session=1; Path=/; Max-Age=${7 * 24 * 60 * 60}; SameSite=Lax${secure}`;
+    const age = persistent ? `; Max-Age=${7 * 24 * 60 * 60}` : "";
+    document.cookie = `mm_session=1; Path=/${age}; SameSite=Lax${secure}`;
   }
 }
 
@@ -24,9 +25,9 @@ const useAuthStore = create((set) => ({
   hydrated: false,
   signingOut: false,
   setSigningOut: (signingOut) => set({ signingOut: Boolean(signingOut) }),
-  setSession: (payload) => {
+  setSession: (payload, options = {}) => {
     if (payload?.user) {
-      setSessionCookie();
+      setSessionCookie(options.rememberMe !== false);
     }
     set({
       user: payload?.user || null,
