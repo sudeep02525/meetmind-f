@@ -2,6 +2,10 @@
 
 // 1. external libraries
 import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function findScrollableParent(node) {
   let current = node;
@@ -17,10 +21,50 @@ function findScrollableParent(node) {
 }
 
 /**
- * Adds damped inertia wheel scrolling on desktop marketing pages.
- * Respects prefers-reduced-motion, touch devices, inner scroll containers, and native anchor/key navigation.
+ * Ensures marketing page reloads always land at the top hero section,
+ * and adds damped inertia wheel scrolling on desktop marketing pages.
  */
 export default function SmoothScroll() {
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    const scrollToHeroTop = () => {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    };
+
+    scrollToHeroTop();
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+
+    const rafRefresh = requestAnimationFrame(() => {
+      scrollToHeroTop();
+      ScrollTrigger.refresh();
+    });
+
+    const onPageShow = (event) => {
+      if (event.persisted) {
+        scrollToHeroTop();
+        ScrollTrigger.refresh();
+      }
+    };
+
+    window.addEventListener("beforeunload", scrollToHeroTop);
+    window.addEventListener("pageshow", onPageShow);
+
+    return () => {
+      cancelAnimationFrame(rafRefresh);
+      window.removeEventListener("beforeunload", scrollToHeroTop);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, []);
+
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const coarsePointer = window.matchMedia("(pointer: coarse)");

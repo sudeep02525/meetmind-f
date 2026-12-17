@@ -16,6 +16,9 @@ import {
   X,
 } from "lucide-react";
 
+// 2. components
+import BrandLogo from "@/components/ui/BrandLogo";
+
 // 3. hooks
 import { useTaskSummary } from "@/hooks/useTasks";
 
@@ -131,15 +134,12 @@ export default function Sidebar() {
           onClick={closeSidebar}
           className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0F243D] text-sm font-bold text-white shadow-sm">
-            M
-          </div>
-          <div className="min-w-0">
-            <p className="font-editorial truncate text-[19px] font-medium leading-tight text-slate-900">
-              {company?.name || "MeetMind"}
-            </p>
-            <p className="text-[11px] text-slate-500">MeetMind workspace</p>
-          </div>
+          <BrandLogo height={24} priority />
+          {company?.name ? (
+            <span className="truncate border-l border-slate-200 pl-2.5 text-[12px] font-medium text-slate-600">
+              {company.name}
+            </span>
+          ) : null}
         </Link>
         <button
           type="button"

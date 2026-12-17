@@ -1,17 +1,25 @@
+
 "use client";
 
 // 1. external libraries
-import { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { CheckCircle2, FileCheck, FileText, Mic, Play, ShieldCheck, Users } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  FileCheck,
+  FileText,
+  Layers,
+  Mic,
+  Play,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 // 3. hooks
 import useReducedMotion from "@/hooks/useReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const STAGES = [
   {
@@ -19,6 +27,7 @@ const STAGES = [
     num: "01",
     label: "1. Record Meeting",
     badge: "Live Mic or Upload",
+    accentColor: "#ff6600",
     icon: Mic,
     title: "Speak naturally in Hindi, Marathi, or English",
     line: "Hit record in your browser or upload a call recording. Everyone's consent is confirmed upfront so the team knows minutes are being captured.",
@@ -31,6 +40,7 @@ const STAGES = [
     num: "02",
     label: "2. Identify Speakers",
     badge: "Who Said What",
+    accentColor: "#00c2ff",
     icon: Users,
     title: "Know exactly who promised what",
     line: "MeetMind separates voices into individual speakers and turns mixed-language talk into clean, readable lines mapped to real teammates.",
@@ -43,6 +53,7 @@ const STAGES = [
     num: "03",
     label: "3. Check Audio Proof",
     badge: "Zero Guesswork",
+    accentColor: "#10b981",
     icon: FileCheck,
     title: "Click any decision to hear when it was said",
     line: "Every decision and action item in your draft minutes carries a clickable timestamp and exact quote — nothing is made up.",
@@ -55,6 +66,7 @@ const STAGES = [
     num: "04",
     label: "4. Assign Tasks",
     badge: "Manager Sign-Off",
+    accentColor: "#f59e0b",
     icon: CheckCircle2,
     title: "One approval puts tasks on the team board",
     line: "A project manager confirms owners and due dates before tasks go live. One click assigns work cleanly and generates the official MoM PDF.",
@@ -64,63 +76,16 @@ const STAGES = [
   },
 ];
 
-const POINT_COUNT = 324;
-
-function buildTargets() {
-  const wave = new Float32Array(POINT_COUNT * 3);
-  const rings = new Float32Array(POINT_COUNT * 3);
-  const sphere = new Float32Array(POINT_COUNT * 3);
-  const grid = new Float32Array(POINT_COUNT * 3);
-  const golden = Math.PI * (3 - Math.sqrt(5));
-
-  for (let i = 0; i < POINT_COUNT; i += 1) {
-    // 0: Flowing 3D Audio Wave
-    const col = i % 36;
-    const row = Math.floor(i / 36);
-    const nx = col / 35 - 0.5;
-    const nz = row / 8 - 0.5;
-    wave[i * 3] = nx * 5.6;
-    wave[i * 3 + 1] = Math.sin(nx * Math.PI * 3.2) * 0.9 * Math.cos(nz * 1.4);
-    wave[i * 3 + 2] = nz * 1.8;
-
-    // 1: Two Separate Speaker Streams
-    const ringIdx = i % 2;
-    const angle = (Math.floor(i / 2) / (POINT_COUNT / 2)) * Math.PI * 2;
-    rings[i * 3] = Math.cos(angle) * 1.85;
-    rings[i * 3 + 1] =
-      Math.sin(angle) * (ringIdx === 0 ? 1.1 : -1.1) * 0.72 + (ringIdx === 0 ? 0.52 : -0.52);
-    rings[i * 3 + 2] = Math.sin(angle * 2) * 0.8;
-
-    // 2: Linked Evidence Sphere
-    const yS = 1 - (i / (POINT_COUNT - 1)) * 2;
-    const rAtY = Math.sqrt(Math.max(0, 1 - yS * yS));
-    const theta = golden * i;
-    sphere[i * 3] = Math.cos(theta) * rAtY * 2.0;
-    sphere[i * 3 + 1] = yS * 2.0;
-    sphere[i * 3 + 2] = Math.sin(theta) * rAtY * 2.0;
-
-    // 3: Structured 3-Column Task Board
-    const boardCol = Math.floor(i / 108);
-    const idxInCol = i % 108;
-    const gx = (idxInCol % 9) - 4;
-    const gy = Math.floor(idxInCol / 9) - 5.5;
-    grid[i * 3] = (boardCol - 1) * 1.85 + gx * 0.14;
-    grid[i * 3 + 1] = -gy * 0.24;
-    grid[i * 3 + 2] = (boardCol - 1) * 0.25;
-  }
-
-  return [wave, rings, sphere, grid];
-}
-
-function StageVisualOverlay({ activeStage }) {
-  if (activeStage === 0) {
+// ─── Stage Visual Preview inside Each Card ────────────────────────────────────
+function StageVisualOverlay({ stageIndex }) {
+  if (stageIndex === 0) {
     return (
-      <div className="animate-fadeIn space-y-2">
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-slate-950/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-          <span className="h-2 w-2 animate-ping rounded-full bg-[#E85D2F]" />
+      <div className="flex flex-col items-center justify-center space-y-2 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-slate-950/80 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+          <span className="h-2 w-2 animate-ping rounded-full bg-[#ff6600]" />
           Recording Meeting Audio · 04:12
         </div>
-        <div className="max-w-[270px] rounded-2xl border border-white/20 bg-white/90 px-3.5 py-2.5 text-left text-[11px] text-slate-800 shadow-lg">
+        <div className="max-w-[260px] rounded-2xl border border-white/20 bg-white/95 px-3.5 py-2.5 text-left text-[11px] text-slate-800 shadow-lg">
           <p className="font-semibold text-[#E85D2F]">Spoken live (hi + en):</p>
           <p className="mt-0.5 italic">
             &ldquo;Login page almost complete hai, Riya Wednesday tak finish karegi.&rdquo;
@@ -130,9 +95,9 @@ function StageVisualOverlay({ activeStage }) {
     );
   }
 
-  if (activeStage === 1) {
+  if (stageIndex === 1) {
     return (
-      <div className="animate-fadeIn flex max-w-full flex-col items-start gap-2">
+      <div className="flex max-w-full flex-col items-start gap-2">
         <div className="flex items-center gap-2 rounded-xl border border-white/25 bg-white/95 px-3 py-2 text-[11px] text-slate-900 shadow-lg">
           <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#E85D2F]" />
           <span>
@@ -149,10 +114,10 @@ function StageVisualOverlay({ activeStage }) {
     );
   }
 
-  if (activeStage === 2) {
+  if (stageIndex === 2) {
     return (
-      <div className="animate-fadeIn max-w-[290px] rounded-2xl border border-white/25 bg-white/95 p-3.5 text-left text-slate-900 shadow-xl">
-        <div className="flex items-center justify-between text-[10px]">
+      <div className="max-w-[280px] rounded-2xl border border-white/25 bg-white/95 p-3.5 text-left text-slate-900 shadow-xl">
+        <div className="flex items-center justify-between gap-2 text-[10px]">
           <span className="font-semibold uppercase tracking-[0.12em] text-slate-400">
             Decision in Minutes
           </span>
@@ -171,7 +136,7 @@ function StageVisualOverlay({ activeStage }) {
   }
 
   return (
-    <div className="animate-fadeIn flex w-full max-w-[300px] flex-col gap-2 text-left">
+    <div className="flex w-full max-w-[285px] flex-col gap-2 text-left">
       <div className="flex items-center justify-between rounded-xl border border-emerald-300/40 bg-white/95 px-3 py-2 text-[11px] text-slate-900 shadow-lg">
         <div>
           <p className="font-semibold">Complete login page</p>
@@ -181,7 +146,7 @@ function StageVisualOverlay({ activeStage }) {
           Assigned
         </span>
       </div>
-      <div className="flex items-center justify-between rounded-xl border border-white/25 bg-slate-950/80 px-3 py-2 text-[11px] text-white backdrop-blur-md">
+      <div className="flex items-center justify-between rounded-xl border border-white/25 bg-slate-950/85 px-3 py-2 text-[11px] text-white backdrop-blur-md">
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
           Approved by Manager
@@ -194,330 +159,402 @@ function StageVisualOverlay({ activeStage }) {
   );
 }
 
-export default function ScrollMorphStage() {
-  const containerRef = useRef(null);
-  const canvasHostRef = useRef(null);
-  const progressRef = useRef(0);
-  const reduced = useReducedMotion();
+// ─── Stage Showcase Card in 3D Stack (Right Side) ─────────────────────────────
+function StageCard({ stage, index, isActive }) {
+  const accent = stage.accentColor ?? "#ff6600";
+  const StageIcon = stage.icon;
 
-  const [activeStage, setActiveStage] = useState(0);
-  const [manualTarget, setManualTarget] = useState(null);
+  return (
+    <div
+      className={`flex w-full select-none flex-col justify-between rounded-2xl p-3.5 transition-all duration-500 sm:p-5 ${
+        isActive ? "ring-1 ring-white/20" : ""
+      }`}
+      style={{
+        minHeight: "240px",
+        backgroundColor: "#0a162f",
+        backgroundImage: isActive
+          ? "linear-gradient(160deg, #11234c 0%, #071226 100%)"
+          : "linear-gradient(160deg, #0d1b3b 0%, #050e1f 100%)",
+        border: `1px solid ${isActive ? accent : "rgba(255,255,255,0.14)"}`,
+        boxShadow: isActive
+          ? `0 0 0 1px ${accent}35, 0 20px 50px rgba(0,0,0,0.85), 0 0 30px ${accent}25`
+          : "0 12px 35px rgba(0,0,0,0.7)",
+      }}
+    >
+      {/* Visual Proof Showcase Stage */}
+      <div className="relative mb-1.5 flex h-36 w-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#0e1f42] via-[#102650] to-[#061022] p-3 sm:h-40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            background: `radial-gradient(circle at 50% 45%, ${accent}22 0%, transparent 68%)`,
+          }}
+        />
+        <div className="relative z-10 flex items-center justify-between gap-2">
+          <span className="rounded-full border border-white/15 bg-black/50 px-2.5 py-0.5 text-[10px] font-medium text-white/85 backdrop-blur-sm">
+            {stage.visualTag}
+          </span>
+          <span
+            className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold"
+            style={{
+              backgroundColor: `${accent}20`,
+              color: accent,
+              border: `1px solid ${accent}45`,
+            }}
+          >
+            STEP {stage.num}
+          </span>
+        </div>
 
-  useGSAP(
-    () => {
-      if (!containerRef.current) return undefined;
+        <div className="relative z-10 flex flex-1 items-center justify-center py-1">
+          <StageVisualOverlay stageIndex={index} />
+        </div>
+      </div>
 
-      const trigger = ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top top+=72",
-        end: "bottom bottom-=80",
-        scrub: 0.45,
-        onUpdate: (self) => {
-          if (manualTarget !== null) return;
-          const p = self.progress;
-          progressRef.current = p;
-          const idx = Math.min(3, Math.floor(p * 3.99));
-          setActiveStage((prev) => (prev === idx ? prev : idx));
-        },
-      });
+      {/* Card footer: Step Name + Badge */}
+      <div
+        className="mt-1 flex items-center justify-between gap-3 pt-2.5"
+        style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}
+      >
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:h-9 sm:w-9"
+            style={{
+              background: `linear-gradient(135deg, ${accent}25, ${accent}50)`,
+              border: `1px solid ${accent}60`,
+              boxShadow: `0 0 10px ${accent}25`,
+            }}
+          >
+            <StageIcon className="h-4 w-4 text-white" />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-xs font-bold leading-tight text-white sm:text-sm">
+              {stage.label}
+            </p>
+            <p className="mt-0.5 truncate text-[10.5px] text-white/55">{stage.badge}</p>
+          </div>
+        </div>
 
-      return () => trigger.kill();
-    },
-    { scope: containerRef, dependencies: [manualTarget] }
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10.5px] font-medium text-white/85">
+          <Layers className="h-3 w-3 text-[#00c2ff]" />
+          <span>{stage.num} / 04</span>
+        </span>
+      </div>
+    </div>
   );
+}
+
+// ─── Main How MeetMind Works Section ──────────────────────────────────────────
+export default function ScrollMorphStage() {
+  const total = STAGES.length;
+  const reduced = useReducedMotion();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const timerRef = useRef(null);
+  const containerRef = useRef(null);
+
+  const handleNext = useCallback(() => {
+    setActiveIdx((prev) => (prev + 1) % total);
+  }, [total]);
+
+  const handlePrev = useCallback(() => {
+    setActiveIdx((prev) => (prev - 1 + total) % total);
+  }, [total]);
 
   useEffect(() => {
-    if (manualTarget === null) return undefined;
-    const onScroll = () => setManualTarget(null);
-    window.addEventListener("wheel", onScroll, { passive: true, once: true });
-    window.addEventListener("touchmove", onScroll, { passive: true, once: true });
-    return () => {
-      window.removeEventListener("wheel", onScroll);
-      window.removeEventListener("touchmove", onScroll);
-    };
-  }, [manualTarget]);
-
-  useEffect(() => {
-    const host = canvasHostRef.current;
-    if (!host) return undefined;
-
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: "high-performance",
-      });
-    } catch {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsInView(true);
       return undefined;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    renderer.setPixelRatio(dpr);
-    renderer.setClearColor(0x000000, 0);
-    renderer.domElement.style.width = "100%";
-    renderer.domElement.style.height = "100%";
-    renderer.domElement.style.display = "block";
-    host.appendChild(renderer.domElement);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(Boolean(entry?.isIntersecting));
+      },
+      { threshold: 0.1 }
+    );
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 60);
-    camera.position.set(0, 0.2, 6.8);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-    const group = new THREE.Group();
-    scene.add(group);
-
-    const shapes = buildTargets();
-    const livePos = new Float32Array(shapes[0]);
-    const colors = new Float32Array(POINT_COUNT * 3);
-
-    const cOrange = new THREE.Color("#E85D2F");
-    const cTeal = new THREE.Color("#0D9488");
-    const cWhite = new THREE.Color("#FFFFFF");
-    const tmp = new THREE.Color();
-
-    for (let i = 0; i < POINT_COUNT; i += 1) {
-      if (i % 3 === 0) tmp.copy(cOrange);
-      else if (i % 3 === 1) tmp.copy(cTeal);
-      else tmp.copy(cWhite);
-      colors[i * 3] = tmp.r;
-      colors[i * 3 + 1] = tmp.g;
-      colors[i * 3 + 2] = tmp.b;
-    }
-
-    const geom = new THREE.BufferGeometry();
-    geom.setAttribute("position", new THREE.BufferAttribute(livePos, 3));
-    geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
-    const mat = new THREE.PointsMaterial({
-      size: 0.105,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.72,
-      sizeAttenuation: true,
-      depthWrite: false,
-    });
-    const points = new THREE.Points(geom, mat);
-    group.add(points);
-
-    const ringGeom = new THREE.TorusGeometry(2.55, 0.012, 12, 100);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: "#FFFFFF",
-      transparent: true,
-      opacity: 0.2,
-    });
-    const ring = new THREE.Mesh(ringGeom, ringMat);
-    ring.rotation.set(Math.PI * 0.4, 0.25, 0);
-    group.add(ring);
-
-    const disposables = [geom, mat, ringGeom, ringMat];
-
-    const syncSize = () => {
-      const rect = host.getBoundingClientRect();
-      const w = Math.max(1, rect.width);
-      const h = Math.max(1, rect.height);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-    };
-    syncSize();
-
-    const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-    const onMove = (e) => {
-      const rect = host.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-
-    let inView = true;
-    let tabVisible = typeof document !== "undefined" ? !document.hidden : true;
-    let observer = null;
-    if (typeof IntersectionObserver !== "undefined") {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          inView = Boolean(entry?.isIntersecting);
-        },
-        { threshold: 0 }
-      );
-      observer.observe(host);
-    }
-    const onVis = () => {
-      tabVisible = !document.hidden;
-    };
-    document.addEventListener("visibilitychange", onVis);
-    window.addEventListener("resize", syncSize);
-
-    let smoothedP = 0;
-    let raf = 0;
-    const clock = new THREE.Clock();
-
-    const draw = (t) => {
-      const targetP = manualTarget !== null ? manualTarget / 3 : progressRef.current;
-      smoothedP += (targetP - smoothedP) * 0.085;
-
-      pointer.sx += (pointer.x - pointer.sx) * 0.06;
-      pointer.sy += (pointer.y - pointer.sy) * 0.06;
-
-      const scaled = Math.max(0, Math.min(3, smoothedP * 3));
-      const idxA = Math.min(2, Math.floor(scaled));
-      const idxB = Math.min(3, idxA + 1);
-      const frac = scaled - idxA;
-      const smoothFrac = frac * frac * (3 - 2 * frac);
-
-      const arrA = shapes[idxA];
-      const arrB = shapes[idxB];
-      const posAttr = geom.attributes.position;
-      const out = posAttr.array;
-
-      for (let i = 0; i < POINT_COUNT; i += 1) {
-        const ix = i * 3;
-        const iy = ix + 1;
-        const iz = ix + 2;
-        const ripple =
-          idxA === 0 && !reduced ? Math.sin(arrA[ix] * 1.4 + t * 2.2) * 0.14 * (1 - smoothFrac) : 0;
-
-        out[ix] = arrA[ix] + (arrB[ix] - arrA[ix]) * smoothFrac;
-        out[iy] = arrA[iy] + (arrB[iy] - arrA[iy]) * smoothFrac + ripple;
-        out[iz] = arrA[iz] + (arrB[iz] - arrA[iz]) * smoothFrac;
+  // Auto-advance every 3.5 seconds when in view, paused on hover or reduced motion
+  useEffect(() => {
+    if (reduced || !isInView || isHovered) {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
       }
-      posAttr.needsUpdate = true;
+      return undefined;
+    }
 
-      group.rotation.y = (reduced ? 0.3 : t * 0.25) + smoothedP * 1.8 + pointer.sx * 0.28;
-      group.rotation.x = Math.sin(t * 0.35) * 0.1 + pointer.sy * 0.16;
-      ring.rotation.z = t * 0.16;
-
-      renderer.render(scene, camera);
-    };
-
-    const tick = () => {
-      raf = requestAnimationFrame(tick);
-      if (!inView || !tabVisible) return;
-      draw(clock.getElapsedTime());
-    };
-
-    if (reduced) draw(0.4);
-    else raf = requestAnimationFrame(tick);
+    timerRef.current = setInterval(() => {
+      handleNext();
+    }, 3500);
 
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onMove);
-      document.removeEventListener("visibilitychange", onVis);
-      window.removeEventListener("resize", syncSize);
-      if (observer) observer.disconnect();
-      disposables.forEach((d) => d.dispose?.());
-      renderer.dispose();
-      if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement);
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
     };
-  }, [manualTarget, reduced]);
+  }, [reduced, isInView, isHovered, handleNext, activeIdx]);
 
-  const stage = STAGES[activeStage] || STAGES[0];
-  const StageIcon = stage.icon;
+  const handleSelect = (idx) => {
+    setActiveIdx(idx);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      handlePrev();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      handleNext();
+    }
+  };
+
+  const activeStage = STAGES[activeIdx] || STAGES[0];
+  const activeAccent = activeStage.accentColor ?? "#ff6600";
+  const ActiveIcon = activeStage.icon;
 
   return (
     <section
       id="how"
-      ref={containerRef}
-      className="relative mx-auto max-w-[1240px] scroll-mt-16 px-4 py-8 sm:px-6 lg:min-h-[240vh] lg:py-12"
+      className="relative mx-auto max-w-[1240px] scroll-mt-16 px-4 py-8 sm:px-6 lg:py-12"
     >
-      <div className="lg:sticky lg:top-24">
-        <div className="tm-glass-sky relative overflow-hidden rounded-[24px] p-4 sm:rounded-[36px] sm:p-8 lg:p-10">
-          {/* Clear User-Friendly Header & Step Tabs */}
-          <div className="flex flex-col gap-3 border-b border-slate-900/10 pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-800/80">
-              How MeetMind Works · Step {stage.num} of 04
-            </span>
-            <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap">
-              {STAGES.map((item, idx) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => {
-                    setManualTarget(idx);
-                    setActiveStage(idx);
+      <div className="relative flex items-center justify-center overflow-hidden rounded-[24px] border border-white/15 bg-[#08153a] px-5 py-10 text-white shadow-2xl sm:rounded-[36px] sm:px-8 sm:py-14 lg:px-12 lg:py-16">
+        {/* Background radial glow */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,194,255,0.08) 0%, transparent 70%)",
+          }}
+        />
+
+        <div
+          ref={containerRef}
+          className="relative z-10 grid w-full select-none grid-cols-1 items-center gap-8 focus:outline-none lg:grid-cols-12 lg:gap-12"
+          tabIndex={0}
+          onKeyDown={handleKeyDown}
+          aria-label="How MeetMind Works Interactive Steps"
+        >
+          {/* ── LEFT COLUMN: Headline & Synchronized Active Stage Details ── */}
+          <div className="flex flex-col justify-center lg:col-span-6">
+            <div className="mb-4 lg:mb-5">
+              <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.2em] text-[#ff6600]">
+                How MeetMind Works · Step {activeStage.num} of 04
+              </span>
+              <h2
+                key={activeStage.title}
+                className="font-editorial animate-riseIn text-2xl font-normal leading-[1.15] tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[40px]"
+              >
+                {activeStage.title}
+              </h2>
+            </div>
+
+            {/* Synchronized Active Stage Text Container */}
+            <div className="relative flex min-h-[210px] flex-col justify-center sm:min-h-[230px]">
+              {/* Index Indicator & Badge */}
+              <div className="mb-4 flex flex-wrap items-center gap-2.5">
+                <span
+                  className="rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-widest transition-all duration-500"
+                  style={{
+                    borderColor: `${activeAccent}50`,
+                    backgroundColor: `${activeAccent}18`,
+                    color: activeAccent,
                   }}
-                  className={`rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all sm:px-3 sm:py-1 ${
-                    idx === activeStage
-                      ? "bg-slate-900 text-white shadow-sm"
-                      : "bg-white/60 text-slate-800 hover:bg-white/90"
-                  }`}
                 >
-                  {item.label}
-                </button>
-              ))}
+                  0{activeIdx + 1} / 0{total}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-[11px] font-semibold text-white/90">
+                  <ActiveIcon className="h-3.5 w-3.5" style={{ color: activeAccent }} />
+                  {activeStage.badge}
+                </span>
+              </div>
+
+              {/* Animated Details Container */}
+              <div key={activeStage.key} className="animate-riseIn">
+                {/* Main step explanation */}
+                <p className="mb-4 text-sm font-light leading-relaxed text-white/90 sm:text-base lg:text-[17px]">
+                  {activeStage.line}
+                </p>
+
+                {/* Sample callout */}
+                <div
+                  className="mb-4 border-l-2 pl-3.5 transition-colors duration-500"
+                  style={{ borderColor: activeAccent }}
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/55">
+                    {activeStage.sampleLabel}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-white/85 sm:text-sm">
+                    {activeStage.sample}
+                  </p>
+                </div>
+
+                {/* Divider line */}
+                <div
+                  className="mb-4 h-0.5 w-10 rounded-full transition-all duration-500"
+                  style={{
+                    background: activeAccent,
+                    boxShadow: `0 0 10px ${activeAccent}80`,
+                  }}
+                />
+
+                {/* Step label & visual tag */}
+                <div className="flex items-center gap-3.5">
+                  <div
+                    className="relative flex h-10 w-10 shrink-0 select-none items-center justify-center rounded-full text-xs font-bold text-white"
+                    style={{
+                      background: `linear-gradient(135deg, ${activeAccent}44, ${activeAccent}99)`,
+                      border: `2px solid ${activeAccent}`,
+                      boxShadow: `0 0 12px ${activeAccent}30`,
+                    }}
+                  >
+                    <ActiveIcon className="h-4 w-4 text-white" />
+                  </div>
+                  <div>
+                    <p className="text-base font-bold leading-tight text-white sm:text-lg">
+                      {activeStage.label}
+                    </p>
+                    <p className="mt-0.5 text-xs text-white/60">{activeStage.visualTag}</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="mt-5 grid items-center gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-            {/* Left: Real-time 3D Morphing Canvas WITH Clear Real Product UI Overlays */}
-            <div className="relative h-[270px] w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-slate-900/90 via-[#132C46] to-[#1C3E5E] shadow-inner sm:h-[360px] sm:rounded-[24px]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(232,93,47,0.16),rgba(13,148,136,0.12)_48%,transparent_72%)] blur-2xl"
-              />
-              <div ref={canvasHostRef} className="absolute inset-0" />
+          {/* ── RIGHT COLUMN: 3D Stack Carousel ── */}
+          <div className="flex flex-col items-center justify-center lg:col-span-6">
+            {/* Main Vertical Fan Container */}
+            <div
+              className="relative flex min-h-[380px] w-full items-center justify-center overflow-visible sm:min-h-[420px]"
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+            >
+              {/* Left / Prev Circular Arrow Button */}
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous step"
+                className="absolute -left-1 z-40 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#08153a]/90 text-white shadow-xl backdrop-blur-md transition-all duration-200 hover:scale-110 hover:border-[#ff6600]/40 hover:bg-[#0f2050] hover:text-[#ff6600] sm:left-0 sm:h-11 sm:w-11 md:left-1"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
 
-              {/* Overlaid visual product proof so users immediately understand what is happening */}
-              <div className="relative z-10 flex h-full flex-col justify-between p-4 sm:p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold text-white/80">
-                  <span className="rounded-full bg-white/10 px-2.5 py-1 backdrop-blur-md">
-                    {stage.visualTag}
-                  </span>
-                  <span className="text-[10px] font-medium text-white/60">
-                    Scroll or click step tabs
-                  </span>
-                </div>
+              {/* Vertical Stack Stage */}
+              <div className="relative flex h-[250px] w-full max-w-sm items-center justify-center sm:max-w-md">
+                {STAGES.map((stage, idx) => {
+                  let diff = (idx - activeIdx + total) % total;
+                  if (diff > 2) diff -= total;
 
-                <div className="flex flex-1 items-center justify-center">
-                  <StageVisualOverlay activeStage={activeStage} />
-                </div>
+                  const isActive = diff === 0;
+
+                  let translateY = 0;
+                  let scale = 1;
+                  let rotate = 0;
+                  let opacity = 1;
+                  let zIndex = 30;
+                  const pointerEvents = "auto";
+
+                  if (isActive) {
+                    translateY = 0;
+                    scale = 1;
+                    rotate = 0;
+                    opacity = 1;
+                    zIndex = 30;
+                  } else if (diff === -1) {
+                    translateY = -55;
+                    scale = 0.91;
+                    rotate = -2.5;
+                    opacity = 0.55;
+                    zIndex = 20;
+                  } else if (diff === 1) {
+                    translateY = 55;
+                    scale = 0.91;
+                    rotate = 2.5;
+                    opacity = 0.55;
+                    zIndex = 20;
+                  } else if (diff === 2) {
+                    translateY = 105;
+                    scale = 0.82;
+                    rotate = 5;
+                    opacity = 0.25;
+                    zIndex = 10;
+                  }
+
+                  return (
+                    <div
+                      key={stage.key}
+                      onClick={() => handleSelect(idx)}
+                      style={{
+                        transform: `translate3d(0, ${translateY}px, 0) scale(${scale}) rotate(${rotate}deg)`,
+                        opacity,
+                        zIndex,
+                        pointerEvents,
+                        willChange: "transform, opacity",
+                      }}
+                      className={`absolute inset-x-2 transition-all duration-500 ease-out sm:inset-x-0 ${
+                        isActive ? "cursor-default" : "cursor-pointer hover:opacity-75"
+                      }`}
+                    >
+                      <StageCard stage={stage} index={idx} isActive={isActive} />
+                    </div>
+                  );
+                })}
               </div>
+
+              {/* Right / Next Circular Arrow Button */}
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next step"
+                className="absolute -right-1 z-40 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#08153a]/90 text-white shadow-xl backdrop-blur-md transition-all duration-200 hover:scale-110 hover:border-[#ff6600]/40 hover:bg-[#0f2050] hover:text-[#ff6600] sm:right-0 sm:h-11 sm:w-11 md:right-1"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
             </div>
 
-            {/* Right: Plain-English Benefit Explanation */}
-            <div className="space-y-4 text-left">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/85 px-3 py-1 text-[11px] font-semibold text-slate-900 shadow-sm">
-                <StageIcon className="h-3.5 w-3.5 text-[#E85D2F]" />
-                {stage.badge}
-              </div>
-
-              <h2
-                key={stage.title}
-                className="font-editorial animate-fadeIn text-[26px] font-normal leading-[1.15] text-slate-900 sm:text-[38px] sm:leading-[1.12]"
+            {/* Up / Down navigation buttons + quick select dots */}
+            <div className="mt-2 flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous step (Up)"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition-all hover:bg-white/10 hover:text-[#ff6600]"
               >
-                {stage.title}
-              </h2>
+                <ChevronUp className="h-4 w-4" />
+              </button>
 
-              <p key={stage.line} className="animate-fadeIn text-[14px] leading-7 text-slate-800/85 sm:text-[15px]">
-                {stage.line}
-              </p>
-
-              <div className="rounded-2xl border border-white/85 bg-white/90 p-4 shadow-sm backdrop-blur-md">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                  {stage.sampleLabel}
-                </p>
-                <p key={stage.sample} className="animate-fadeIn mt-1.5 text-[13px] font-medium text-slate-900">
-                  {stage.sample}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2 pt-1">
-                {STAGES.map((item, idx) => (
+              <div className="flex items-center gap-1.5">
+                {STAGES.map((stage, idx) => (
                   <button
-                    key={item.key}
+                    key={stage.key}
                     type="button"
-                    aria-label={`Show ${item.label}`}
-                    onClick={() => {
-                      setManualTarget(idx);
-                      setActiveStage(idx);
-                    }}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      idx <= activeStage ? "bg-[#E85D2F]" : "bg-slate-900/15"
+                    onClick={() => handleSelect(idx)}
+                    aria-label={`Show ${stage.label}`}
+                    className={`h-1.5 cursor-pointer rounded-full transition-all duration-500 ${
+                      idx === activeIdx
+                        ? "w-5 bg-[#ff6600] shadow-sm"
+                        : "w-2 bg-white/20 hover:bg-white/40"
                     }`}
                   />
                 ))}
               </div>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next step (Down)"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition-all hover:bg-white/10 hover:text-[#ff6600]"
+              >
+                <ChevronDown className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>

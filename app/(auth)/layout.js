@@ -1,6 +1,9 @@
 // 1. external libraries
 import Link from "next/link";
 
+// 2. components
+import BrandLogo from "@/components/ui/BrandLogo";
+
 export default function AuthLayout({ children }) {
   return (
     <div className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-[linear-gradient(168deg,#8bc8ed_0%,#b6dff7_24%,#77b4dd_58%,#224a6b_100%)] text-slate-900">
@@ -19,13 +22,8 @@ export default function AuthLayout({ children }) {
           aria-label="Main"
           className="relative mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-2 rounded-full border border-white/80 bg-white/90 px-4 shadow-glass backdrop-blur-xl sm:gap-3 sm:px-5"
         >
-          <Link href="/" className="flex shrink-0 items-center gap-2 pl-1 sm:gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E85D2F] text-[13px] font-bold text-white shadow-sm">
-              M
-            </span>
-            <span className="font-editorial text-[20px] font-medium text-slate-900">
-              MeetMind
-            </span>
+          <Link href="/" className="flex shrink-0 items-center pl-1">
+            <BrandLogo height={28} priority />
           </Link>
 
           <div className="flex items-center gap-1.5 sm:gap-2">

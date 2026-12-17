@@ -10,11 +10,11 @@ import DifferentiatorsBand from "@/components/marketing/DifferentiatorsBand";
 import EvidenceBand from "@/components/marketing/EvidenceBand";
 import FaqAccordion from "@/components/marketing/FaqAccordion";
 import HeroSection from "@/components/marketing/HeroSection";
-import MarketingNav from "@/components/marketing/MarketingNav";
 import ScrollLink from "@/components/marketing/ScrollLink";
 import ScrollMorphStage from "@/components/marketing/ScrollMorphStage";
 import StoryPipeline from "@/components/marketing/StoryPipeline";
 import ThreeStepsBand from "@/components/marketing/ThreeStepsBand";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 export default function LandingPage() {
   return (
@@ -28,8 +28,6 @@ export default function LandingPage() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 top-4 h-96 w-96 rounded-full bg-white/35 blur-3xl"
       />
-
-      <MarketingNav />
 
       <main className="flex-1">
         <HeroSection />
@@ -54,7 +52,7 @@ export default function LandingPage() {
       </main>
 
       {/* Horizon footer with structured navigation and editorial wordmark */}
-      <footer className="relative overflow-hidden border-t border-white/15 pt-14 text-white sm:pt-16">
+      <footer className="relative z-10 overflow-hidden border-t border-white/15 pt-14 text-white sm:pt-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-[radial-gradient(ellipse_at_bottom,rgba(251,146,60,0.34),transparent_72%)]"
@@ -64,11 +62,8 @@ export default function LandingPage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
               {/* Brand & summary */}
               <div className="lg:col-span-5">
-                <Link href="/" className="inline-flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E85D2F] text-[14px] font-bold text-white shadow-sm">
-                    M
-                  </span>
-                  <span className="font-editorial text-2xl text-white">MeetMind</span>
+                <Link href="/" className="inline-flex items-center">
+                  <BrandLogo height={34} variant="dark" />
                 </Link>
                 <p className="mt-3.5 max-w-[38ch] text-[13.5px] leading-6 text-white/75">
                   Turn Hindi, Marathi, and English team calls into timestamped decisions, approved
