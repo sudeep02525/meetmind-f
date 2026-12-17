@@ -148,7 +148,7 @@ export default function MomHistoryPage() {
 
                 <div className="flex shrink-0 items-center gap-2">
                   <a
-                    href={`${API_URL}/api/v1/meetings/${item.meetingId}/mom.pdf${
+                    href={`${API_URL.replace(/\/+$/, "")}/meetings/${item.meetingId}/mom.pdf${
                       item.isApproved ? "" : "?draft=true"
                     }`}
                     target="_blank"
