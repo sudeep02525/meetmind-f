@@ -37,6 +37,12 @@ export default function MeetingHeader({
     canReviewMeeting &&
     (currentStatus === MEETING_STATUS.DRAFT_READY ||
       currentStatus === MEETING_STATUS.IN_REVIEW);
+  const isApproved = currentStatus === MEETING_STATUS.APPROVED;
+  const canDownloadMom =
+    Boolean(meetingId) &&
+    (isApproved ||
+      currentStatus === MEETING_STATUS.DRAFT_READY ||
+      currentStatus === MEETING_STATUS.IN_REVIEW);
 
   const handleSave = async () => {
     const trimmed = titleDraft.trim();
@@ -109,9 +115,11 @@ export default function MeetingHeader({
               <Button icon={ShieldCheck}>Review &amp; approve</Button>
             </Link>
           ) : null}
-          {currentStatus === MEETING_STATUS.APPROVED ? (
+          {canDownloadMom ? (
             <a
-              href={`${API_URL.replace(/\/+$/, "")}/meetings/${meetingId}/mom.pdf`}
+              href={`${API_URL.replace(/\/+$/, "")}/meetings/${meetingId}/mom.pdf${
+                isApproved ? "" : "?draft=true"
+              }`}
               target="_blank"
               rel="noreferrer"
             >
