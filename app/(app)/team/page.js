@@ -3,7 +3,7 @@
 // 1. external libraries
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Copy, RefreshCw, UserPlus, Users } from "lucide-react";
+import { Check, Copy, RefreshCw, UserPlus, Users } from "lucide-react";
 
 // 2. components
 import PageHeader from "@/components/layout/PageHeader";
@@ -13,6 +13,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
+import Modal from "@/components/ui/Modal";
 import Skeleton from "@/components/ui/Skeleton";
 import StatusPill from "@/components/ui/StatusPill";
 
@@ -38,6 +39,9 @@ export default function TeamPage() {
   const currentUser = useAuthStore((s) => s.user);
   const { isAdmin } = usePermission();
   const [inviteOpen, setInviteOpen] = useState(false);
+  const [resentLinks, setResentLinks] = useState({});
+  const [resentInvite, setResentInvite] = useState(null);
+  const [copiedModalLink, setCopiedModalLink] = useState(false);
 
   const usersQuery = useQuery({
     queryKey: queryKeys.users({ limit: 100 }),
@@ -59,17 +63,29 @@ export default function TeamPage() {
     try {
       await navigator.clipboard.writeText(link);
       toast.success(successMessage);
+      return true;
     } catch {
       toast.error("Could not copy link");
+      return false;
     }
   };
 
   const resendInviteMutation = useMutation({
     mutationFn: (userId) => resendInvite(userId),
-    onSuccess: (data) => {
+    onSuccess: async (data, userId) => {
       const link = data?.inviteLink || data?.link;
       if (link) {
-        copyLink(link, "New invite link copied (valid for 72 hours)");
+        setResentLinks((prev) => ({ ...prev, [userId]: link }));
+        setResentInvite({
+          name: data?.user?.name || "Employee",
+          email: data?.user?.email || "",
+          link,
+        });
+        const ok = await copyLink(link, "New invite link copied (valid for 72 hours)");
+        if (ok) {
+          setCopiedModalLink(true);
+          setTimeout(() => setCopiedModalLink(false), 2000);
+        }
       } else {
         toast.success("Invite link regenerated");
       }
@@ -202,22 +218,27 @@ export default function TeamPage() {
                     <td className="px-5 py-3.5 text-right">
                       <div className="inline-flex items-center gap-2">
                         {u.status === "invited" ? (
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            icon={u.inviteLink ? Copy : RefreshCw}
-                            loading={
-                              resendInviteMutation.isPending &&
-                              resendInviteMutation.variables === u._id
-                            }
-                            onClick={() =>
-                              u.inviteLink
-                                ? copyLink(u.inviteLink)
-                                : resendInviteMutation.mutate(u._id)
-                            }
-                          >
-                            {u.inviteLink ? "Copy link" : "Resend invite"}
-                          </Button>
+                          (() => {
+                            const rowLink = u.inviteLink || resentLinks[u._id];
+                            return (
+                              <Button
+                                variant="secondary"
+                                size="sm"
+                                icon={rowLink ? Copy : RefreshCw}
+                                loading={
+                                  resendInviteMutation.isPending &&
+                                  resendInviteMutation.variables === u._id
+                                }
+                                onClick={() =>
+                                  rowLink
+                                    ? copyLink(rowLink)
+                                    : resendInviteMutation.mutate(u._id)
+                                }
+                              >
+                                {rowLink ? "Copy link" : "Resend invite"}
+                              </Button>
+                            );
+                          })()
                         ) : null}
                         {!isSelf && !isLastAdmin ? (
                           <Button
@@ -247,6 +268,56 @@ export default function TeamPage() {
       )}
 
       <InviteEmployeeModal open={inviteOpen} onClose={() => setInviteOpen(false)} />
+
+      <Modal
+        open={Boolean(resentInvite)}
+        onClose={() => {
+          setResentInvite(null);
+          setCopiedModalLink(false);
+        }}
+        title="Invite link"
+        description={
+          resentInvite
+            ? `Share this link with ${resentInvite.name}${resentInvite.email ? ` (${resentInvite.email})` : ""}. Valid for 72 hours.`
+            : ""
+        }
+        footer={
+          <Button
+            onClick={() => {
+              setResentInvite(null);
+              setCopiedModalLink(false);
+            }}
+          >
+            Done
+          </Button>
+        }
+      >
+        {resentInvite ? (
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              readOnly
+              value={resentInvite.link}
+              onFocus={(e) => e.target.select()}
+              className="w-full rounded-control border border-line bg-slate-50 px-3 py-2 font-mono text-xs text-ink"
+            />
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={copiedModalLink ? Check : Copy}
+              onClick={async () => {
+                const ok = await copyLink(resentInvite.link);
+                if (ok) {
+                  setCopiedModalLink(true);
+                  setTimeout(() => setCopiedModalLink(false), 2000);
+                }
+              }}
+            >
+              {copiedModalLink ? "Copied" : "Copy link"}
+            </Button>
+          </div>
+        ) : null}
+      </Modal>
     </div>
   );
 }
