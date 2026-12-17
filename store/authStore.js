@@ -3,9 +3,17 @@
 // 1. external libraries
 import { create } from "zustand";
 
+export function setSessionCookie() {
+  if (typeof document !== "undefined") {
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `mm_session=1; Path=/; Max-Age=${7 * 24 * 60 * 60}; SameSite=Lax${secure}`;
+  }
+}
+
 export function clearSessionCookie() {
   if (typeof document !== "undefined") {
-    document.cookie = "mm_session=; Path=/; Max-Age=0; SameSite=Lax";
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `mm_session=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
   }
 }
 
@@ -16,14 +24,18 @@ const useAuthStore = create((set) => ({
   hydrated: false,
   signingOut: false,
   setSigningOut: (signingOut) => set({ signingOut: Boolean(signingOut) }),
-  setSession: (payload) =>
+  setSession: (payload) => {
+    if (payload?.user) {
+      setSessionCookie();
+    }
     set({
       user: payload?.user || null,
       company: payload?.company || null,
       memberships: payload?.memberships || [],
       hydrated: true,
       signingOut: false,
-    }),
+    });
+  },
   setCompany: (company) => set({ company }),
   clear: () => {
     clearSessionCookie();

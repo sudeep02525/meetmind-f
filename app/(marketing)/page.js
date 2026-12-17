@@ -188,9 +188,9 @@ export default function LandingPage() {
         {/* Giant Sunset-lit Editorial Wordmark */}
         <div
           aria-hidden="true"
-          className="relative mx-auto max-w-[1240px] select-none overflow-hidden px-4 pb-3 pt-4 text-center sm:px-6 sm:pb-5 sm:pt-6"
+          className="relative mx-auto max-w-[1240px] select-none px-4 pb-4 pt-4 text-center sm:px-6 sm:pb-6 sm:pt-6"
         >
-          <p className="font-editorial bg-gradient-to-b from-white/90 via-white/65 to-white/20 bg-clip-text text-[clamp(3.6rem,16vw,13.5rem)] font-normal leading-[0.88] tracking-[-0.03em] text-transparent">
+          <p className="font-editorial bg-gradient-to-b from-white/90 via-white/65 to-white/20 bg-clip-text py-2 text-[clamp(3.6rem,16vw,13.5rem)] font-normal leading-[1.08] tracking-[-0.03em] text-transparent">
             MeetMind
           </p>
         </div>
