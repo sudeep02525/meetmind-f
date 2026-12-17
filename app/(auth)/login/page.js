@@ -72,11 +72,12 @@ export default function LoginPage() {
   });
 
   const onSubmit = async (values) => {
-    setBannerError("");
+    // Keep the current banner while the request runs so repeated submits don't jump the form
     setIntentionalLogout(false);
     try {
       await login({ email: values.email, password: values.password });
       const me = await getMe();
+      setBannerError("");
       setSession(me);
       const target =
         nextPathRef.current && nextPathRef.current.startsWith("/")
@@ -88,7 +89,9 @@ export default function LoginPage() {
         setBannerError("Email or password is incorrect.");
         return;
       }
-      if (!applyFieldErrors(error, setError)) {
+      if (applyFieldErrors(error, setError)) {
+        setBannerError("");
+      } else {
         setBannerError(messageFor(error));
       }
     }
@@ -112,19 +115,20 @@ export default function LoginPage() {
         </p>
       </div>
 
-      {expired && !bannerError ? (
-        <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-warning">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>Your session expired. Please sign in again.</span>
-        </div>
-      ) : null}
-
-      {bannerError ? (
-        <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-danger">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>{bannerError}</span>
-        </div>
-      ) : null}
+      {/* Fixed-height slot: the banner can appear or disappear without moving the form. */}
+      <div className="mb-3 min-h-[40px]" aria-live="polite">
+        {bannerError ? (
+          <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-danger">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{bannerError}</span>
+          </div>
+        ) : expired ? (
+          <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-warning">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>Your session expired. Please sign in again.</span>
+          </div>
+        ) : null}
+      </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <Input
