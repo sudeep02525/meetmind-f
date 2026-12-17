@@ -1,7 +1,7 @@
 "use client";
 
 // 1. external libraries
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,6 +15,7 @@ import ErrorState from "@/components/ui/ErrorState";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Skeleton from "@/components/ui/Skeleton";
+import Textarea from "@/components/ui/Textarea";
 import Tooltip from "@/components/ui/Tooltip";
 
 // 3. hooks
@@ -25,7 +26,12 @@ import useAuthStore from "@/store/authStore";
 import { toast } from "@/store/uiStore";
 
 // 5. services
-import { getMyCompany, updateMyCompany } from "@/services/companyService";
+import {
+  getMomTemplate,
+  getMyCompany,
+  updateMomTemplate,
+  updateMyCompany,
+} from "@/services/companyService";
 
 // 6. utils
 import { applyFieldErrors, messageFor } from "@/utils/errors";
@@ -62,6 +68,41 @@ export default function CompanySettingsPage() {
   } = useForm({
     resolver: yupResolver(companySettingsSchema),
     defaultValues: { name: "", timezone: "Asia/Kolkata", logoUrl: "" },
+  });
+
+  // ---- MOM structure (header / footer that prints on every MOM PDF) ----
+  const [momTemplate, setMomTemplate] = useState({
+    headerText: "",
+    footerText: "",
+    showEvidence: true,
+    showConsent: true,
+  });
+
+  const templateQuery = useQuery({
+    queryKey: queryKeys.momTemplate,
+    queryFn: getMomTemplate,
+    enabled: isAdmin,
+  });
+
+  useEffect(() => {
+    const saved = templateQuery.data?.template;
+    if (saved) {
+      setMomTemplate({
+        headerText: saved.headerText || "",
+        footerText: saved.footerText || "",
+        showEvidence: saved.showEvidence !== false,
+        showConsent: saved.showConsent !== false,
+      });
+    }
+  }, [templateQuery.data]);
+
+  const templateMutation = useMutation({
+    mutationFn: updateMomTemplate,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.momTemplate });
+      toast.success("MOM structure saved");
+    },
+    onError: (error) => toast.error(messageFor(error)),
   });
 
   const companyData = companyQuery.data?.company || companyQuery.data;
@@ -157,6 +198,70 @@ export default function CompanySettingsPage() {
               </Button>
             </div>
           </form>
+        </Card>
+
+        <Card className="lg:col-span-3">
+          <h2 className="text-base font-semibold text-ink">MOM structure</h2>
+          <p className="mt-1 text-xs text-muted">
+            Ye header aur footer har Minutes of Meeting ke PDF pe chhapte hain. Evidence aur
+            consent line ko yahan se on/off kar sakte ho.
+          </p>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Input
+              label="Header text"
+              placeholder="ABC Technologies · Internal"
+              maxLength={300}
+              value={momTemplate.headerText}
+              onChange={(event) =>
+                setMomTemplate((current) => ({ ...current, headerText: event.target.value }))
+              }
+            />
+            <Input
+              label="Footer text"
+              placeholder="Prepared by the project team · Confidential"
+              maxLength={300}
+              value={momTemplate.footerText}
+              onChange={(event) =>
+                setMomTemplate((current) => ({ ...current, footerText: event.target.value }))
+              }
+            />
+          </div>
+
+          <div className="mt-4 space-y-2">
+            <label className="flex items-center gap-2 text-sm text-slate-700">
+              <input
+                type="checkbox"
+                className="h-4 w-4 rounded border-slate-300"
+                checked={momTemplate.showEvidence}
+                onChange={(event) =>
+                  setMomTemplate((current) => ({ ...current, showEvidence: event.target.checked }))
+                }
+              />
+              <span>Har decision ke saath transcript evidence quote dikhao</span>
+            </label>
+            <label className="flex items-center gap-2 text-sm text-slate-700">
+              <input
+                type="checkbox"
+                className="h-4 w-4 rounded border-slate-300"
+                checked={momTemplate.showConsent}
+                onChange={(event) =>
+                  setMomTemplate((current) => ({ ...current, showConsent: event.target.checked }))
+                }
+              />
+              <span>PDF pe recording consent line dikhao</span>
+            </label>
+          </div>
+
+          <div className="mt-4 flex justify-end">
+            <Button
+              loading={templateMutation.isPending}
+              loadingText="Saving..."
+              onClick={() => templateMutation.mutate(momTemplate)}
+            >
+              Save MOM structure
+            </Button>
+          </div>
         </Card>
 
         <Card className="space-y-3 border-red-200">

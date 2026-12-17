@@ -15,3 +15,13 @@ export const getCompanyDashboard = async () => {
   const res = await axiosInstance.get("/companies/me/dashboard");
   return res.data.data;
 };
+
+export const getMomTemplate = async () => {
+  const res = await axiosInstance.get("/companies/me/mom-template");
+  return res.data.data;
+};
+
+export const updateMomTemplate = async (payload) => {
+  const res = await axiosInstance.patch("/companies/me/mom-template", payload);
+  return res.data.data;
+};

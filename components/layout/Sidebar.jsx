@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
+  History,
   CheckSquare,
   FolderKanban,
   LayoutDashboard,
@@ -43,6 +44,7 @@ function useNavItems() {
       icon: CheckSquare,
       badge: typeof myOpenTasks === "number" && myOpenTasks > 0 ? myOpenTasks : null,
     },
+    { href: "/history", label: "MOM history", shortLabel: "History", icon: History },
     { href: "/notifications", label: "Notifications", shortLabel: "Alerts", icon: Bell },
   ];
 
