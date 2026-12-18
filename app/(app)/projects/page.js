@@ -3,7 +3,7 @@
 // 1. external libraries
 import { Suspense, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FolderKanban, Plus } from "lucide-react";
+import { ChevronDown, FolderKanban, Plus } from "lucide-react";
 
 // 2. components
 import PageHeader from "@/components/layout/PageHeader";
@@ -100,21 +100,27 @@ function ProjectsContent() {
           ariaLabel="Search projects"
         />
 
-        <select
-          aria-label="Filter projects by status"
-          value={status}
-          onChange={(e) => {
-            const val = e.target.value;
-            setStatus(val);
-            setPage(1);
-            updateUrlParams({ status: val, page: 1 });
-          }}
-          className="h-10 rounded-full border border-slate-200 bg-white/95 px-4 text-sm text-slate-900 shadow-sm focus:border-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/30"
-        >
-          <option value="active">Active projects</option>
-          <option value="archived">Archived projects</option>
-          <option value="all">All statuses</option>
-        </select>
+        <div className="relative">
+          <select
+            aria-label="Filter projects by status"
+            value={status}
+            onChange={(e) => {
+              const val = e.target.value;
+              setStatus(val);
+              setPage(1);
+              updateUrlParams({ status: val, page: 1 });
+            }}
+            className="h-10 appearance-none rounded-full border border-slate-200 bg-white/95 pl-4 pr-9 text-sm font-medium text-slate-900 shadow-sm transition-colors hover:border-slate-300 focus:border-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/30"
+          >
+            <option value="active">Active projects</option>
+            <option value="archived">Archived projects</option>
+            <option value="all">All projects</option>
+          </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+            aria-hidden="true"
+          />
+        </div>
       </div>
 
       {projectsQuery.isLoading ? (

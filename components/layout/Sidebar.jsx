@@ -16,7 +16,9 @@ import {
 } from "lucide-react";
 
 // 2. components
+import Avatar from "@/components/ui/Avatar";
 import BrandLogo from "@/components/ui/BrandLogo";
+import RoleBadge from "@/components/ui/RoleBadge";
 
 // 3. hooks
 import { useTaskSummary } from "@/hooks/useTasks";
@@ -108,7 +110,7 @@ export function MobileBottomNav() {
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { company } = useAuthStore();
+  const { company, user } = useAuthStore();
   const { sidebarOpen, closeSidebar } = useUiStore();
   const navItems = useNavItems();
   const prefetchedRef = useRef(false);
@@ -200,6 +202,20 @@ export default function Sidebar() {
           );
         })}
       </nav>
+
+      {user ? (
+        <div className="border-t border-slate-200/80 p-3">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#F4F9FD] to-white p-3">
+            <Avatar name={user.name} src={user.avatarUrl} size="sm" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold text-slate-900">{user.name}</p>
+              <div className="mt-1">
+                <RoleBadge role={user.role} />
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 
