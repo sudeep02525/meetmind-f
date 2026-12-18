@@ -5,7 +5,16 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { FolderPlus, Plus } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckSquare,
+  Clock,
+  FolderKanban,
+  FolderPlus,
+  Mic,
+  Plus,
+  Users,
+} from "lucide-react";
 
 // 2. components
 import {
@@ -152,24 +161,41 @@ function DashboardContent() {
 
   const statCards = admin
     ? [
-        { label: "Projects", value: dash.counts?.projects ?? projects.length, href: "/projects" },
-        { label: "Employees", value: employeesCount, href: "/team" },
-        { label: "Open tasks", value: dash.counts?.openTasks ?? taskSummary.openTasks ?? 0, href: "/tasks" },
+        {
+          label: "Projects",
+          value: dash.counts?.projects ?? projects.length,
+          href: "/projects",
+          icon: FolderKanban,
+        },
+        { label: "Employees", value: employeesCount, href: "/team", icon: Users },
+        {
+          label: "Open tasks",
+          value: dash.counts?.openTasks ?? taskSummary.openTasks ?? 0,
+          href: "/tasks",
+          icon: CheckSquare,
+        },
         {
           label: "Overdue",
           value: dash.counts?.overdueTasks ?? taskSummary.overdueTasks ?? 0,
           href: "/tasks?status=overdue",
           danger: (dash.counts?.overdueTasks ?? taskSummary.overdueTasks ?? 0) > 0,
+          icon: AlertTriangle,
         },
       ]
     : [
-        { label: "My open tasks", value: taskSummary.myOpenTasks ?? taskSummary.openTasks ?? 0, href: "/tasks" },
-        { label: "Due this week", value: taskSummary.dueThisWeek ?? 0, href: "/tasks" },
-        { label: "Projects I'm in", value: projects.length, href: "/projects" },
+        {
+          label: "My open tasks",
+          value: taskSummary.myOpenTasks ?? taskSummary.openTasks ?? 0,
+          href: "/tasks",
+          icon: CheckSquare,
+        },
+        { label: "Due this week", value: taskSummary.dueThisWeek ?? 0, href: "/tasks", icon: Clock },
+        { label: "Projects I'm in", value: projects.length, href: "/projects", icon: FolderKanban },
         {
           label: "Meetings this month",
           value: taskSummary.meetingsThisMonth ?? recentMeetings.length,
           href: `/projects/${projects[0]._id}/meetings`,
+          icon: Mic,
         },
       ];
 
@@ -186,12 +212,14 @@ function DashboardContent() {
         subtitle={formatGreetingDate()}
         action={
           admin ? (
-            <Button icon={Plus} onClick={() => setCreateOpen(true)}>
+            <Button variant="coral" icon={Plus} onClick={() => setCreateOpen(true)}>
               New project
             </Button>
           ) : (
             <Link href={`/projects/${projects[0]._id}/meetings/new`}>
-              <Button icon={Plus}>New meeting</Button>
+              <Button variant="coral" icon={Plus}>
+                New meeting
+              </Button>
             </Link>
           )
         }
@@ -209,6 +237,7 @@ function DashboardContent() {
             value={card.value}
             href={card.href}
             danger={card.danger}
+            icon={card.icon}
           />
         ))}
       </div>

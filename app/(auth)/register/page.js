@@ -27,7 +27,7 @@ import { applyFieldErrors, messageFor } from "@/utils/errors";
 import { registerSchema } from "@/validators/auth.validators";
 
 const FIELD_CLASS =
-  "rounded-xl border-slate-200 bg-white focus:border-[#E85D2F] focus-visible:ring-[#E85D2F]/25";
+  "rounded-xl border-slate-200 bg-white focus:border-[#1e6fd9] focus-visible:ring-[#1e6fd9]/20";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -82,11 +82,11 @@ export default function RegisterPage() {
   return (
     <AuthBrandShell cardWidthClass="max-w-xl">
       <div className="mb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E85D2F]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f28c28]/25 bg-[#FFF4EB] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E85D2F]">
           Get started
-        </p>
-        <h2 className="font-editorial mt-1.5 text-[30px] leading-[1.12] text-slate-900 sm:text-[34px]">
-          Create your workspace
+        </span>
+        <h2 className="font-editorial mt-2.5 text-[30px] leading-[1.12] text-slate-900 sm:text-[34px]">
+          Create your <span className="text-[#1e6fd9]">workspace</span>
         </h2>
         <p className="mt-1.5 text-[13.5px] leading-6 text-slate-600">
           Set up your company and first administrator account in seconds.
@@ -101,28 +101,23 @@ export default function RegisterPage() {
       ) : null}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-        <div className="space-y-3">
-          <span className="inline-block rounded-full border border-[#E85D2F]/20 bg-[#FFF1EB] px-2.5 py-0.5 text-[11px] font-semibold text-[#C2410C]">
-            1. Your company
-          </span>
-          <Input
-            label="Company name"
-            type="text"
-            autoComplete="organization"
-            placeholder="ABC Technologies"
-            required
-            className={FIELD_CLASS}
-            error={errors.companyName?.message}
-            {...register("companyName")}
-          />
-        </div>
+        <Input
+          label="Company name"
+          type="text"
+          autoComplete="organization"
+          placeholder="ABC Technologies"
+          required
+          className={FIELD_CLASS}
+          error={errors.companyName?.message}
+          {...register("companyName")}
+        />
 
-        <div className="space-y-3.5 border-t border-slate-200/80 pt-4">
-          <span className="inline-block rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
-            2. Your admin account
-          </span>
+        <div className="space-y-4 border-t border-slate-200/75 pt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+            Admin account
+          </p>
 
-          <div className="grid gap-3.5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             <Input
               label="Your name"
               type="text"
@@ -146,7 +141,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <div className="grid gap-3.5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             <Input
               label="Password"
               type={showPassword ? "text" : "password"}

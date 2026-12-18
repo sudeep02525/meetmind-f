@@ -26,7 +26,7 @@ const DIFFERENTIATORS = [
   {
     tag: "A · Multilingual Intelligence",
     title: "Understands mixed Hindi, Marathi & English",
-    line: "Teams naturally switch languages mid-sentence. MeetMind keeps spoken phrasing intact instead of forcing awkward translations.",
+    line: "Teams naturally switch languages mid-sentence. Verbexa keeps spoken phrasing intact instead of forcing awkward translations.",
     example: "“Aaj API integration complete kara, and then testing start karu.”",
     icon: Languages,
     badgeCls: "border-[#FB923C]/30 bg-[#E85D2F]/15 text-[#FDBA74]",
@@ -127,7 +127,7 @@ export default function DifferentiatorsBand() {
           Built for project execution, not plain summaries
         </h2>
         <p className="mx-auto mt-3 max-w-[58ch] text-[14px] leading-7 text-white/75 sm:text-[15px]">
-          Generic meeting bots stop at a paragraph of notes. MeetMind connects multilingual
+          Generic meeting bots stop at a paragraph of notes. Verbexa connects multilingual
           conversations directly to your company&apos;s projects, people, and tracked deliverables.
         </p>
       </div>
@@ -167,7 +167,7 @@ export default function DifferentiatorsBand() {
         })}
       </div>
 
-      {/* Interactive Comparison Card: Generic Tools vs MeetMind */}
+      {/* Interactive Comparison Card: Generic Tools vs Verbexa */}
       <div
         data-diff-item
         className="tm-glass-ocean mt-8 overflow-hidden rounded-[24px] p-4 sm:rounded-[28px] sm:p-7"
@@ -178,7 +178,7 @@ export default function DifferentiatorsBand() {
               Why teams switch
             </p>
             <h3 className="font-editorial mt-1 text-[22px] text-white sm:text-[28px]">
-              Generic AI Transcription vs MeetMind
+              Generic AI Transcription vs Verbexa
             </h3>
           </div>
 
@@ -199,7 +199,7 @@ export default function DifferentiatorsBand() {
                 viewMode === "meetmind" ? "bg-[#E85D2F] text-white shadow-sm" : "text-white/65 hover:text-white"
               }`}
             >
-              MeetMind platform
+              Verbexa platform
             </button>
           </div>
         </div>

@@ -24,7 +24,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata = {
-  title: "MeetMind — Turn meetings into decisions and tasks",
+  title: "Verbexa — Turn meetings into decisions and tasks",
   description:
     "Record or upload meetings, verify evidence-linked minutes, and track approved action items.",
 };

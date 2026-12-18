@@ -47,7 +47,7 @@ const SIM_CLIPS = [
   {
     id: "design",
     title: "Mobile Navigation Polish",
-    project: "MeetMind Web · MMF",
+    project: "Verbexa Web · MMF",
     lang: "mr-IN + en-IN",
     duration: "04:18",
     consent: "Consent confirmed for 3 speakers",

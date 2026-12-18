@@ -134,31 +134,34 @@ export default function LoginPage() {
       </Suspense>
 
       <div className="mb-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E85D2F]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f28c28]/25 bg-[#FFF4EB] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E85D2F]">
           Welcome back
-        </p>
-        <h2 className="font-editorial mt-1.5 text-[30px] leading-[1.12] text-slate-900 sm:text-[34px]">
-          Sign in to MeetMind
+        </span>
+        <h2 className="font-editorial mt-2.5 text-[30px] leading-[1.12] text-slate-900 sm:text-[34px]">
+          Sign in to <span className="text-[#1e6fd9]">Verbexa</span>
         </h2>
         <p className="mt-1.5 text-[13.5px] leading-6 text-slate-600">
           Access your company workspace and meeting tasks.
         </p>
       </div>
 
-      {/* Fixed-height slot: the banner can appear or disappear without moving the form. */}
-      <div className="mb-3 min-h-[40px]" aria-live="polite">
-        {bannerError ? (
-          <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-danger">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{bannerError}</span>
-          </div>
-        ) : expired ? (
-          <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-warning">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>Your session expired. Please sign in again.</span>
-          </div>
-        ) : null}
-      </div>
+      {bannerError ? (
+        <div
+          className="mb-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-danger"
+          aria-live="polite"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{bannerError}</span>
+        </div>
+      ) : expired ? (
+        <div
+          className="mb-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-warning"
+          aria-live="polite"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>Your session expired. Please sign in again.</span>
+        </div>
+      ) : null}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <Input
@@ -193,7 +196,7 @@ export default function LoginPage() {
           {...register("password")}
         />
 
-        <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-600">
+        <label className="flex cursor-pointer items-center gap-2.5 pt-0.5 text-xs text-slate-600">
           <input
             type="checkbox"
             className="h-4 w-4 rounded border-slate-300 accent-[#E85D2F] focus:ring-[#E85D2F]/30"

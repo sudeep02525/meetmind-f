@@ -106,7 +106,7 @@ export default function LandingPage() {
                         targetId="why-meetmind"
                         className="transition-colors hover:text-white"
                       >
-                        Why MeetMind
+                        Why Verbexa
                       </ScrollLink>
                     </li>
                     <li>
@@ -175,7 +175,7 @@ export default function LandingPage() {
 
             {/* Bottom bar */}
             <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-5 text-[12px] text-white/65 sm:flex-row sm:items-center sm:justify-between">
-              <p>© 2026 MeetMind. Built for structured project execution.</p>
+              <p>© 2026 Verbexa. Built for structured project execution.</p>
               <p>Consent-first recording · Evidence-linked MoM · Official PDF export</p>
             </div>
         </div>
@@ -186,7 +186,7 @@ export default function LandingPage() {
           className="relative mx-auto max-w-[1240px] select-none px-4 pb-4 pt-4 text-center sm:px-6 sm:pb-6 sm:pt-6"
         >
           <p className="font-editorial bg-gradient-to-b from-white/90 via-white/65 to-white/20 bg-clip-text py-2 text-[clamp(3.6rem,16vw,13.5rem)] font-normal leading-[1.08] tracking-[-0.03em] text-transparent">
-            MeetMind
+            Verbexa
           </p>
         </div>
       </footer>

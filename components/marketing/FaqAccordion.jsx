@@ -35,7 +35,7 @@ const QUESTIONS = [
   },
   {
     tag: "Accuracy",
-    q: "How does MeetMind avoid fake owners or made-up deadlines?",
+    q: "How does Verbexa avoid fake owners or made-up deadlines?",
     a: "Owner suggestions are checked against real members of that project, and relative words like “kal” or “Wednesday” are resolved against the meeting date on the server. If an owner or deadline is unclear, it stays Unassigned for a manager to confirm.",
   },
   {

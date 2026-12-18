@@ -62,7 +62,7 @@ const PREVIEW_SCENARIOS = [
   {
     id: "design",
     label: "Design Review",
-    project: "MeetMind Web · MMF",
+    project: "Verbexa Web · MMF",
     meta: "4m 18s · mr-IN / en-IN",
     summary:
       "Desktop nav approved; mobile drawer padding gets tightened before Thursday review. Updated PR lands tonight.",

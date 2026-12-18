@@ -92,7 +92,7 @@ export default function ProblemSection() {
             Why meetings lose value
           </p>
           <h2 className="mt-2 font-display text-[28px] font-semibold tracking-tight text-slateink sm:text-[34px]">
-            {solvedMode ? "How MeetMind closes every gap" : "Three things that break right after a call"}
+            {solvedMode ? "How Verbexa closes every gap" : "Three things that break right after a call"}
           </h2>
         </div>
 
@@ -107,7 +107,7 @@ export default function ProblemSection() {
               !solvedMode ? "bg-slateink text-white shadow-sm" : "text-slateink/70 hover:text-slateink"
             }`}
           >
-            Without MeetMind
+            Without Verbexa
           </button>
           <button
             type="button"
@@ -119,7 +119,7 @@ export default function ProblemSection() {
               solvedMode ? "bg-brand text-white shadow-sm" : "text-slateink/70 hover:text-slateink"
             }`}
           >
-            With MeetMind
+            With Verbexa
           </button>
         </div>
       </div>
@@ -169,7 +169,7 @@ export default function ProblemSection() {
               </div>
 
               <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand transition-transform duration-200 group-hover:translate-x-0.5">
-                {isSolved ? "View original problem" : "See MeetMind fix"}
+                {isSolved ? "View original problem" : "See Verbexa fix"}
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </button>

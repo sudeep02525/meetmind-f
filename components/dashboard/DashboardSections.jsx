@@ -23,7 +23,7 @@ import {
   isTaskOverdue,
 } from "@/utils/format";
 
-export function StatCard({ label, value, href, danger = false }) {
+export function StatCard({ label, value, href, danger = false, icon: Icon = null }) {
   const displayValue = useCountUp(value, { duration: 900, start: true });
   return (
     <Link href={href} className="group block">
@@ -34,12 +34,20 @@ export function StatCard({ label, value, href, danger = false }) {
         }`}
       >
         <div className="flex items-center justify-between gap-2">
-          <span
-            className={`h-2 w-2 rounded-full ${
-              danger ? "bg-danger" : "bg-[#0284C7]"
-            }`}
-            aria-hidden="true"
-          />
+          {Icon ? (
+            <span
+              className={`flex h-8 w-8 items-center justify-center rounded-xl ${
+                danger ? "bg-red-100 text-danger" : "bg-[#E6F1FA] text-[#1e6fd9]"
+              }`}
+            >
+              <Icon className="h-4 w-4" aria-hidden="true" />
+            </span>
+          ) : (
+            <span
+              className={`h-2 w-2 rounded-full ${danger ? "bg-danger" : "bg-[#0284C7]"}`}
+              aria-hidden="true"
+            />
+          )}
           <ArrowUpRight className="h-4 w-4 text-slate-300 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0F243D]" />
         </div>
         <p
@@ -61,7 +69,7 @@ export function OnboardingCard({ steps = [], onDismiss }) {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="font-editorial text-[23px] leading-snug text-slate-900">
-            Welcome to MeetMind — 3 steps to get started
+            Welcome to Verbexa — 3 steps to get started
           </h2>
           <div className="mt-3 flex flex-wrap gap-4">
             {steps.map((step, idx) => (
@@ -181,7 +189,9 @@ export function MyTasksDueCard({ tasks = [], loading = false, fullWidth = false 
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     {task.code ? (
-                      <span className="font-mono text-xs text-muted">{task.code}</span>
+                      <span className="shrink-0 whitespace-nowrap rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                        {task.code}
+                      </span>
                     ) : null}
                     <p className="truncate text-sm font-medium text-ink">{task.title}</p>
                   </div>

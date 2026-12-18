@@ -43,7 +43,7 @@ const STAGES = [
     accentColor: "#00c2ff",
     icon: Users,
     title: "Know exactly who promised what",
-    line: "MeetMind separates voices into individual speakers and turns mixed-language talk into clean, readable lines mapped to real teammates.",
+    line: "Verbexa separates voices into individual speakers and turns mixed-language talk into clean, readable lines mapped to real teammates.",
     sampleLabel: "Teammate mapping",
     sample: "Link Speaker 1 → Riya and Speaker 2 → Aman with one click.",
     visualTag: "2 Speakers identified",
@@ -244,7 +244,7 @@ function StageCard({ stage, index, isActive }) {
   );
 }
 
-// ─── Main How MeetMind Works Section ──────────────────────────────────────────
+// ─── Main How Verbexa Works Section ──────────────────────────────────────────
 export default function ScrollMorphStage() {
   const total = STAGES.length;
   const reduced = useReducedMotion();
@@ -341,13 +341,13 @@ export default function ScrollMorphStage() {
           className="relative z-10 grid w-full select-none grid-cols-1 items-center gap-8 focus:outline-none lg:grid-cols-12 lg:gap-12"
           tabIndex={0}
           onKeyDown={handleKeyDown}
-          aria-label="How MeetMind Works Interactive Steps"
+          aria-label="How Verbexa Works Interactive Steps"
         >
           {/* ── LEFT COLUMN: Headline & Synchronized Active Stage Details ── */}
           <div className="flex flex-col justify-center lg:col-span-6">
             <div className="mb-4 lg:mb-5">
               <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.2em] text-[#ff6600]">
-                How MeetMind Works · Step {activeStage.num} of 04
+                How Verbexa Works · Step {activeStage.num} of 04
               </span>
               <h2
                 key={activeStage.title}

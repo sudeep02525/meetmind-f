@@ -69,7 +69,7 @@ function InviteFormContent() {
       });
       const me = await getMe();
       setSession(me);
-      const companyTitle = me?.company?.name || companyParam || "MeetMind";
+      const companyTitle = me?.company?.name || companyParam || "Verbexa";
       toast.success(`Welcome to ${companyTitle}`);
       router.replace("/dashboard");
     } catch (error) {
@@ -125,7 +125,7 @@ function InviteFormContent() {
         </h2>
         <p className="mt-1.5 text-[13.5px] leading-6 text-slate-600">
           {inviterParam
-            ? `${inviterParam} invited you to MeetMind. Set a password to get started.`
+            ? `${inviterParam} invited you to Verbexa. Set a password to get started.`
             : "Set your name and password to activate your account."}
         </p>
       </div>

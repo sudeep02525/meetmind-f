@@ -11,7 +11,6 @@ import {
   FolderKanban,
   LayoutDashboard,
   Settings,
-  ShieldCheck,
   Users,
   X,
 } from "lucide-react";
@@ -128,15 +127,15 @@ export default function Sidebar() {
 
   const content = (
     <div className="flex h-full flex-col border-r border-slate-200/80 bg-white/95 backdrop-blur-xl">
-      <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-5">
+      <div className="flex min-h-[68px] items-center justify-between border-b border-slate-200/80 px-5 py-2.5">
         <Link
           href="/dashboard"
           onClick={closeSidebar}
-          className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+          className="flex min-w-0 flex-col items-start gap-0.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
         >
-          <BrandLogo height={24} priority />
+          <BrandLogo height={22} priority />
           {company?.name ? (
-            <span className="truncate border-l border-slate-200 pl-2.5 text-[12px] font-medium text-slate-600">
+            <span className="max-w-[180px] truncate text-[11.5px] font-medium text-slate-500">
               {company.name}
             </span>
           ) : null}
@@ -163,21 +162,34 @@ export default function Sidebar() {
               onFocus={() => router.prefetch(item.href)}
               onClick={closeSidebar}
               className={cn(
-                "flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-120",
+                "group relative flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-200 ease-out active:scale-[0.98]",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40",
                 active
-                  ? "bg-[#E6F1FA] text-[#0F243D]"
-                  : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
+                  ? "bg-[#E6F1FA] text-[#0F243D] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
+                  : "text-slate-600 hover:translate-x-1 hover:bg-slate-100/80 hover:text-slate-900"
               )}
             >
-              <span className="flex items-center gap-2.5">
-                <Icon className={cn("h-4 w-4 shrink-0", active ? "text-sky-600" : "")} aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute left-1 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full bg-sky-600 transition-all duration-200",
+                  active ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0 group-hover:scale-y-75 group-hover:opacity-40"
+                )}
+              />
+              <span className="flex items-center gap-2.5 pl-1">
+                <Icon
+                  className={cn(
+                    "h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:scale-110",
+                    active ? "text-sky-600" : "text-slate-500 group-hover:text-slate-800"
+                  )}
+                  aria-hidden="true"
+                />
                 <span>{item.label}</span>
               </span>
               {item.badge != null ? (
                 <span
                   className={cn(
-                    "rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums",
+                    "rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums transition-transform duration-200 group-hover:scale-105",
                     active ? "bg-white text-[#0F243D] shadow-sm" : "bg-slate-100 text-slate-700"
                   )}
                 >
@@ -188,18 +200,6 @@ export default function Sidebar() {
           );
         })}
       </nav>
-
-      <div className="p-3">
-        <div className="rounded-2xl border border-sky-200/70 bg-gradient-to-br from-[#EEF6FC] to-white p-3.5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
-            <span>Evidence-linked workspace</span>
-          </div>
-          <p className="mt-1 text-[11px] leading-4 text-slate-500">
-            Consent recorded · Audio stays project-scoped
-          </p>
-        </div>
-      </div>
     </div>
   );
 
