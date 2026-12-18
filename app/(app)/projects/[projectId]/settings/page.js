@@ -42,7 +42,8 @@ export default function ProjectSettingsPage() {
   const router = useRouter();
   const projectId = params?.projectId;
   const queryClient = useQueryClient();
-  const { canManageProject, isAdmin } = usePermission(projectId);
+  const { canManageProject, isAdmin, isProjectManager } = usePermission(projectId);
+  const canDeleteProject = isAdmin || isProjectManager;
 
   const [archiveOpen, setArchiveOpen] = useState(false);
 
@@ -85,7 +86,7 @@ export default function ProjectSettingsPage() {
 
   const archiveMutation = useMutation({
     mutationFn: () =>
-      isAdmin ? deleteProject(projectId) : updateProject(projectId, { status: "archived" }),
+      canDeleteProject ? deleteProject(projectId) : updateProject(projectId, { status: "archived" }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
       queryClient.invalidateQueries({ queryKey: queryKeys.project(projectId) });
