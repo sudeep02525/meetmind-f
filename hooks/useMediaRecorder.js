@@ -95,13 +95,26 @@ export default function useMediaRecorder() {
           setError("Microphone is not available here. Upload an audio file instead.");
           return;
         }
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
-        });
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+          });
+        } catch (micErr) {
+          if (micErr?.name === "NotAllowedError" || micErr?.name === "PermissionDeniedError") {
+            throw micErr;
+          }
+          // Fallback for devices that reject channelCount/processing constraints
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
         streamRef.current = stream;
       }
       const mimeType = pickMime();
-      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      let recorder;
+      try {
+        recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      } catch {
+        recorder = new MediaRecorder(stream);
+      }
       chunksRef.current = [];
 
       recorder.ondataavailable = (e) => {
@@ -128,11 +141,28 @@ export default function useMediaRecorder() {
             : "Could not capture that tab. Try the microphone mode, or upload an audio file instead."
         );
       } else {
-        setError(
-          err?.name === "NotAllowedError"
-            ? "Microphone permission was blocked. Allow it in the browser, or upload an audio file instead."
-            : "Could not start recording on this device. Upload an audio file instead."
-        );
+        const name = err?.name || "";
+        if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+          setError(
+            "Microphone permission was blocked. Allow it in the browser, or upload an audio file instead."
+          );
+        } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+          setError(
+            "No microphone found on this device. Connect/enable a mic, switch to 'Meeting audio' tab capture, or upload an audio file."
+          );
+        } else if (name === "NotReadableError" || name === "TrackStartError") {
+          setError(
+            "Microphone is in use by another app or blocked by system privacy settings. Close other audio apps or upload an audio file."
+          );
+        } else if (name === "SecurityError") {
+          setError(
+            "Browser recording requires HTTPS or localhost. Open via HTTPS/localhost or upload an audio file."
+          );
+        } else {
+          setError(
+            "Could not start recording on this device. Upload an audio file instead."
+          );
+        }
       }
     }
   }, [stopTracks]);

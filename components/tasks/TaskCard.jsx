@@ -49,6 +49,7 @@ export default function TaskCard({
           {showProjectBadge && task.project?.key ? (
             <Badge tone="primary" className="font-mono">
               {task.project.key}
+              {task.project?.name ? ` · ${task.project.name}` : ""}
             </Badge>
           ) : null}
         </div>
@@ -66,8 +67,11 @@ export default function TaskCard({
           ) : null}
           <span
             title={`Priority: ${priorityMeta.label}`}
-            className={`h-2 w-2 rounded-full ${priorityMeta.dotClass}`}
-          />
+            className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-medium text-slate-600"
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${priorityMeta.dotClass}`} />
+            {priorityMeta.label}
+          </span>
         </div>
       </div>
 
@@ -77,6 +81,10 @@ export default function TaskCard({
       >
         {task.title}
       </h4>
+
+      {task.description ? (
+        <p className="text-xs text-muted line-clamp-2 leading-4">{task.description}</p>
+      ) : null}
 
       <div className="flex items-center justify-between gap-2 pt-1">
         {task.assignee?.name ? (

@@ -9,8 +9,22 @@ import PageHeader from "@/components/layout/PageHeader";
 import TaskBoard from "@/components/tasks/TaskBoard";
 import Skeleton from "@/components/ui/Skeleton";
 
+// 3. hooks
+import usePermission from "@/hooks/usePermission";
+
+// 4. store
+import useAuthStore from "@/store/authStore";
+
+// 7. constants
 function MyTasksContent() {
   const searchParams = useSearchParams();
+  const { isAdmin, isProjectManager } = usePermission();
+  const memberships = useAuthStore((s) => s.memberships);
+  const canSeeManagedTasks =
+    isAdmin ||
+    isProjectManager ||
+    memberships.some((m) => m.role === "manager" || m.role === "admin");
+
   const initialOverdue =
     searchParams.get("status") === "overdue" ||
     searchParams.get("overdue") === "true";
@@ -18,8 +32,14 @@ function MyTasksContent() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="My tasks"
-        subtitle="Everything assigned to you across all projects."
+        title={isAdmin ? "Tasks" : "My tasks"}
+        subtitle={
+          isAdmin
+            ? "All tasks across the workspace with full details."
+            : canSeeManagedTasks
+              ? "Tasks across the projects assigned to you."
+              : "Everything assigned to you across your projects."
+        }
       />
       <TaskBoard mode="mine" initialOverdue={initialOverdue} />
     </div>

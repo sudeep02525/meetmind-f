@@ -29,7 +29,7 @@ import useUiStore from "@/store/uiStore";
 
 // 6. utils
 import { cn } from "@/utils/cn";
-import { isCompanyAdmin, isProjectManager } from "@/utils/permissions";
+import { isCompanyAdmin, isProjectManager, rolePathForRole } from "@/utils/permissions";
 
 function useNavItems() {
   const { user } = useAuthStore();
@@ -38,27 +38,28 @@ function useNavItems() {
   const admin = isCompanyAdmin(user);
   const teamAccess = admin || isProjectManager(user);
   const myOpenTasks = summaryQuery.data?.myOpenTasks ?? summaryQuery.data?.openTasks;
+  const toRolePath = (path) => rolePathForRole(user?.role, path);
 
   const navItems = [
-    { href: "/dashboard", label: "Dashboard", shortLabel: "Home", icon: LayoutDashboard },
-    { href: "/projects", label: "Projects", shortLabel: "Projects", icon: FolderKanban },
+    { href: toRolePath("/dashboard"), label: "Dashboard", shortLabel: "Home", icon: LayoutDashboard },
+    { href: toRolePath("/projects"), label: "Projects", shortLabel: "Projects", icon: FolderKanban },
     {
-      href: "/tasks",
-      label: "My tasks",
+      href: toRolePath("/tasks"),
+      label: admin ? "Tasks" : "My tasks",
       shortLabel: "Tasks",
       icon: CheckSquare,
       badge: typeof myOpenTasks === "number" && myOpenTasks > 0 ? myOpenTasks : null,
     },
-    { href: "/history", label: "MOM history", shortLabel: "History", icon: History },
-    { href: "/notifications", label: "Notifications", shortLabel: "Alerts", icon: Bell },
+    { href: toRolePath("/history"), label: "MOM history", shortLabel: "History", icon: History },
+    { href: toRolePath("/notifications"), label: "Notifications", shortLabel: "Alerts", icon: Bell },
   ];
 
   if (teamAccess) {
-    navItems.push({ href: "/team", label: "Team", shortLabel: "Team", icon: Users });
+    navItems.push({ href: toRolePath("/team"), label: "Team", shortLabel: "Team", icon: Users });
   }
 
   if (admin) {
-    navItems.push({ href: "/settings", label: "Settings", shortLabel: "Settings", icon: Settings });
+    navItems.push({ href: toRolePath("/settings"), label: "Settings", shortLabel: "Settings", icon: Settings });
   }
 
   return navItems;

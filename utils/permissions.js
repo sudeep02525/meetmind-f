@@ -2,6 +2,19 @@ export const isCompanyAdmin = (user) => user?.role === "company_admin";
 
 export const isProjectManager = (user) => user?.role === "project_manager";
 
+export const rolePrefixForRole = (role) => {
+  if (role === "company_admin") return "/admin";
+  if (role === "project_manager") return "/manager";
+  return "/member";
+};
+
+export const dashboardPathForRole = (role) => `${rolePrefixForRole(role)}/dashboard`;
+
+export const rolePathForRole = (role, subPath = "/dashboard") => {
+  const normalized = subPath.startsWith("/") ? subPath : `/${subPath}`;
+  return `${rolePrefixForRole(role)}${normalized}`;
+};
+
 export const canCreateProject = (user) => isCompanyAdmin(user) || isProjectManager(user);
 
 export const canManageTeam = (user) => isCompanyAdmin(user) || isProjectManager(user);

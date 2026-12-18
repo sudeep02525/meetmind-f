@@ -17,9 +17,13 @@ import Skeleton from "@/components/ui/Skeleton";
 
 // 3. hooks
 import useDebounce from "@/hooks/useDebounce";
+import usePermission from "@/hooks/usePermission";
 import useProjectMembers from "@/hooks/useProjectMembers";
 import useTasks from "@/hooks/useTasks";
 import { usePatchTaskStatus } from "@/hooks/useUpdateTask";
+
+// 4. store
+import useAuthStore from "@/store/authStore";
 
 // 6. utils
 import { messageFor } from "@/utils/errors";
@@ -41,12 +45,19 @@ export default function TaskBoard({
   const [activeTask, setActiveTask] = useState(null);
   const [newTaskOpen, setNewTaskOpen] = useState(false);
 
+  const { isAdmin, isProjectManager } = usePermission();
+  const memberships = useAuthStore((s) => s.memberships);
+  const canSeeManagedTasks =
+    isAdmin ||
+    isProjectManager ||
+    memberships.some((m) => m.role === "manager" || m.role === "admin");
+
   const debouncedSearch = useDebounce(search.trim(), 300);
 
   const filters = useMemo(() => {
     if (mode === "mine") {
       return {
-        assigneeId: "me",
+        assigneeId: canSeeManagedTasks ? undefined : "me",
         status:
           mineSegment !== "all" && mineSegment !== "overdue"
             ? mineSegment
@@ -64,7 +75,7 @@ export default function TaskBoard({
       search: debouncedSearch || undefined,
       limit: 100,
     };
-  }, [mode, projectId, assigneeId, priority, overdueOnly, mineSegment, debouncedSearch]);
+  }, [mode, canSeeManagedTasks, projectId, assigneeId, priority, overdueOnly, mineSegment, debouncedSearch]);
 
   const tasksQuery = useTasks(filters, {
     enabled: mode === "mine" || Boolean(projectId),
