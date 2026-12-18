@@ -25,16 +25,16 @@ axiosInstance.interceptors.response.use(
     const code = error.response?.data?.code;
 
     const isAuthCall =
-      original?.url?.includes("/auth/refresh") ||
-      original?.url?.includes("/auth/login") ||
-      original?.url?.includes("/auth/register-company") ||
-      original?.url?.includes("/auth/logout");
+      original?.url?.includes("/refresh") ||
+      original?.url?.includes("/login") ||
+      original?.url?.includes("/register-company") ||
+      original?.url?.includes("/logout");
 
     if (status === 401 && !intentionalLogout && !isAuthCall && !original?._retried) {
       original._retried = true;
       try {
         if (!refreshPromise) {
-          refreshPromise = axiosInstance.post("/auth/refresh").finally(() => {
+          refreshPromise = axiosInstance.post("/refresh").finally(() => {
             refreshPromise = null;
           });
         }

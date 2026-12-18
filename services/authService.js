@@ -7,21 +7,21 @@ export const registerCompany = async (payload) => {
 };
 
 export const login = async (payload) => {
-  const res = await axiosInstance.post("/auth/login", payload);
+  const res = await axiosInstance.post("/login", payload);
   return res.data.data;
 };
 
 export const refreshSession = async () => {
-  const res = await axiosInstance.post("/auth/refresh");
+  const res = await axiosInstance.post("/refresh");
   return res.data.data;
 };
 
 export const logout = async () => {
-  const res = await axiosInstance.post("/auth/logout");
+  const res = await axiosInstance.post("/logout");
   return res.data.data;
 };
 
 export const getMe = async () => {
-  const res = await axiosInstance.get("/auth/me");
+  const res = await axiosInstance.get("/me");
   return res.data.data;
 };
