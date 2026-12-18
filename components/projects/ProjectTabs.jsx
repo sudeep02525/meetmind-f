@@ -20,7 +20,10 @@ import { cn } from "@/utils/cn";
 export default function ProjectTabs({ project }) {
   const pathname = usePathname();
   const projectId = project?._id;
-  const { canManageProject, canCreateMeeting, myProjectRole } = usePermission(projectId);
+  const { canManageProject, canCreateMeeting, myProjectRole } = usePermission(
+    projectId,
+    project?.myRole
+  );
 
   if (!projectId) return null;
 

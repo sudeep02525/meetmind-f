@@ -36,7 +36,8 @@ function useNavItems() {
   const summaryQuery = useTaskSummary({ enabled: Boolean(user) });
 
   const admin = isCompanyAdmin(user);
-  const teamAccess = admin || isProjectManager(user);
+  const manager = isProjectManager(user);
+  const teamAccess = admin || manager;
   const myOpenTasks = summaryQuery.data?.myOpenTasks ?? summaryQuery.data?.openTasks;
   const toRolePath = (path) => rolePathForRole(user?.role, path);
 
@@ -45,7 +46,7 @@ function useNavItems() {
     { href: toRolePath("/projects"), label: "Projects", shortLabel: "Projects", icon: FolderKanban },
     {
       href: toRolePath("/tasks"),
-      label: admin ? "Tasks" : "My tasks",
+      label: admin ? "Tasks" : manager ? "Project tasks" : "My tasks",
       shortLabel: "Tasks",
       icon: CheckSquare,
       badge: typeof myOpenTasks === "number" && myOpenTasks > 0 ? myOpenTasks : null,

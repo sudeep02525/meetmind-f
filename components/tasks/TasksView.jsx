@@ -32,13 +32,13 @@ function MyTasksContent({ title, subtitle }) {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={title || (isAdmin ? "Tasks" : "My tasks")}
+        title={title || (isAdmin ? "Tasks" : canSeeManagedTasks ? "Project tasks" : "My tasks")}
         subtitle={
           subtitle ||
           (isAdmin
             ? "All tasks across the workspace with full details."
             : canSeeManagedTasks
-              ? "Tasks across the projects assigned to you."
+              ? "Tasks across the projects you manage, including team assignments."
               : "Everything assigned to you across your projects.")
         }
       />

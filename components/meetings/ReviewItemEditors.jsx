@@ -81,6 +81,7 @@ export function ActionItemEditorRow({
   onOpenEvidence,
 }) {
   const needsOwner = item.status !== "rejected" && !item.ownerUserId;
+  const willCreateTask = item.status !== "rejected" && Boolean(item.ownerUserId);
 
   return (
     <div
@@ -93,7 +94,7 @@ export function ActionItemEditorRow({
       <div className="flex flex-wrap items-center justify-between gap-2">
         {needsOwner ? (
           <Badge tone="warning">Needs an owner before it can become a task</Badge>
-        ) : item.status === "approved" ? (
+        ) : willCreateTask ? (
           <Badge tone="success">Will create task</Badge>
         ) : item.status === "rejected" ? (
           <Badge tone="danger">Rejected</Badge>
@@ -130,7 +131,14 @@ export function ActionItemEditorRow({
             disabled={disabled}
             value={item.ownerUserId || ""}
             onChange={(e) => {
-              onPatch(item._id, { ownerUserId: e.target.value || null });
+              const nextOwnerId = e.target.value || null;
+              const nextPatch = { ownerUserId: nextOwnerId };
+              if (nextOwnerId && item.status === "draft") {
+                nextPatch.status = "approved";
+              } else if (!nextOwnerId && item.status === "approved") {
+                nextPatch.status = "draft";
+              }
+              onPatch(item._id, nextPatch);
               onBlurSave();
             }}
             className="w-full rounded-control border border-line bg-surface px-2.5 py-2 text-xs text-ink focus:border-primary focus-visible:outline-none"

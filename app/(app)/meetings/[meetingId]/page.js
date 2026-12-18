@@ -70,7 +70,7 @@ function MeetingWorkspaceContent() {
   const insights = meetingData.insights || meeting?.insights || null;
   const projectId = meeting?.project?._id || meeting?.projectId;
 
-  const { canManageProject, canReviewMeeting } = usePermission(projectId);
+  const { canManageProject, canReviewMeeting } = usePermission(projectId, meeting?.myRole);
   const statusQuery = useMeetingStatus(meetingId, meeting?.status);
   const currentStatus = statusQuery.data?.status || meeting?.status;
   const isProcessing = MEETING_PROCESSING_STATUSES.includes(currentStatus);

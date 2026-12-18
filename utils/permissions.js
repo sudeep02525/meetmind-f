@@ -19,33 +19,29 @@ export const canCreateProject = (user) => isCompanyAdmin(user) || isProjectManag
 
 export const canManageTeam = (user) => isCompanyAdmin(user) || isProjectManager(user);
 
-export const projectRole = (memberships, projectId) =>
-  memberships?.find((m) => m.projectId === projectId)?.role || null;
+export const projectRole = (memberships, projectId, fallbackRole = null) =>
+  memberships?.find((m) => m.projectId === projectId)?.role || fallbackRole || null;
 
-export const canManageProject = (user, memberships, projectId) => {
-  const role = projectRole(memberships, projectId);
+export const canManageProject = (user, memberships, projectId, fallbackRole = null) => {
+  const role = projectRole(memberships, projectId, fallbackRole);
   return (
     isCompanyAdmin(user) ||
-    isProjectManager(user) ||
+    (isProjectManager(user) && Boolean(role)) ||
     role === "manager" ||
     role === "admin"
   );
 };
 
-export const canReviewMeeting = (user, memberships, projectId) =>
-  canManageProject(user, memberships, projectId);
+export const canReviewMeeting = (user, memberships, projectId, fallbackRole = null) =>
+  canManageProject(user, memberships, projectId, fallbackRole);
 
-export const canCreateMeeting = (user, memberships, projectId) =>
-  isCompanyAdmin(user) ||
-  isProjectManager(user) ||
-  Boolean(projectRole(memberships, projectId));
+export const canCreateMeeting = (user, memberships, projectId, fallbackRole = null) =>
+  isCompanyAdmin(user) || Boolean(projectRole(memberships, projectId, fallbackRole));
 
 export const canEditTask = (user, memberships, task) => {
   const taskProjectId = task?.project?._id || task?.projectId;
   const taskAssigneeId = task?.assignee?._id || task?.assigneeId;
   return (
-    isCompanyAdmin(user) ||
-    isProjectManager(user) ||
     canManageProject(user, memberships, taskProjectId) ||
     Boolean(user?._id && taskAssigneeId === user._id)
   );
@@ -53,9 +49,5 @@ export const canEditTask = (user, memberships, task) => {
 
 export const canDeleteTask = (user, memberships, task) => {
   const taskProjectId = task?.project?._id || task?.projectId;
-  return (
-    isCompanyAdmin(user) ||
-    isProjectManager(user) ||
-    canManageProject(user, memberships, taskProjectId)
-  );
+  return canManageProject(user, memberships, taskProjectId);
 };

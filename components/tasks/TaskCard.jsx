@@ -42,15 +42,9 @@ export default function TaskCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           {task.code ? (
-            <span className="font-mono text-xs text-muted tabular-nums">
+            <span className="shrink-0 whitespace-nowrap font-mono text-xs font-medium text-muted tabular-nums">
               {task.code}
             </span>
-          ) : null}
-          {showProjectBadge && task.project?.key ? (
-            <Badge tone="primary" className="font-mono">
-              {task.project.key}
-              {task.project?.name ? ` · ${task.project.name}` : ""}
-            </Badge>
           ) : null}
         </div>
 
@@ -67,13 +61,31 @@ export default function TaskCard({
           ) : null}
           <span
             title={`Priority: ${priorityMeta.label}`}
-            className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-medium text-slate-600"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-medium text-slate-600"
           >
             <span className={`h-1.5 w-1.5 rounded-full ${priorityMeta.dotClass}`} />
             {priorityMeta.label}
           </span>
         </div>
       </div>
+
+      {showProjectBadge && (task.project?.key || task.project?.name) ? (
+        <div className="flex min-w-0">
+          <Badge
+            tone="primary"
+            className="max-w-full whitespace-nowrap text-[11px]"
+            title={
+              task.project?.key && task.project?.name
+                ? `${task.project.key} · ${task.project.name}`
+                : task.project?.name || task.project?.key
+            }
+          >
+            {task.project?.key && task.project?.name
+              ? `${task.project.key} · ${task.project.name}`
+              : task.project?.name || task.project?.key}
+          </Badge>
+        </div>
+      ) : null}
 
       <h4
         title={task.title}

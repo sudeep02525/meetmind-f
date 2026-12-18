@@ -168,7 +168,12 @@ export function NeedsReviewCard({ meetings = [] }) {
   );
 }
 
-export function MyTasksDueCard({ tasks = [], loading = false, fullWidth = false }) {
+export function MyTasksDueCard({
+  tasks = [],
+  loading = false,
+  fullWidth = false,
+  title = "My tasks due soon",
+}) {
   return (
     <Card className={`space-y-4 ${fullWidth ? "lg:col-span-2" : ""}`}>
       <div className="flex items-center justify-between">
@@ -176,7 +181,7 @@ export function MyTasksDueCard({ tasks = [], loading = false, fullWidth = false 
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
             <Clock className="h-4 w-4" aria-hidden="true" />
           </span>
-          <h2 className="font-editorial text-[22px] leading-tight text-slate-900">My tasks due soon</h2>
+          <h2 className="font-editorial text-[22px] leading-tight text-slate-900">{title}</h2>
         </div>
         <Link href="/tasks" className="text-xs font-semibold text-sky-700 hover:text-[#0F243D]">
           View all

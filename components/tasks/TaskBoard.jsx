@@ -163,10 +163,20 @@ export default function TaskBoard({
       ) : rawTasks.length === 0 ? (
         <EmptyState
           icon={CheckSquare}
-          title={mode === "mine" ? "Nothing assigned to you right now" : "No tasks yet"}
+          title={
+            mode === "mine"
+              ? canSeeManagedTasks
+                ? "No tasks yet"
+                : "Nothing assigned to you right now"
+              : "No tasks yet"
+          }
           description={
             mode === "mine"
-              ? "Tasks assigned to you from approved meetings will appear here."
+              ? isAdmin
+                ? "Tasks created from approved meetings or project boards will appear here."
+                : canSeeManagedTasks
+                  ? "Tasks from approved meetings or project boards in your projects will appear here."
+                  : "Tasks assigned to you from approved meetings will appear here."
               : "Approve a meeting to create tasks from it, or create one manually."
           }
           action={

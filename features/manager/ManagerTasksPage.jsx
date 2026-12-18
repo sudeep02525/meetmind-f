@@ -4,7 +4,7 @@ export default function ManagerTasksPage() {
   return (
     <TasksView
       title="Project Tasks"
-      subtitle="Tasks across the projects assigned to you, including team assignments and due dates."
+      subtitle="Tasks across the projects you manage, including all team member assignments and due dates."
     />
   );
 }

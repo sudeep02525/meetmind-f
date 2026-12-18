@@ -67,7 +67,7 @@ export default function MeetingReviewPage() {
   const insights = meetingData.insights || meeting?.insights;
   const projectId = meeting?.project?._id || meeting?.projectId;
 
-  const { canReviewMeeting } = usePermission(projectId);
+  const { canReviewMeeting } = usePermission(projectId, meeting?.myRole);
   const membersQuery = useProjectMembers(projectId, { enabled: Boolean(projectId) });
   const transcriptQuery = useTranscript(meetingId, Boolean(meetingId));
 
@@ -161,7 +161,7 @@ export default function MeetingReviewPage() {
 
   const actionItems = draft.actionItems || [];
   const tasksToCreate = actionItems.filter(
-    (a) => a.status === "approved" && Boolean(a.ownerUserId)
+    (a) => a.status !== "rejected" && Boolean(a.ownerUserId)
   );
   const skippedCount = actionItems.length - tasksToCreate.length;
   const ownerNames = Array.from(
@@ -188,7 +188,7 @@ export default function MeetingReviewPage() {
         ownerUserId: a.ownerUserId || null,
         dueDate: a.dueDate || null,
         priority: a.priority || "medium",
-        status: a.status,
+        status: a.status !== "rejected" && a.ownerUserId ? "approved" : a.status,
       })),
     });
     markSaved();

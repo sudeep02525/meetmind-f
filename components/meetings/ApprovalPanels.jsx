@@ -75,7 +75,7 @@ export function ApprovalSummaryCard({
           </span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-muted">Skipped / draft</span>
+          <span className="text-muted">Skipped (unassigned / rejected)</span>
           <span className="font-semibold text-muted tabular-nums">{skippedCount}</span>
         </div>
       </div>

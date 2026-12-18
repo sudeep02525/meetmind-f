@@ -13,6 +13,7 @@ import Modal from "@/components/ui/Modal";
 import Textarea from "@/components/ui/Textarea";
 
 // 4. store
+import useAuthStore from "@/store/authStore";
 import { toast } from "@/store/uiStore";
 
 // 5. services
@@ -83,6 +84,12 @@ export default function ProjectForm({ open, onClose, onCreated }) {
       return project;
     },
     onSuccess: (project) => {
+      if (project?._id) {
+        useAuthStore.getState().addMembership({
+          projectId: project._id,
+          role: project.myRole || "manager",
+        });
+      }
       queryClient.invalidateQueries({ queryKey: ["projects"] });
       queryClient.invalidateQueries({ queryKey: queryKeys.me });
       queryClient.invalidateQueries({ queryKey: queryKeys.companyDashboard });

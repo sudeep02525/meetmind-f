@@ -28,7 +28,7 @@ function ProjectsContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { canCreateProject, isAdmin } = usePermission();
+  const { canCreateProject } = usePermission();
 
   const initialSearch = searchParams.get("search") || "";
   const initialStatus = searchParams.get("status") || "active";
@@ -135,12 +135,12 @@ function ProjectsContent() {
           icon={FolderKanban}
           title={search ? `No projects match "${search}"` : "No projects yet"}
           description={
-            isAdmin
-              ? "Create your first one to start recording meetings."
+            canCreateProject
+              ? "Create a project or ask your admin to add you to an existing one."
               : "You are not on a project yet. Ask your admin to add you."
           }
           action={
-            isAdmin && !search ? (
+            canCreateProject && !search ? (
               <Button icon={Plus} onClick={() => setCreateOpen(true)}>
                 Create project
               </Button>

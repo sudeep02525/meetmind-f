@@ -37,13 +37,13 @@ export default function ProjectMembersPage() {
   const params = useParams();
   const projectId = params?.projectId;
   const queryClient = useQueryClient();
-  const { canManageProject } = usePermission(projectId);
-
   const [addOpen, setAddOpen] = useState(false);
   const [updatingUserId, setUpdatingUserId] = useState(null);
 
   const projectQuery = useProject(projectId);
   const membersQuery = useProjectMembers(projectId);
+  const project = projectQuery.data?.project || projectQuery.data;
+  const { canManageProject } = usePermission(projectId, project?.myRole);
 
   const roleMutation = useMutation({
     mutationFn: ({ userId, role }) => updateProjectMember(projectId, userId, { role }),
@@ -106,7 +106,6 @@ export default function ProjectMembersPage() {
     );
   }
 
-  const project = projectQuery.data?.project || projectQuery.data;
   const members = membersQuery.data?.items || [];
   const existingIds = members.map((m) => m.user?._id || m.userId || m._id).filter(Boolean);
 

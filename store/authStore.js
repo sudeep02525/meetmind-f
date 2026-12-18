@@ -38,6 +38,13 @@ const useAuthStore = create((set) => ({
     });
   },
   setCompany: (company) => set({ company }),
+  addMembership: (membership) =>
+    set((state) => {
+      if (!membership?.projectId) return state;
+      const exists = state.memberships.some((m) => m.projectId === membership.projectId);
+      if (exists) return state;
+      return { memberships: [...state.memberships, membership] };
+    }),
   clear: () => {
     clearSessionCookie();
     set({

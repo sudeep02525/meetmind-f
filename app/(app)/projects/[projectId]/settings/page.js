@@ -42,13 +42,16 @@ export default function ProjectSettingsPage() {
   const router = useRouter();
   const projectId = params?.projectId;
   const queryClient = useQueryClient();
-  const { canManageProject, isAdmin, isProjectManager } = usePermission(projectId);
-  const canDeleteProject = isAdmin || isProjectManager;
-
   const [archiveOpen, setArchiveOpen] = useState(false);
 
   const projectQuery = useProject(projectId);
   const project = projectQuery.data?.project || projectQuery.data;
+
+  const { canManageProject, isAdmin, isProjectManager } = usePermission(
+    projectId,
+    project?.myRole
+  );
+  const canDeleteProject = isAdmin || (isProjectManager && canManageProject);
 
   const {
     register,

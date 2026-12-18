@@ -58,7 +58,8 @@ function DashboardContent({ roleLabel }) {
   const admin = isCompanyAdmin(user);
   const isLeader = admin || user?.role === "project_manager";
   const isManagerSomewhere =
-    isLeader ||
+    admin ||
+    (isLeader && memberships.length > 0) ||
     memberships.some((m) => m.role === "manager" || m.role === "admin");
 
   const [createOpen, setCreateOpen] = useState(false);
@@ -273,6 +274,7 @@ function DashboardContent({ roleLabel }) {
           tasks={myTasks}
           loading={myTasksQuery.isLoading}
           fullWidth={!isManagerSomewhere}
+          title={isManagerSomewhere ? "Tasks due soon" : "My tasks due soon"}
         />
       </div>
 

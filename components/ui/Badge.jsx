@@ -32,19 +32,21 @@ export default function Badge({
   icon: CustomIcon = null,
   showIcon = false,
   className = "",
+  title,
 }) {
   const Icon = CustomIcon || (showIcon ? DEFAULT_ICONS[tone] : null);
 
   return (
     <span
+      title={title}
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium",
         TONE_CLASSES[tone] || TONE_CLASSES.neutral,
         className
       )}
     >
       {Icon ? <Icon className="h-3 w-3 shrink-0" aria-hidden="true" /> : null}
-      <span>{children}</span>
+      <span className="truncate">{children}</span>
     </span>
   );
 }
