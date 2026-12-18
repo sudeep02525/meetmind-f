@@ -87,6 +87,7 @@ export default function MemberTable({
                       >
                         <option value="member">Member</option>
                         <option value="manager">Manager</option>
+                        <option value="admin">Admin</option>
                       </select>
                     ) : (
                       <RoleBadge role={member.role} />
@@ -154,6 +155,7 @@ export default function MemberTable({
                   >
                     <option value="member">Member</option>
                     <option value="manager">Manager</option>
+                    <option value="admin">Admin</option>
                   </select>
                   <Button
                     variant="danger"

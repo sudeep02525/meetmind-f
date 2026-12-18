@@ -11,11 +11,13 @@ export const USER_ROLE_LABELS = {
 };
 
 export const PROJECT_ROLE = {
+  ADMIN: "admin",
   MANAGER: "manager",
   MEMBER: "member",
 };
 
 export const PROJECT_ROLE_LABELS = {
+  admin: "Admin",
   manager: "Manager",
   member: "Member",
 };

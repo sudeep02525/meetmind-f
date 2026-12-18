@@ -127,15 +127,15 @@ export default function Sidebar() {
 
   const content = (
     <div className="flex h-full flex-col border-r border-slate-200/80 bg-white/95 backdrop-blur-xl">
-      <div className="flex min-h-[68px] items-center justify-between border-b border-slate-200/80 px-5 py-2.5">
+      <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-5">
         <Link
           href="/dashboard"
           onClick={closeSidebar}
-          className="flex min-w-0 flex-col items-start gap-0.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+          className="flex min-w-0 flex-col items-start gap-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
         >
-          <BrandLogo height={22} priority />
+          <BrandLogo height={20} priority />
           {company?.name ? (
-            <span className="max-w-[180px] truncate text-[11.5px] font-medium text-slate-500">
+            <span className="max-w-[180px] truncate text-[11px] font-medium leading-tight text-slate-500">
               {company.name}
             </span>
           ) : null}

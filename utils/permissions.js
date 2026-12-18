@@ -9,10 +9,15 @@ export const canManageTeam = (user) => isCompanyAdmin(user) || isProjectManager(
 export const projectRole = (memberships, projectId) =>
   memberships?.find((m) => m.projectId === projectId)?.role || null;
 
-export const canManageProject = (user, memberships, projectId) =>
-  isCompanyAdmin(user) ||
-  isProjectManager(user) ||
-  projectRole(memberships, projectId) === "manager";
+export const canManageProject = (user, memberships, projectId) => {
+  const role = projectRole(memberships, projectId);
+  return (
+    isCompanyAdmin(user) ||
+    isProjectManager(user) ||
+    role === "manager" ||
+    role === "admin"
+  );
+};
 
 export const canReviewMeeting = (user, memberships, projectId) =>
   canManageProject(user, memberships, projectId);

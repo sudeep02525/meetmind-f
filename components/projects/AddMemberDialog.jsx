@@ -149,6 +149,7 @@ export default function AddMemberDialog({
           options={[
             { value: "member", label: "Member — view minutes, manage own tasks" },
             { value: "manager", label: "Manager — review & approve MoM, manage tasks" },
+            { value: "admin", label: "Admin — full project control & approvals" },
           ]}
         />
       </div>
