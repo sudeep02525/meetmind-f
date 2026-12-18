@@ -20,6 +20,8 @@ export default function useMediaRecorder() {
   const [seconds, setSeconds] = useState(0);
   const [blob, setBlob] = useState(null);
   const [error, setError] = useState("");
+  // "mic" = the room through the microphone, "tab" = another browser tab's audio
+  const [mode, setMode] = useState("mic");
 
   const recorderRef = useRef(null);
   const chunksRef = useRef([]);
@@ -31,11 +33,14 @@ export default function useMediaRecorder() {
     streamRef.current = null;
   }, []);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (options = {}) => {
+    const selectedMode = options.mode === "tab" ? "tab" : "mic";
+    setMode(selectedMode);
     setError("");
+
     if (
       typeof navigator === "undefined" ||
-      !navigator.mediaDevices?.getUserMedia ||
+      !navigator.mediaDevices ||
       typeof MediaRecorder === "undefined"
     ) {
       setState("error");
@@ -45,10 +50,56 @@ export default function useMediaRecorder() {
 
     setState("requesting");
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
-      });
-      streamRef.current = stream;
+      let stream;
+
+      if (selectedMode === "tab") {
+        // Capture the meeting running in another tab (Chrome/Edge only).
+        if (!navigator.mediaDevices.getDisplayMedia) {
+          setState("error");
+          setError(
+            "This browser cannot record a browser tab. Use Chrome or Edge on a laptop, or upload an audio file."
+          );
+          return;
+        }
+
+        const displayStream = await navigator.mediaDevices.getDisplayMedia({
+          video: true,
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+        });
+
+        const audioTracks = displayStream.getAudioTracks();
+        // video track ki zaroorat nahi — band kar do
+        displayStream.getVideoTracks().forEach((track) => track.stop());
+
+        if (!audioTracks.length) {
+          setState("error");
+          setError(
+            "No tab audio was shared. Pick the meeting tab and tick 'Share tab audio', then try again."
+          );
+          return;
+        }
+
+        stream = new MediaStream(audioTracks);
+        streamRef.current = stream;
+
+        // user ne 'Stop sharing' dabaya to recording bhi band ho
+        audioTracks[0].addEventListener("ended", () => {
+          if (recorderRef.current && recorderRef.current.state !== "inactive") {
+            clearInterval(timerRef.current);
+            recorderRef.current.stop();
+          }
+        });
+      } else {
+        if (!navigator.mediaDevices.getUserMedia) {
+          setState("error");
+          setError("Microphone is not available here. Upload an audio file instead.");
+          return;
+        }
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+        });
+        streamRef.current = stream;
+      }
       const mimeType = pickMime();
       const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
       chunksRef.current = [];
@@ -70,11 +121,19 @@ export default function useMediaRecorder() {
       timerRef.current = setInterval(() => setSeconds((s) => s + 1), 1000);
     } catch (err) {
       setState("error");
-      setError(
-        err?.name === "NotAllowedError"
-          ? "Microphone permission was blocked. Allow it in the browser, or upload an audio file instead."
-          : "Could not start recording on this device. Upload an audio file instead."
-      );
+      if (selectedMode === "tab") {
+        setError(
+          err?.name === "NotAllowedError"
+            ? "Tab sharing was cancelled. Press record again, pick the meeting tab and tick 'Share tab audio'."
+            : "Could not capture that tab. Try the microphone mode, or upload an audio file instead."
+        );
+      } else {
+        setError(
+          err?.name === "NotAllowedError"
+            ? "Microphone permission was blocked. Allow it in the browser, or upload an audio file instead."
+            : "Could not start recording on this device. Upload an audio file instead."
+        );
+      }
     }
   }, [stopTracks]);
 
@@ -121,5 +180,5 @@ export default function useMediaRecorder() {
     };
   }, [stopTracks]);
 
-  return { state, seconds, blob, error, start, pause, resume, stop, reset };
+  return { state, seconds, blob, error, mode, start, pause, resume, stop, reset };
 }

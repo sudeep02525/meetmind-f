@@ -1,8 +1,8 @@
 "use client";
 
 // 1. external libraries
-import { useEffect, useMemo } from "react";
-import { AlertTriangle, Check, Mic, Pause, Play, RotateCcw, Square } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { AlertTriangle, Check, Mic, MonitorSpeaker, Pause, Play, RotateCcw, Square } from "lucide-react";
 
 // 2. components
 import Button from "@/components/ui/Button";
@@ -16,6 +16,7 @@ import { formatRecordingClock } from "@/utils/format";
 export default function AudioRecorder({ attachedBlob, onAttachRecording, onClearRecording }) {
   const { state, seconds, blob, error, start, pause, resume, stop, reset } =
     useMediaRecorder();
+  const [source, setSource] = useState("mic");
 
   const previewUrl = useMemo(() => {
     const activeBlob = blob || attachedBlob;
@@ -49,10 +50,33 @@ export default function AudioRecorder({ attachedBlob, onAttachRecording, onClear
 
       {state === "idle" || state === "requesting" || state === "error" ? (
         <div className="flex flex-col items-center justify-center rounded-card border border-dashed border-slateink/15 bg-cream/70 px-6 py-10 text-center">
+          <div className="mb-5 flex w-full max-w-xs items-center gap-1 rounded-full bg-white p-1 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setSource("mic")}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-1.5 text-[11px] font-medium transition-colors ${
+                source === "mic" ? "bg-[#0F243D] text-white" : "text-muted hover:text-ink"
+              }`}
+            >
+              <Mic className="h-3 w-3" />
+              <span>Room / mic</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSource("tab")}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-1.5 text-[11px] font-medium transition-colors ${
+                source === "tab" ? "bg-[#0F243D] text-white" : "text-muted hover:text-ink"
+              }`}
+            >
+              <MonitorSpeaker className="h-3 w-3" />
+              <span>Meeting audio</span>
+            </button>
+          </div>
+
           <button
             type="button"
             disabled={state === "requesting"}
-            onClick={start}
+            onClick={() => start({ mode: source })}
             aria-label="Start recording"
             className="flex h-20 w-20 items-center justify-center rounded-full bg-[#0F243D] text-white shadow-md transition-colors hover:bg-[#193556] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30 disabled:opacity-60"
           >
@@ -60,11 +84,17 @@ export default function AudioRecorder({ attachedBlob, onAttachRecording, onClear
           </button>
           <p className="mt-4 text-sm font-medium text-ink">
             {state === "requesting"
-              ? "Waiting for microphone permission..."
-              : "Click to start recording"}
+              ? source === "tab"
+                ? "Pick the meeting tab and tick 'Share tab audio'..."
+                : "Waiting for microphone permission..."
+              : source === "tab"
+                ? "Click to record the meeting tab"
+                : "Click to start recording"}
           </p>
           <p className="mt-1 text-xs text-muted">
-            Supports Hindi, Marathi, English and mixed-language meetings.
+            {source === "tab"
+              ? "Chrome/Edge on a laptop. Choose the meeting tab and tick 'Share tab audio'."
+              : "Supports Hindi, Marathi, English and mixed-language meetings."}
           </p>
         </div>
       ) : null}
